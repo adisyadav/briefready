@@ -500,7 +500,7 @@ export function DashboardView() {
                                   {readinessBadge.label}
                                 </span>
                               ) : (
-                                <span className="text-[12px] opacity-85">
+                                <span className="inline-flex items-center rounded-full border border-[#1A1B1F]/15 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold leading-tight text-[#1A1B1F]">
                                   New request
                                 </span>
                               )}

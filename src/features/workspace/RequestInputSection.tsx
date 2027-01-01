@@ -91,12 +91,12 @@ export function RequestInputSection() {
               value={text}
               onChange={(e) => setDraftRequestText(e.target.value)}
               placeholder={briefSampleText}
-              className="w-full resize-y rounded-t-2xl border-0 bg-transparent px-5 pt-4 text-[16px] leading-relaxed text-[#1A1B1F] placeholder:text-[#43474F]/55 focus:outline-none"
+              className="w-full resize-y rounded-t-2xl border-0 bg-transparent px-5 pt-4 text-[16px] leading-relaxed text-[#1A1B1F] placeholder:text-[#595D66] focus:outline-none"
             />
             <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-1.5">
               <span className="br-mono text-xs text-[#43474F]">
-                {text.length} {text.length === 1 ? 'character' : 'characters'}
-                <span className="opacity-65"> / {MAX_INPUT}</span>
+                {text.length} {text.length === 1 ? 'character' : 'characters'} /{' '}
+                {MAX_INPUT}
               </span>
               <button
                 type="button"

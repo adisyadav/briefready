@@ -183,7 +183,7 @@ function VersionConflictBanner({
             )}
           </p>
           <p className="mt-1">{conflict.message}</p>
-          <p className="mt-1 text-[#43474F]/85">
+          <p className="mt-1 text-[#43474F]">
             Technical details: <span className="br-mono">{conflict.code}</span>
           </p>
         </div>

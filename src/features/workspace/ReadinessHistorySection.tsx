@@ -40,10 +40,10 @@ export function ReadinessSection() {
 
   const badgeStyle =
     readiness.statusLabel === 'Ready to quote'
-      ? 'bg-[#E2ECE0] text-[#128770]'
+      ? 'bg-[#E2ECE0] text-[#0B5D4C]'
       : readiness.statusLabel === 'Not ready to quote'
         ? 'bg-[#FCE4DC] text-[#BA1A1A]'
-        : 'bg-[#FFF0D9] text-[#9A6300]';
+        : 'bg-[#FFF0D9] text-[#7A4D00]';
 
   const noticeCount =
     advisoryFlags.length +
@@ -129,7 +129,7 @@ export function ReadinessSection() {
         </div>
 
         {blockers.length === 0 ? (
-          <p className="mt-3 text-[14px] text-[#128770]">
+          <p className="mt-3 text-[14px] text-[#0B5D4C]">
             No decisions currently block quotation.
           </p>
         ) : (
@@ -222,7 +222,7 @@ export function ReadinessSection() {
                 className={
                   readiness.invalidatedChangesCount > 0
                     ? 'text-[#BA1A1A]'
-                    : 'text-[#9A6300]'
+                    : 'text-[#7A4D00]'
                 }
               />
               <div>

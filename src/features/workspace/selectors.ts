@@ -1598,7 +1598,7 @@ export function dashboardReadinessStatus(
       label: 'Review required',
       tone: 'review',
       bg: '#FFF0D9',
-      fg: '#8A5800',
+      fg: '#7A4D00',
     };
   }
   return {

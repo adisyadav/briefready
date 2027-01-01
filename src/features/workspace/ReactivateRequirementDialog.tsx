@@ -52,7 +52,7 @@ export function ReactivateRequirementDialog({
 
   const reviewClass =
     item?.reviewStatus === 'reviewed'
-      ? 'bg-[#E2ECE0] text-[#128770]'
+      ? 'bg-[#E2ECE0] text-[#0B5D4C]'
       : 'bg-[#BCE6FA] text-[#1A1B1F]';
 
   function handleClose() {
