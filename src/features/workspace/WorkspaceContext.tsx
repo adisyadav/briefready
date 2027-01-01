@@ -52,6 +52,7 @@ import {
   saveProjectState,
   saveWorkspaceMeta,
 } from './persistence';
+import { ModalDialog } from './primitives';
 import {
   addAppWarnings,
   addProjectWarnings,
@@ -240,7 +241,7 @@ export interface WorkspaceContextValue {
   dismissDashboardWarnings: () => void;
   storageSaved: boolean;
   activeVersionConflict: ProjectVersionConflict | null;
-  reloadLatestProjectVersion: () => boolean;
+  reloadLatestProjectVersion: () => Promise<boolean>;
   dismissVersionConflictBanner: () => void;
 
   proposal: ChangeProposal | null;
@@ -348,6 +349,37 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [versionConflictsByProject, setVersionConflictsByProject] = useState<
     Record<string, ProjectVersionConflict>
   >({});
+  const [confirmDialog, setConfirmDialog] = useState<{
+    title: string;
+    description: string;
+    confirmLabel: string;
+    danger?: boolean;
+  } | null>(null);
+  const confirmResolverRef = useRef<((confirmed: boolean) => void) | null>(null);
+  const requestConfirm = useCallback(
+    (req: {
+      title: string;
+      description: string;
+      confirmLabel: string;
+      danger?: boolean;
+    }): Promise<boolean> => {
+      if (confirmResolverRef.current) {
+        confirmResolverRef.current(false);
+        confirmResolverRef.current = null;
+      }
+      setConfirmDialog(req);
+      return new Promise<boolean>((resolve) => {
+        confirmResolverRef.current = resolve;
+      });
+    },
+    []
+  );
+  const respondConfirm = useCallback((accepted: boolean) => {
+    const resolve = confirmResolverRef.current;
+    confirmResolverRef.current = null;
+    setConfirmDialog(null);
+    resolve?.(accepted);
+  }, []);
   const abortRef = useRef<AbortController | null>(null);
   const screenRef = useRef<AppScreen>(screen);
   const metaRef = useRef<WorkspaceMetaStore>(meta);
@@ -848,10 +880,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     abortRef.current?.abort();
   }, []);
 
-  const loadSampleIntoActiveProject = useCallback(() => {
+  const loadSampleIntoActiveProject = useCallback(async () => {
     if (!activeProjectId || projectsById[activeProjectId]) return;
     const typed = activeMeta?.draftRequestText.trim();
-    if (typed && typed !== briefSampleText.trim() && !window.confirm('Replace the text you typed with the example?')) return;
+    if (typed && typed !== briefSampleText.trim()) {
+      const ok = await requestConfirm({
+        title: 'Replace typed request?',
+        description: 'Replace the text you typed with the built-in example?',
+        confirmLabel: 'Use example',
+      });
+      if (!ok) return;
+    }
     if (!persistProject(briefSampleState(activeProjectId))) return;
     updateActiveMeta((cur) => ({
       ...cur,
@@ -868,6 +907,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     activeProjectId,
     activeMeta?.draftRequestText,
     projectsById,
+    requestConfirm,
     persistProject,
     updateActiveMeta,
     setProjectError,
@@ -902,7 +942,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (projectsById[originProjectId] && !window.confirm('Analyse again? This replaces the current points, answers and client replies for this project.')) return;
+      if (projectsById[originProjectId]) {
+        const ok = await requestConfirm({
+          title: 'Analyse again?',
+          description:
+            'This replaces the current points, answers, and client replies for this project.',
+          confirmLabel: 'Analyse again',
+          danger: true,
+        });
+        if (!ok) return;
+      }
 
       const controller = new AbortController();
       abortRef.current = controller;
@@ -1014,6 +1063,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [
       activeProjectId,
       projectsById,
+      requestConfirm,
       persistProject,
       commitMeta,
       setProjectError,
@@ -1640,11 +1690,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         const versionHint = parsed.existingMetadata
           ? ` (saved version ${parsed.existingMetadata.version}, file version ${imported.version})`
           : '';
-        if (
-          !window.confirm(
-            `A saved project with this ID already exists${versionHint}. Replacing it will overwrite the existing project data and any changes made since the file was exported. Continue?`
-          )
-        ) {
+        const ok = await requestConfirm({
+          title: 'Replace existing project?',
+          description: `A saved project with this ID already exists${versionHint}. Replacing it will overwrite the existing project data and any changes made since the file was exported.`,
+          confirmLabel: 'Replace project',
+          danger: true,
+        });
+        if (!ok) {
           return;
         }
       }
@@ -1726,6 +1778,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       selectedClientId,
       meta.clients,
       projectsById,
+      requestConfirm,
       createClient,
       commitMeta,
       setProjectError,
@@ -1745,14 +1798,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }
   }, [activeProject, activeMeta?.name, setProjectError]);
 
-  const reloadLatestProjectVersion = useCallback((): boolean => {
+  const reloadLatestProjectVersion = useCallback(async (): Promise<boolean> => {
     const projectId = activeProjectIdRef.current;
     if (!projectId) return false;
     const conflict = versionConflictsRef.current[projectId];
     if (conflict) {
-      const confirmed = window.confirm(
-        'Loading the latest saved version will discard your unsaved local changes in this tab. Continue?'
-      );
+      const confirmed = await requestConfirm({
+        title: 'Load latest saved version?',
+        description:
+          'Loading the latest saved version will discard your unsaved local changes in this tab.',
+        confirmLabel: 'Load latest version',
+        danger: true,
+      });
       if (!confirmed) return false;
     }
     const loaded = loadProjectStateById(projectId);
@@ -1794,7 +1851,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setProjectError(projectId, null);
     appendProjectWarnings(projectId, loaded.warnings);
     return true;
-  }, [appendProjectWarnings, commitMeta, setProjectError, setProjectProposal]);
+  }, [
+    appendProjectWarnings,
+    commitMeta,
+    requestConfirm,
+    setProjectError,
+    setProjectProposal,
+  ]);
 
   const dismissVersionConflictBanner = useCallback(() => {
     const projectId = activeProjectIdRef.current;
@@ -2338,6 +2401,33 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   return (
     <WorkspaceContext.Provider value={value}>
       {children}
+      <ModalDialog
+        open={Boolean(confirmDialog)}
+        title={confirmDialog?.title ?? ''}
+        description={confirmDialog?.description}
+        onClose={() => respondConfirm(false)}
+      >
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => respondConfirm(false)}
+            className="br-btn-outline"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={() => respondConfirm(true)}
+            className={
+              confirmDialog?.danger
+                ? 'inline-flex min-h-[2.75rem] cursor-pointer items-center rounded-[10px] bg-[#BA1A1A] px-4 text-sm font-semibold text-white hover:bg-[#991515]'
+                : 'br-btn-navy'
+            }
+          >
+            {confirmDialog?.confirmLabel ?? 'Continue'}
+          </button>
+        </div>
+      </ModalDialog>
     </WorkspaceContext.Provider>
   );
 }

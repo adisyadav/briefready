@@ -401,7 +401,7 @@ export function ProjectWorkspace() {
               conflict={activeVersionConflict}
               projectName={activeMeta.name}
               onLoadLatest={() => {
-                reloadLatestProjectVersion();
+                void reloadLatestProjectVersion();
               }}
               onDismiss={dismissVersionConflictBanner}
             />
