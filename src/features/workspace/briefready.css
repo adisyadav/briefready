@@ -553,57 +553,57 @@ body:has(.br-app) {
 }
 
 /* Gooey Liquid Glass Workspace Navigation (scoped strictly to nav bar) */
+.br-liquid-nav-wrap {
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.br-liquid-nav-wrap::before,
+.br-liquid-nav-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.br-liquid-nav-wrap::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(244, 244, 241, 0.96) 15%,
+    rgba(244, 244, 241, 0) 100%
+  );
+}
+
+.br-liquid-nav-wrap::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(244, 244, 241, 0.96) 15%,
+    rgba(244, 244, 241, 0) 100%
+  );
+}
+
+.br-liquid-nav-wrap[data-fade-left="true"]::before {
+  opacity: 1;
+}
+
+.br-liquid-nav-wrap[data-fade-right="true"]::after {
+  opacity: 1;
+}
+
 .br-liquid-nav-scroll {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 .br-liquid-nav-scroll::-webkit-scrollbar {
   display: none;
-}
-/* Soft edge fades hint that additional tabs sit off-screen on narrow viewports. */
-.br-liquid-nav-scroll[data-fade-right] {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0,
-    #000 calc(100% - 36px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0,
-    #000 calc(100% - 36px),
-    transparent 100%
-  );
-}
-.br-liquid-nav-scroll[data-fade-left] {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 36px,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 36px,
-    #000 100%
-  );
-}
-.br-liquid-nav-scroll[data-fade-left][data-fade-right] {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 36px,
-    #000 calc(100% - 36px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 36px,
-    #000 calc(100% - 36px),
-    transparent 100%
-  );
 }
 
 /* Extended full-width frosted-glass navigation plate integrating tabs + geometric art */
@@ -759,6 +759,27 @@ body:has(.br-app) {
 .br-liquid-tab[data-active="true"] {
   font-weight: 600;
   color: #1a1b1f;
+}
+
+.br-liquid-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(26, 27, 31, 0.08);
+  color: #1a1b1f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.br-liquid-tab[data-active="true"] .br-liquid-tab-count {
+  background: rgba(26, 27, 31, 0.14);
 }
 
 /* Pre-hydration SSR fallback active fill before SVG mounts synchronously */

@@ -200,6 +200,9 @@ export function ClientQuestionsSection() {
   const [replyOpen, setReplyOpen] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [replyAppliedNotice, setReplyAppliedNotice] = useState(false);
+  const [showQuestionsDuringReview, setShowQuestionsDuringReview] = useState<
+    string | null
+  >(null);
 
   if (!activeProject || !activeMeta) return null;
 
@@ -430,7 +433,7 @@ export function ClientQuestionsSection() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold text-[#1A1B1F]">
-                    <label htmlFor="client-reply-text">Paste client reply</label>
+                    Paste client reply
                   </h2>
                   <p className="text-xs text-[#43474F]">
                     Proposed changes are checked against exact reply quotes and
@@ -457,15 +460,23 @@ export function ClientQuestionsSection() {
                 )}
               </div>
 
-              <textarea
-                id="client-reply-text"
-                rows={4}
-                maxLength={MAX_INPUT}
-                value={replyText}
-                onChange={(e) => setReplyText(e.target.value)}
-                placeholder="Paste your client's email or WhatsApp reply here…"
-                className="br-input resize-y text-[15px]"
-              />
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="br-client-reply-input"
+                  className="block text-xs font-semibold text-[#1A1B1F]"
+                >
+                  Client reply message
+                </label>
+                <textarea
+                  id="br-client-reply-input"
+                  rows={4}
+                  maxLength={MAX_INPUT}
+                  value={replyText}
+                  onChange={(e) => setReplyText(e.target.value)}
+                  placeholder="Paste your client's email or WhatsApp reply here…"
+                  className="br-input resize-y text-[15px]"
+                />
+              </div>
 
               {busy && (
                 <p className="text-xs font-medium text-[#1A1B1F]">
@@ -521,125 +532,156 @@ export function ClientQuestionsSection() {
         </div>
       )}
 
-      {/* Priority Filter Bar */}
-      <div className="br-card flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 sm:px-5">
-        <h2 className="text-[14px] font-semibold text-[#1A1B1F]">Priority</h2>
-
-        <div
-          role="group"
-          aria-label="Filter questions by priority"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {(
-            [
-              { id: 'all', label: `All (${counts.all})` },
-              { id: 'high', label: `High (${counts.high})` },
-              { id: 'medium', label: `Medium (${counts.medium})` },
-              { id: 'low', label: `Low (${counts.low})` },
-            ] as const
-          ).map((pill) => {
-            const active = priorityFilter === pill.id;
-
-            return (
-              <button
-                key={pill.id}
-                type="button"
-                aria-pressed={active}
-                data-filter={pill.id}
-                data-selected={active ? 'true' : undefined}
-                onClick={() => {
-                  setOpenPriorityId(null);
-                  setPriorityFilter(pill.id);
-                }}
-                className="br-q-filter-pill"
-              >
-                {pill.id !== 'all' && (
-                  <PriorityShape priority={pill.id} size={12} />
-                )}
-                <span>{pill.label}</span>
-              </button>
-            );
-          })}
+      {/* Priority Filter Bar & Question List (collapsed while reviewing proposed changes) */}
+      {proposal && showQuestionsDuringReview !== proposal.id ? (
+        <div className="br-card flex flex-wrap items-center justify-between gap-2.5 bg-white px-4 py-3 sm:px-5">
+          <div className="min-w-0">
+            <h2 className="text-[14px] font-semibold text-[#1A1B1F]">
+              Open questions ({counts.all})
+            </h2>
+            <p className="text-xs text-[#43474F]">
+              Collapsed while you review proposed changes above.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowQuestionsDuringReview(proposal.id)}
+            className="br-q-action-outline min-h-[36px] px-3.5 text-xs"
+          >
+            Show questions
+          </button>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="br-card flex flex-wrap items-center justify-between gap-2.5 bg-white px-3.5 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-[14px] font-semibold text-[#1A1B1F]">Priority</h2>
+              {proposal && (
+                <button
+                  type="button"
+                  onClick={() => setShowQuestionsDuringReview(null)}
+                  className="cursor-pointer text-xs font-semibold text-[#43474F] underline hover:text-[#1A1B1F]"
+                >
+                  Collapse list
+                </button>
+              )}
+            </div>
 
-      {/* Prioritized Horizontal Question Rows */}
-      <div key={priorityFilter} className="br-q-list-fade space-y-3">
-        {visibleQuestions.map((item) => {
-          const Icon = iconForQuestion(item.text);
-          const isEditing =
-            editingId === item.id && editingKind === item.kind;
-          const isAnswerOpen =
-            item.kind === 'engine' && expandedAnswerId === item.id;
-          const isMenuOpen =
-            openPriorityId === item.id || openMenuId === item.id;
-          const pc =
-            item.kind === 'engine' ? item.decision.pendingChange : undefined;
-          const showReason =
-            item.kind === 'engine' &&
-            Boolean(item.highReason) &&
-            item.highReason !== 'Marked high priority manually.';
-
-          return (
             <div
-              key={item.id}
-              data-priority={item.priority}
-              data-menu-open={isMenuOpen ? 'true' : undefined}
-              className="br-q-card"
+              role="group"
+              aria-label="Filter questions by priority"
+              className="flex flex-wrap items-center gap-1.5 sm:gap-2"
             >
-              {/* Curved 5px left priority accent strip */}
-              <div className="br-q-strip-frame" aria-hidden="true">
-                <div className="br-q-strip" data-priority={item.priority} />
-              </div>
+              {(
+                [
+                  { id: 'all', label: `All (${counts.all})` },
+                  { id: 'high', label: `High (${counts.high})` },
+                  { id: 'medium', label: `Medium (${counts.medium})` },
+                  { id: 'low', label: `Low (${counts.low})` },
+                ] as const
+              ).map((pill) => {
+                const active = priorityFilter === pill.id;
 
-              <div className="py-4 pl-5 pr-4 sm:pl-6 sm:pr-5">
-                <div className="flex items-start gap-3.5 sm:gap-4">
-                  <div
-                    className="br-q-icon-box mt-0.5"
-                    data-priority={item.priority}
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    aria-pressed={active}
+                    data-filter={pill.id}
+                    data-selected={active ? 'true' : undefined}
+                    onClick={() => {
+                      setOpenPriorityId(null);
+                      setPriorityFilter(pill.id);
+                    }}
+                    className="br-q-filter-pill"
                   >
-                    <Icon size={18} />
+                    {pill.id !== 'all' && (
+                      <PriorityShape priority={pill.id} size={12} />
+                    )}
+                    <span>{pill.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Prioritized Horizontal Question Rows */}
+          <div key={priorityFilter} className="br-q-list-fade space-y-2.5 sm:space-y-3">
+            {visibleQuestions.map((item) => {
+              const Icon = iconForQuestion(item.text);
+              const isEditing =
+                editingId === item.id && editingKind === item.kind;
+              const isAnswerOpen =
+                item.kind === 'engine' && expandedAnswerId === item.id;
+              const isMenuOpen =
+                openPriorityId === item.id || openMenuId === item.id;
+              const pc =
+                item.kind === 'engine' ? item.decision.pendingChange : undefined;
+              const showReason =
+                item.kind === 'engine' &&
+                Boolean(item.highReason) &&
+                item.highReason !== 'Marked high priority manually.';
+
+              return (
+                <div
+                  key={item.id}
+                  data-priority={item.priority}
+                  data-menu-open={isMenuOpen ? 'true' : undefined}
+                  className="br-q-card"
+                >
+                  {/* Curved 5px left priority accent strip */}
+                  <div className="br-q-strip-frame" aria-hidden="true">
+                    <div className="br-q-strip" data-priority={item.priority} />
                   </div>
 
-                  <div className="min-w-0 flex-1">
-                    {isEditing ? (
-                      <form
-                        className="flex flex-wrap gap-2"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          saveEdit();
-                        }}
+                  <div className="py-3 pl-4 pr-3 sm:py-4 sm:pl-6 sm:pr-5">
+                    <div className="flex items-start gap-2 sm:gap-4">
+                      <div
+                        className="br-q-icon-box mt-0.5 hidden sm:flex"
+                        data-priority={item.priority}
                       >
-                        <input
-                          value={editingText}
-                          onChange={(e) => setEditingText(e.target.value)}
-                          className="br-input flex-1 py-1.5"
-                        />
-                        <button
-                          type="submit"
-                          className="br-btn-navy text-xs"
-                        >
-                          Save
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingId(null)}
-                          className="br-btn-outline text-xs"
-                        >
-                          Cancel
-                        </button>
-                      </form>
-                    ) : (
-                      <>
-                        <p className="br-card-title">{item.text}</p>
+                        <Icon size={18} />
+                      </div>
 
-                        {showReason && (
-                          <p className="mt-1 text-[13px] font-normal leading-[1.45] text-[#43474F]">
-                            {item.highReason}
-                          </p>
-                        )}
+                      <div className="min-w-0 flex-1">
+                        {isEditing ? (
+                          <form
+                            className="flex flex-wrap gap-2"
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              saveEdit();
+                            }}
+                          >
+                            <input
+                              value={editingText}
+                              onChange={(e) => setEditingText(e.target.value)}
+                              className="br-input flex-1 py-1.5"
+                            />
+                            <button
+                              type="submit"
+                              className="br-btn-navy text-xs"
+                            >
+                              Save
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingId(null)}
+                              className="br-btn-outline text-xs"
+                            >
+                              Cancel
+                            </button>
+                          </form>
+                        ) : (
+                          <>
+                            <p className="br-card-title">{item.text}</p>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                            {showReason && (
+                              <p className="mt-1 text-[12.5px] font-normal leading-[1.4] text-[#43474F] sm:text-[13px] sm:leading-[1.45]">
+                                {item.highReason}
+                              </p>
+                            )}
+
+                            <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-3 sm:gap-2.5">
                           {/* Custom accessible Bauhaus Priority selector */}
                           <PrioritySelector
                             id={`prio-${item.id}`}
@@ -1067,7 +1109,9 @@ export function ClientQuestionsSection() {
           <PlusIcon size={16} />
           Add question
         </button>
-      </div>
+          </div>
+        </>
+      )}
 
       {/* Answered Questions with PR #6 Reopen Control */}
       {resolvedDecisions.length > 0 && (
@@ -1274,7 +1318,7 @@ export function ClientQuestionsSection() {
                               : [...prev, dec.id]
                           )
                         }
-                        className="mt-0.5 h-4 w-4 accent-[#1A1B1F]"
+                        className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-[#1A1B1F]"
                       />
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <p className="font-semibold text-[#1A1B1F]">
@@ -1472,7 +1516,7 @@ function ProposalReviewer({
           const checked = !skippedKeys.includes(row.key);
           const badgeBg =
             row.tone === 'confirmed'
-              ? 'bg-[#E2ECE0] text-[#128770]'
+              ? 'bg-[#E2ECE0] text-[#0B5D4C]'
               : row.tone === 'unclear'
                 ? 'bg-[#FFF0D9] text-[#1A1B1F]'
                 : row.tone === 'missing'
@@ -1499,7 +1543,7 @@ function ProposalReviewer({
                         : [...prev, row.key]
                     )
                   }
-                  className="mt-1 h-4 w-4 accent-[#1A1B1F]"
+                  className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-[#1A1B1F]"
                 />
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <span

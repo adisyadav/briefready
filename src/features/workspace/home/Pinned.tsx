@@ -44,7 +44,7 @@ export function Pinned({ demo }: SectionProps) {
 
     const s = track.current.getBoundingClientRect();
     const p = clamp(-s.top / Math.max(1, s.height - vh));
-    set(track.current, '--open', ease(clamp((vh * 0.98 - s.top) / (vh * 0.55))));
+    set(track.current, '--open', ease(clamp((vh * 0.9 - s.top) / (vh * 0.6))));
     set(track.current, '--p', p);
     each(track.current, '.p-big', (i) =>
       i === 0

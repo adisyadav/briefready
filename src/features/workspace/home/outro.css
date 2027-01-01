@@ -32,7 +32,7 @@ body:has(.lp) footer:not(.lp footer) { display: none; }
 .o-faq details[open]::details-content { height: auto; }
 
 /* 3. the words arrive one after another while the stage is held; --p is set by Outro.tsx */
-.o-track { height: 260vh; }
+.o-track { height: 140vh; }
 .o-words { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; font-size: clamp(3.2rem, min(8.6vw, 15svh), 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 .o-words span { --t: clamp(0, 1 + var(--p, 0) * 7.5 - var(--i), 1); position: absolute; left: var(--x); top: var(--y); white-space: nowrap; opacity: var(--t); transform: translate(calc((1 - var(--t)) * var(--from)), calc((1 - var(--t)) * 12vh)); }
 
