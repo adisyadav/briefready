@@ -351,6 +351,8 @@ body:has(.br-app) {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   text-align: left;
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), filter 0.18s ease;
@@ -369,6 +371,7 @@ body:has(.br-app) {
   margin-bottom: -1px;
 }
 .br-folder-body {
+  min-width: 0;
   border-top-right-radius: 14px;
   border-bottom-left-radius: 14px;
   border-bottom-right-radius: 14px;

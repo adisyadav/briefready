@@ -266,13 +266,13 @@ export function EditableBriefSection() {
                     className="border-b border-[#E4E5E0] pb-5"
                   >
                     {projectRow && (
-                      <h2 className="br-heading text-[22px] font-bold tracking-tight text-[#1A1B1F] sm:text-[26px]">
+                      <h2 className="br-heading break-words [overflow-wrap:anywhere] text-[22px] font-bold tracking-tight text-[#1A1B1F] sm:text-[26px]">
                         {projectRow.value}
                       </h2>
                     )}
                     <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[14px] text-[#43474F]">
                       {clientRow && (
-                        <span>
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">
                           <strong className="font-semibold text-[#1A1B1F]">
                             Client:
                           </strong>{' '}
@@ -284,7 +284,10 @@ export function EditableBriefSection() {
                           (p) => !/^(Client|Project)$/i.test(p.label)
                         )
                         .map((p) => (
-                          <span key={p.label}>
+                          <span
+                            key={p.label}
+                            className="min-w-0 break-words [overflow-wrap:anywhere]"
+                          >
                             <strong className="font-semibold text-[#1A1B1F]">
                               {p.label}:
                             </strong>{' '}
@@ -309,12 +312,12 @@ export function EditableBriefSection() {
                       {block.pairs.map((pair) => (
                         <div
                           key={pair.label}
-                          className="rounded-xl border border-[#E8E9E4] bg-[#FAF9F6] px-4 py-3"
+                          className="min-w-0 rounded-xl border border-[#E8E9E4] bg-[#FAF9F6] px-4 py-3"
                         >
                           <dt className="text-[12px] font-semibold text-[#43474F]">
                             {pair.label}
                           </dt>
-                          <dd className="mt-1">
+                          <dd className="mt-1 break-words [overflow-wrap:anywhere]">
                             {renderSpecValue(pair.value)}
                           </dd>
                         </div>

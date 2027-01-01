@@ -290,25 +290,25 @@ export function ProjectWorkspace() {
           </div>
 
           {/* Full desktop/tablet header (>=768px) */}
-          <div className="mx-auto hidden max-w-[86rem] flex-wrap items-center justify-between gap-3 px-6 py-3 md:flex">
-            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <div className="mx-auto hidden max-w-[86rem] items-center justify-between gap-2 px-4 py-2.5 md:flex lg:gap-3 lg:px-6 lg:py-3">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 lg:gap-2.5">
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
-                className="br-heading min-h-[44px] cursor-pointer text-[20px] font-bold tracking-tight text-[#1A1B1F]"
+                className="br-heading min-h-[44px] shrink-0 cursor-pointer text-[18px] font-bold tracking-tight text-[#1A1B1F] lg:text-[20px]"
               >
                 BriefReady
               </button>
 
               <span
-                className="hidden h-5 w-px bg-[#A8C3A8]/70 sm:inline-block"
+                className="hidden h-5 w-px shrink-0 bg-[#A8C3A8]/70 lg:inline-block"
                 aria-hidden="true"
               />
 
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55"
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55 lg:px-3"
               >
                 <HomeIcon size={15} />
                 <span>Home</span>
@@ -317,36 +317,42 @@ export function ProjectWorkspace() {
               <button
                 type="button"
                 onClick={() => setScreen('dashboard')}
-                className="br-btn-soft"
+                className="br-btn-soft shrink-0 whitespace-nowrap"
               >
                 <ArrowLeftIcon size={14} />
                 <span>Client Workspace</span>
               </button>
 
-              <div className="min-w-0 pl-1">
-                <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1 pl-1">
+                <div className="flex min-w-0 items-center gap-2">
                   <span
                     className="h-3 w-3 shrink-0 rounded-full ring-1 ring-[#1A1B1F]/15"
                     style={{ backgroundColor: folderDotColor }}
                     aria-hidden="true"
                   />
-                  <span className="truncate text-sm font-bold text-[#1A1B1F]">
+                  <span
+                    className="truncate text-sm font-bold text-[#1A1B1F]"
+                    title={activeMeta.name}
+                  >
                     {activeMeta.name}
                   </span>
                 </div>
-                <p className="truncate text-xs text-[#43474F]">
+                <p
+                  className="truncate text-xs text-[#43474F]"
+                  title={`Home / Client Dashboard / ${activeClient?.name ?? 'Client'} / ${activeMeta.name}`}
+                >
                   Home / Client Dashboard / {activeClient?.name ?? 'Client'} /{' '}
                   {activeMeta.name}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               {activeProject && (
                 <button
                   type="button"
                   onClick={exportActiveProject}
-                  className="br-btn-charcoal"
+                  className="br-btn-charcoal whitespace-nowrap"
                 >
                   <DownloadIcon size={14} />
                   Export backup
@@ -439,7 +445,7 @@ export function ProjectWorkspace() {
       {/* Active Section Content — keyed by project ID so switching projects clears stale section-local notices without ever unmounting while typing */}
       <main
         key={activeProjectId ?? 'no-project'}
-        className="mx-auto w-full max-w-[86rem] flex-1 px-6 py-7"
+        className="mx-auto w-full min-w-0 max-w-[86rem] flex-1 px-4 py-6 sm:px-6 sm:py-7"
       >
         {section === 'input' && <RequestInputSection />}
         {section === 'analysis' && activeProject && <RequirementAnalysisSection />}

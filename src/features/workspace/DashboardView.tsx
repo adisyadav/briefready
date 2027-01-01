@@ -187,11 +187,11 @@ export function DashboardView() {
       )}
 
       {/* Main Two-Column Dashboard matching approved visual reference */}
-      <div className="mx-auto grid w-full max-w-[92rem] flex-1 md:grid-cols-[276px_1fr]">
+      <div className="mx-auto grid w-full max-w-[92rem] flex-1 grid-cols-1 md:grid-cols-[276px_minmax(0,1fr)]">
         {/* Left Sidebar — Clients */}
         <aside
           aria-label="Clients"
-          className="br-dash-sidebar flex flex-col border-b md:border-b-0 md:border-r"
+          className="br-dash-sidebar flex min-w-0 flex-col border-b md:border-b-0 md:border-r"
         >
           <div className="p-5 pb-4">
             <p className="text-[13px] font-semibold text-[#1A1B1F]">
@@ -301,7 +301,7 @@ export function DashboardView() {
         </aside>
 
         {/* Main Project Folders Grid */}
-        <main className="bg-[var(--dash-canvas-bg)] p-6 sm:px-10 sm:py-9">
+        <main className="min-w-0 bg-[var(--dash-canvas-bg)] p-6 sm:px-10 sm:py-9">
           {!selectedClient ? (
             <div className="br-card mx-auto mt-10 max-w-md p-8 text-center">
               <h1 className="text-xl font-bold text-[#1A1B1F]">
@@ -324,10 +324,10 @@ export function DashboardView() {
               </button>
             </div>
           ) : (
-            <div className="mx-auto max-w-5xl">
+            <div className="mx-auto min-w-0 max-w-5xl">
               <div className="flex items-start justify-between gap-6">
-                <div className="min-w-0 pt-1">
-                  <h1 className="break-words text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1A1B1F] sm:text-[44px]">
+                <div className="min-w-0 flex-1 pt-1">
+                  <h1 className="break-words [overflow-wrap:anywhere] text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1A1B1F] sm:text-[44px]">
                     {selectedClient.name}
                   </h1>
                   <p className="mt-2 text-[15px] font-medium text-[#4A5349]">
@@ -342,7 +342,7 @@ export function DashboardView() {
 
               {visibleProjects.length === 0 ? (
                 <div className="mt-6 rounded-2xl border border-dashed border-[#C7CCC3] bg-[#F1F2EF] p-10 text-center">
-                  <p className="font-semibold text-[#1A1B1F]">
+                  <p className="break-words [overflow-wrap:anywhere] font-semibold text-[#1A1B1F]">
                     No projects for {selectedClient.name} yet
                   </p>
                   <p className="mt-1 text-sm text-[#4A5349]">
@@ -359,7 +359,7 @@ export function DashboardView() {
                   </button>
                 </div>
               ) : (
-                <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
                   {visibleProjects.map((folder) => {
                     const palette = FOLDER_COLORS[folder.color];
                     const projectState = projectsById[folder.id];
@@ -473,10 +473,11 @@ export function DashboardView() {
                             </div>
                           </div>
 
-                          <div className="mt-7">
+                          <div className="mt-7 min-w-0">
                             <h2
                               className="truncate text-[21px] font-bold tracking-[-0.015em]"
                               style={{ color: palette.text }}
+                              title={folder.name}
                             >
                               {folder.name}
                             </h2>
