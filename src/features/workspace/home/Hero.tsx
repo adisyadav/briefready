@@ -114,8 +114,21 @@ export function Hero({ onPaste, onExample }: SectionProps) {
     return () => { clearTimeout(start); clearInterval(timer); };
   }, [still, loading]);
 
+  // Share paused/reduced-motion state across all landing sections so nothing stays mid-blur.
+  useEffect(() => {
+    document.body.toggleAttribute('data-lp-still', still);
+    window.dispatchEvent(new Event('resize'));
+    return () => {
+      document.body.removeAttribute('data-lp-still');
+    };
+  }, [still]);
+
   // the header slides away going down the page and returns going up
   useEffect(() => {
+    if (still) {
+      document.body.removeAttribute('data-h-away');
+      return;
+    }
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -125,7 +138,7 @@ export function Hero({ onPaste, onExample }: SectionProps) {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.removeEventListener('scroll', onScroll); document.body.removeAttribute('data-h-away'); };
-  }, []);
+  }, [still]);
 
   return (
     <section className="h-hero" data-still={still || undefined} style={vars({ '--w': `${wait}ms` })}>

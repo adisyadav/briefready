@@ -28,7 +28,9 @@ export function Pinned({ demo }: SectionProps) {
   // Each part has its own start and end, so positions are measured here rather than taken from the hook.
   useProgress(root, () => {
     if (!root.current || !text.current || !track.current || !grid.current) return;
-    const on = window.matchMedia(MOTION).matches;
+    const on =
+      window.matchMedia(MOTION).matches &&
+      !document.body.hasAttribute('data-lp-still');
     const vh = window.innerHeight;
     const set = (el: HTMLElement, name: string, n: number) => {
       if (on) el.style.setProperty(name, n.toFixed(3));
