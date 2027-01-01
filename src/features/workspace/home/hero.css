@@ -49,8 +49,9 @@ body:has(.lp) .topbar { --lp-ink: #0b0b0b; }
 @keyframes h-ink { from { stroke-dashoffset: 1; opacity: 0; } }
 
 /* Headline and intro */
-.h-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(18rem, 29vw, 30rem); align-items: end; gap: 2rem; padding: clamp(1.75rem, 5vh, 3.5rem) clamp(16px, 2.2vw, 30px) 1.5rem; }
-.lp .h-title { font-size: clamp(3.25rem, 5.5vw, 7rem); line-height: 1; letter-spacing: -.05em; text-wrap: wrap; }
+.h-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(17.5rem, 23vw, 24rem); align-items: end; gap: clamp(1.25rem, 1.8vw, 1.75rem); padding: clamp(1.5rem, 4.5vh, 3rem) clamp(16px, 2.2vw, 30px) 1.5rem; }
+/* Out-specify main.lp h1:not(.mega) in globals.css so the desktop hero scales up properly */
+main.lp .h-head h1.h-title { font-stretch: 100%; font-size: clamp(3.6rem, 6.2vw, 7.5rem); line-height: .96; letter-spacing: -.05em; text-wrap: wrap; }
 .h-line { display: block; animation: h-in .7s var(--w) ease-out backwards; }
 .h-phrase { white-space: pre; padding-bottom: .12em; animation: none; }
 .h-phrase > span { display: inline-block; animation: h-in .5s calc(var(--w) + var(--i) * 38ms) ease-out backwards, h-out .3s calc(var(--w) + 2.9s + var(--i) * 14ms) ease-in forwards; }
@@ -99,7 +100,7 @@ body:has(.lp) .topbar { --lp-ink: #0b0b0b; }
 
 @media (max-width: 1099px) {
   .h-head { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .lp .h-title { font-size: clamp(2.1rem, 11vw, 4.5rem); }
+  main.lp .h-head h1.h-title { font-size: clamp(2.15rem, 10.5vw, 4.5rem); }
   .h-intro { max-width: 32rem; }
 }
 /* Phones: the middle five columns, larger, with the labels tucked inside the uprights */
