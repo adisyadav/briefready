@@ -472,6 +472,41 @@
   box-shadow: 0 2px 8px rgba(26, 27, 31, 0.05);
 }
 
+@media (max-width: 639px) {
+  .br-q-root .br-card-title {
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  .br-q-action-sky,
+  .br-q-action-charcoal,
+  .br-q-action-outline {
+    min-height: 38px;
+    padding: 0 0.85rem;
+    font-size: 13px;
+  }
+  .br-q-filter-pill {
+    min-height: 34px;
+    padding: 0 0.72rem;
+    font-size: 12.5px;
+  }
+  .br-q-prio-trigger {
+    min-height: 34px;
+    min-width: 92px;
+    padding: 0 0.7rem;
+    font-size: 12.5px;
+  }
+  .br-q-record-btn {
+    min-height: 34px;
+    padding: 0 0.75rem;
+    font-size: 12.5px;
+  }
+  .br-q-add-btn {
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    font-size: 13.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .br-q-root *,
   .br-q-popover,

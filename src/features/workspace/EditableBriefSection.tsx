@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {
   DownloadIcon,
+  PencilIcon,
   PlusIcon,
   RotateCcwIcon,
   TrashIcon,
@@ -11,6 +12,74 @@ import { downloadTextFile } from './persistence';
 import { CopyActionButton, ModalDialog } from './primitives';
 import { buildStructuredBrief, conditionalScopeEntries } from './selectors';
 import { useWorkspaceContext } from './WorkspaceContext';
+
+type ParsedBlock =
+  | { kind: 'kicker'; text: string }
+  | { kind: 'meta'; pairs: Array<{ label: string; value: string }> }
+  | { kind: 'section'; heading: string; lines: string[] }
+  | { kind: 'specs'; pairs: Array<{ label: string; value: string }> }
+  | { kind: 'paragraph'; lines: string[] };
+
+function parseBriefDocument(text: string): ParsedBlock[] {
+  const rawBlocks = text
+    .split(/\n{2,}/)
+    .map((b) =>
+      b
+        .split('\n')
+        .map((l) => l.trimEnd())
+        .filter((l) => l.trim().length > 0)
+    )
+    .filter((lines) => lines.length > 0);
+
+  const blocks: ParsedBlock[] = [];
+  for (let i = 0; i < rawBlocks.length; i++) {
+    const lines = rawBlocks[i]!;
+    if (i === 0 && lines.length === 1 && lines[0] === 'PROJECT BRIEF') {
+      blocks.push({ kind: 'kicker', text: lines[0] });
+      continue;
+    }
+
+    const first = lines[0]!;
+    if (first.endsWith(':') && lines.length > 1) {
+      blocks.push({
+        kind: 'section',
+        heading: first.slice(0, -1),
+        lines: lines.slice(1),
+      });
+      continue;
+    }
+
+    const allKeyValue = lines.every((line) => /^[^•\-][^:]{1,48}:\s+.+$/.test(line));
+    if (allKeyValue) {
+      const pairs = lines.map((line) => {
+        const colon = line.indexOf(':');
+        return {
+          label: line.slice(0, colon).trim(),
+          value: line.slice(colon + 1).trim(),
+        };
+      });
+      const isHeaderMeta =
+        pairs.length <= 3 &&
+        pairs.every((p) => /^(Client|Project)$/i.test(p.label));
+      blocks.push({ kind: isHeaderMeta ? 'meta' : 'specs', pairs });
+      continue;
+    }
+
+    blocks.push({ kind: 'paragraph', lines });
+  }
+  return blocks;
+}
+
+function renderSpecValue(value: string) {
+  if (/^To be confirmed$/i.test(value.trim())) {
+    return (
+      <span className="inline-flex rounded-full bg-[#FFF0D9] px-2.5 py-0.5 text-[12px] font-semibold text-[#7A4D00]">
+        To be confirmed
+      </span>
+    );
+  }
+  return <span className="text-[14.5px] text-[#1A1B1F]">{value}</span>;
+}
 
 export function EditableBriefSection() {
   const {
@@ -25,6 +94,7 @@ export function EditableBriefSection() {
     setSection,
   } = useWorkspaceContext();
 
+  const [isEditing, setIsEditing] = useState(false);
   const [addSectionOpen, setAddSectionOpen] = useState(false);
   const [sectionHeading, setSectionHeading] = useState('');
   const [sectionContent, setSectionContent] = useState('');
@@ -61,6 +131,19 @@ export function EditableBriefSection() {
         <h1 className="br-section-title">Project brief</h1>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={isEditing}
+            onClick={() => setIsEditing((v) => !v)}
+            className={
+              isEditing
+                ? 'br-btn-sky'
+                : 'br-btn-outline'
+            }
+          >
+            <PencilIcon size={15} />
+            {isEditing ? 'Done editing' : 'Edit'}
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -138,19 +221,174 @@ export function EditableBriefSection() {
         </div>
       )}
 
-      {/* Editable White Document Surface matching approved screenshot */}
-      <div className="br-card bg-white p-2 sm:p-3">
-        <label htmlFor="br-editable-brief" className="sr-only">
-          Editable project brief
-        </label>
-        <textarea
-          id="br-editable-brief"
-          rows={Math.max(18, briefText.split('\n').length)}
-          value={briefText}
-          onChange={(e) => setBriefDraft(compiledText, e.target.value)}
-          className="min-h-[42rem] w-full resize-y rounded-xl border-0 bg-white px-5 py-4 text-[15px] leading-7 text-[#1A1B1F] focus:outline-none"
-        />
-      </div>
+      {/* Full-height Clean Document View OR Full-height Editable Mode */}
+      {isEditing ? (
+        <div className="br-card bg-white p-2 sm:p-3">
+          <label htmlFor="br-editable-brief" className="sr-only">
+            Editable project brief
+          </label>
+          <textarea
+            id="br-editable-brief"
+            rows={Math.max(18, briefText.split('\n').length + 2)}
+            value={briefText}
+            onChange={(e) => setBriefDraft(compiledText, e.target.value)}
+            className="w-full resize-y rounded-xl border-0 bg-white px-4 py-4 text-[15px] leading-7 text-[#1A1B1F] focus:outline-none sm:px-5"
+          />
+        </div>
+      ) : (
+        <article
+          aria-label="Project brief document"
+          className="br-card bg-white px-5 py-6 sm:px-8 sm:py-8"
+        >
+          <div className="space-y-6">
+            {parseBriefDocument(briefText).map((block, bIdx) => {
+              if (block.kind === 'kicker') {
+                return (
+                  <p
+                    key={`kicker-${bIdx}`}
+                    className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#43474F]"
+                  >
+                    {block.text}
+                  </p>
+                );
+              }
+
+              if (block.kind === 'meta') {
+                const projectRow = block.pairs.find((p) =>
+                  /^Project$/i.test(p.label)
+                );
+                const clientRow = block.pairs.find((p) =>
+                  /^Client$/i.test(p.label)
+                );
+                return (
+                  <header
+                    key={`meta-${bIdx}`}
+                    className="border-b border-[#E4E5E0] pb-5"
+                  >
+                    {projectRow && (
+                      <h2 className="br-heading text-[22px] font-bold tracking-tight text-[#1A1B1F] sm:text-[26px]">
+                        {projectRow.value}
+                      </h2>
+                    )}
+                    <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[14px] text-[#43474F]">
+                      {clientRow && (
+                        <span>
+                          <strong className="font-semibold text-[#1A1B1F]">
+                            Client:
+                          </strong>{' '}
+                          {clientRow.value}
+                        </span>
+                      )}
+                      {block.pairs
+                        .filter(
+                          (p) => !/^(Client|Project)$/i.test(p.label)
+                        )
+                        .map((p) => (
+                          <span key={p.label}>
+                            <strong className="font-semibold text-[#1A1B1F]">
+                              {p.label}:
+                            </strong>{' '}
+                            {p.value}
+                          </span>
+                        ))}
+                    </div>
+                  </header>
+                );
+              }
+
+              if (block.kind === 'specs') {
+                return (
+                  <section
+                    key={`specs-${bIdx}`}
+                    className="border-t border-[#E4E5E0] pt-5"
+                  >
+                    <h3 className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#43474F]">
+                      Project specifications
+                    </h3>
+                    <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {block.pairs.map((pair) => (
+                        <div
+                          key={pair.label}
+                          className="rounded-xl border border-[#E8E9E4] bg-[#FAF9F6] px-4 py-3"
+                        >
+                          <dt className="text-[12px] font-semibold text-[#43474F]">
+                            {pair.label}
+                          </dt>
+                          <dd className="mt-1">
+                            {renderSpecValue(pair.value)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                );
+              }
+
+              if (block.kind === 'section') {
+                const isBullets = block.lines.every((l) =>
+                  /^[•\-]\s+/.test(l.trim())
+                );
+                const isConditional = /conditional|conditions/i.test(
+                  block.heading
+                );
+                const isUnresolved = /unresolved|pending/i.test(block.heading);
+                return (
+                  <section
+                    key={`sec-${bIdx}-${block.heading}`}
+                    className={bIdx > 1 ? 'border-t border-[#E4E5E0] pt-5' : ''}
+                  >
+                    <h3 className="text-[16px] font-semibold text-[#1A1B1F]">
+                      {block.heading}
+                    </h3>
+                    {isBullets ? (
+                      <ul className="mt-2.5 space-y-2">
+                        {block.lines.map((line, lIdx) => {
+                          const clean = line.trim().replace(/^[•\-]\s+/, '');
+                          return (
+                            <li
+                              key={lIdx}
+                              className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#1A1B1F]"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`mt-2 h-2 w-2 shrink-0 rounded-full ${
+                                  isConditional
+                                    ? 'bg-[#F3BC76]'
+                                    : isUnresolved
+                                      ? 'bg-[#FA8F65]'
+                                      : 'bg-[#128770]'
+                                }`}
+                              />
+                              <span>{clean}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : (
+                      <div className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-[#1A1B1F]">
+                        {block.lines.map((line, lIdx) => (
+                          <p key={lIdx}>{line}</p>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                );
+              }
+
+              return (
+                <div
+                  key={`para-${bIdx}`}
+                  className="space-y-1.5 text-[15px] leading-relaxed text-[#1A1B1F]"
+                >
+                  {block.lines.map((line, lIdx) => (
+                    <p key={lIdx}>{line}</p>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </article>
+      )}
 
       {hasCosmeticEdits && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#43474F]">
@@ -201,8 +439,8 @@ export function EditableBriefSection() {
       )}
 
       <p className="text-xs text-[#43474F]">
-        Built directly from your saved project notes. Anything still undecided
-        stays marked “To be confirmed”.
+        Working draft generated deterministically from one authoritative project
+        state. Unresolved fields remain explicitly marked “To be confirmed”.
       </p>
 
       {/* Add Section Modal */}

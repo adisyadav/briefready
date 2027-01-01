@@ -8,6 +8,7 @@ import {
   ChevronRightIcon,
   DownloadIcon,
   HomeIcon,
+  MoreHorizontalIcon,
   RotateCcwIcon,
   XIcon,
 } from './icons';
@@ -17,14 +18,15 @@ import { EditableBriefSection } from './EditableBriefSection';
 import { NavGeometricStrip } from './GeometricArt';
 import { LiquidGlassNav } from './LiquidGlassNav';
 import { downloadProjectJson, formatProjectJson } from './persistence';
-import { CopyActionButton } from './primitives';
+import { CopyActionButton, DropdownMenu, MenuItem } from './primitives';
+import { confirmedItems, missingDecisions, unclearItems } from './selectors';
 import {
   ReadinessSection,
   RequirementHistorySection,
 } from './ReadinessHistorySection';
 import { RequestInputSection } from './RequestInputSection';
 import { RequirementAnalysisSection } from './RequirementAnalysisSection';
-import type { WorkspaceSection } from './types';
+import { FOLDER_COLORS, type WorkspaceSection } from './types';
 import { WarningBanner } from './WarningBanner';
 import {
   useWorkspaceContext,
@@ -214,13 +216,82 @@ export function ProjectWorkspace() {
     return null;
   }
 
+  const folderDotColor = FOLDER_COLORS[activeMeta.color]?.hex ?? '#FA8F65';
+
+  const analysisCount = activeProject
+    ? confirmedItems(activeProject).length +
+      unclearItems(activeProject).length +
+      missingDecisions(activeProject).length
+    : undefined;
+
+  const openQuestionsCount = activeProject
+    ? activeProject.decisions.filter(
+        (d) =>
+          d.status === 'open' && !activeMeta.hiddenDecisionIds.includes(d.id)
+      ).length + activeMeta.customQuestions.length
+    : undefined;
+
   return (
     <div className="br-fade-in flex min-h-dvh flex-col bg-[#F0F0EE] text-[#1A1B1F]">
-      {/* Sticky Workspace Header (Sage top band + Neutral nav band with geometric artwork) */}
-      <header className="sticky top-0 z-30">
+      {/* Workspace Header: 56px non-sticky single row on phones (<768px) with only tabs pinned; full sticky header on >=768px */}
+      <header className="contents md:sticky md:top-0 md:z-30 md:block">
         <div className="br-workspace-header">
-          <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2.5">
+          {/* Compact 56px single-row phone header (<768px) */}
+          <div className="flex h-14 items-center gap-2 px-3 md:hidden">
+            <button
+              type="button"
+              aria-label="Back to Client Workspace"
+              onClick={() => setScreen('dashboard')}
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/80 text-[#1A1B1F] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1B1F]"
+            >
+              <ArrowLeftIcon size={17} />
+            </button>
+
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-[#1A1B1F]/15"
+                style={{ backgroundColor: folderDotColor }}
+                aria-hidden="true"
+              />
+              <span className="truncate text-[15px] font-bold text-[#1A1B1F]">
+                {activeMeta.name}
+              </span>
+            </div>
+
+            <DropdownMenu
+              label="Project menu"
+              trigger={<MoreHorizontalIcon size={18} />}
+            >
+              {(close) => (
+                <>
+                  <MenuItem
+                    onClick={() => {
+                      close();
+                      setScreen('landing');
+                    }}
+                  >
+                    <HomeIcon size={14} />
+                    Home
+                  </MenuItem>
+                  {activeProject && (
+                    <MenuItem
+                      onClick={() => {
+                        close();
+                        exportActiveProject();
+                      }}
+                    >
+                      <DownloadIcon size={14} />
+                      Export backup
+                    </MenuItem>
+                  )}
+                </>
+              )}
+            </DropdownMenu>
+          </div>
+
+          {/* Full desktop/tablet header (>=768px) */}
+          <div className="mx-auto hidden max-w-[86rem] flex-wrap items-center justify-between gap-3 px-6 py-3 md:flex">
+            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
@@ -237,7 +308,7 @@ export function ProjectWorkspace() {
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
-                className="hidden min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55 sm:inline-flex"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55"
               >
                 <HomeIcon size={15} />
                 <span>Home</span>
@@ -246,23 +317,24 @@ export function ProjectWorkspace() {
               <button
                 type="button"
                 onClick={() => setScreen('dashboard')}
-                className="br-btn-soft px-2 sm:px-3"
+                className="br-btn-soft"
               >
                 <ArrowLeftIcon size={14} />
-                <span className="sr-only sm:not-sr-only">Client Workspace</span>
+                <span>Client Workspace</span>
               </button>
 
-              <div className="min-w-0 basis-full pl-1 sm:basis-auto">
+              <div className="min-w-0 pl-1">
                 <div className="flex items-center gap-2">
                   <span
-                    className="h-3 w-3 shrink-0 rounded-full bg-[#FA8F65]"
+                    className="h-3 w-3 shrink-0 rounded-full ring-1 ring-[#1A1B1F]/15"
+                    style={{ backgroundColor: folderDotColor }}
                     aria-hidden="true"
                   />
                   <span className="truncate text-sm font-bold text-[#1A1B1F]">
                     {activeMeta.name}
                   </span>
                 </div>
-                <p className="hidden truncate text-xs text-[#43474F] sm:block">
+                <p className="truncate text-xs text-[#43474F]">
                   Home / Client Dashboard / {activeClient?.name ?? 'Client'} /{' '}
                   {activeMeta.name}
                 </p>
@@ -285,14 +357,20 @@ export function ProjectWorkspace() {
         </div>
 
         {/* Extended Full-Width Liquid Glass Navigation Plate + Integrated Geometric Artwork */}
-        <div className="br-nav-row">
-          <div className="mx-auto max-w-[86rem] px-2 py-1 sm:px-6 sm:py-2">
+        <div className="br-nav-row sticky top-0 z-30 md:static">
+          <div className="mx-auto max-w-[86rem] px-3 py-1.5 md:px-6 md:py-2">
             <div className="br-nav-plate">
               <LiquidGlassNav
                 embedded
                 items={WORKSPACE_TABS.map((tab) => ({
                   id: tab.id,
                   label: tab.label,
+                  count:
+                    tab.id === 'analysis'
+                      ? analysisCount
+                      : tab.id === 'questions'
+                        ? openQuestionsCount
+                        : undefined,
                   disabled: tab.requiresProject && !activeProject,
                 }))}
                 activeId={section}

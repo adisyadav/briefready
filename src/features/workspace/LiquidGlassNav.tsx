@@ -20,6 +20,7 @@ import {
 export interface LiquidNavItem<T extends string = string> {
   id: T;
   label: string;
+  count?: number;
   disabled?: boolean;
 }
 
@@ -59,6 +60,8 @@ export function LiquidGlassNav<T extends string>({
   const rawId = useId();
   const filterId = `br-goo-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<Partial<Record<T, HTMLButtonElement | null>>>({});
 
@@ -153,6 +156,32 @@ export function LiquidGlassNav<T extends string>({
     [cancelLoop, measureTab, paintFrame, syncCanvasMetrics]
   );
 
+  const updateScrollFades = useCallback(() => {
+    const scroller = scrollRef.current;
+    const wrap = wrapRef.current;
+    if (!scroller || !wrap) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    const hasOverflow = maxScroll > 4;
+    wrap.dataset.fadeLeft = hasOverflow && scroller.scrollLeft > 4 ? 'true' : 'false';
+    wrap.dataset.fadeRight =
+      hasOverflow && scroller.scrollLeft < maxScroll - 4 ? 'true' : 'false';
+  }, []);
+
+  const ensureActiveTabVisible = useCallback(
+    (id: T, smooth: boolean) => {
+      const scroller = scrollRef.current;
+      const btn = buttonRefs.current[id];
+      if (!scroller || !btn) return;
+      if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
+      btn.scrollIntoView?.({
+        behavior: smooth ? 'smooth' : 'auto',
+        inline: 'center',
+        block: 'nearest',
+      });
+    },
+    []
+  );
+
   // Initial synchronous layout measurement + animated liquid transitions on activeId change.
   useLayoutEffect(() => {
     const prevId = activeIdRef.current;
@@ -169,6 +198,8 @@ export function LiquidGlassNav<T extends string>({
     if (!animRef.current || prevId === activeId || reducedMotion) {
       snapToActive(activeId);
       markLiquidReady();
+      ensureActiveTabVisible(activeId, false);
+      updateScrollFades();
       return;
     }
 
@@ -198,25 +229,24 @@ export function LiquidGlassNav<T extends string>({
     rafRef.current = requestAnimationFrame(tick);
 
     // Keep the newly selected tab comfortably visible on narrow mobile viewports.
-    const activeBtn = buttonRefs.current[activeId];
-    activeBtn?.scrollIntoView?.({
-      behavior: reducedMotion ? 'auto' : 'smooth',
-      inline: 'nearest',
-      block: 'nearest',
-    });
+    ensureActiveTabVisible(activeId, !reducedMotion);
+    updateScrollFades();
   }, [
     activeId,
     cancelLoop,
+    ensureActiveTabVisible,
     markLiquidReady,
     measureTab,
     paintFrame,
     snapToActive,
     syncCanvasMetrics,
+    updateScrollFades,
   ]);
 
   // Keep SVG indicator perfectly aligned across window resizes and webfont swaps.
   useEffect(() => {
     const rail = railRef.current;
+    const scroller = scrollRef.current;
     if (!rail) return;
 
     const handleRelayout = () => {
@@ -231,13 +261,16 @@ export function LiquidGlassNav<T extends string>({
       } else {
         snapToActive(activeIdRef.current);
       }
+      updateScrollFades();
     };
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(handleRelayout);
       ro.observe(rail);
+      if (scroller) ro.observe(scroller);
     }
+    scroller?.addEventListener('scroll', updateScrollFades, { passive: true });
     window.addEventListener('resize', handleRelayout);
 
     let cancelled = false;
@@ -248,10 +281,11 @@ export function LiquidGlassNav<T extends string>({
     return () => {
       cancelled = true;
       ro?.disconnect();
+      scroller?.removeEventListener('scroll', updateScrollFades);
       window.removeEventListener('resize', handleRelayout);
       cancelLoop();
     };
-  }, [cancelLoop, measureTab, snapToActive, syncCanvasMetrics]);
+  }, [cancelLoop, measureTab, snapToActive, syncCanvasMetrics, updateScrollFades]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
     if (
@@ -293,20 +327,25 @@ export function LiquidGlassNav<T extends string>({
 
   return (
     <div
+      ref={wrapRef}
       className={
         embedded
-          ? 'br-liquid-nav-scroll min-w-0 flex-1 overflow-x-auto'
-          : 'br-liquid-nav-scroll mx-auto max-w-[86rem] overflow-x-auto border-t border-[#ECE9E0] px-4 py-2 sm:px-6'
+          ? 'br-liquid-nav-wrap min-w-0 flex-1'
+          : 'br-liquid-nav-wrap mx-auto max-w-[86rem] border-t border-[#ECE9E0] px-4 py-2 sm:px-6'
       }
     >
-      <nav
-        aria-label={ariaLabel}
-        className={
-          embedded
-            ? 'flex min-w-max items-center lg:w-full lg:min-w-0'
-            : 'inline-flex min-w-max items-center'
-        }
+      <div
+        ref={scrollRef}
+        className="br-liquid-nav-scroll min-w-0 overflow-x-auto"
       >
+        <nav
+          aria-label={ariaLabel}
+          className={
+            embedded
+              ? 'flex min-w-max items-center lg:w-full lg:min-w-0'
+              : 'inline-flex min-w-max items-center'
+          }
+        >
         <div
           ref={railRef}
           className={
@@ -371,12 +410,16 @@ export function LiquidGlassNav<T extends string>({
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className="br-liquid-tab"
               >
-                {item.label}
+                <span>{item.label}</span>
+                {typeof item.count === 'number' && item.count > 0 && (
+                  <span className="br-liquid-tab-count">{item.count}</span>
+                )}
               </button>
             );
           })}
         </div>
       </nav>
+      </div>
     </div>
   );
 }

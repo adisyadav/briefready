@@ -94,8 +94,8 @@ const TYPE_STYLE: Record<
   { bg: string; fg: string; Icon: typeof PackageIcon }
 > = {
   Deliverable: { bg: '#E1F2FB', fg: '#1A1B1F', Icon: PackageIcon },
-  Feature: { bg: '#E2ECE0', fg: '#128770', Icon: GridIcon },
-  Constraint: { bg: '#FBF1DC', fg: '#9A6300', Icon: WalletIcon },
+  Feature: { bg: '#E2ECE0', fg: '#0B5D4C', Icon: GridIcon },
+  Constraint: { bg: '#FBF1DC', fg: '#7A4D00', Icon: WalletIcon },
   Date: { bg: '#ECE9FD', fg: '#5B4AD6', Icon: CalendarIcon },
   Responsibility: { bg: '#F9E6E4', fg: '#A83232', Icon: UsersIcon },
 };
@@ -549,7 +549,7 @@ export function RequirementAnalysisSection() {
                         {reqType}
                       </span>
                       {sourceVerified && (
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#128770]">
+                        <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0B5D4C]">
                           <LinkIcon size={12} />
                           Linked to source
                         </span>
@@ -730,17 +730,17 @@ export function RequirementAnalysisSection() {
                       : 'hover:border-[#D9930F]/60'
                   }`}
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0D9] text-[#9A6300]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0D9] text-[#7A4D00]">
                     <HelpCircleIcon size={20} />
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[12.5px] font-medium text-[#9A6300]">
+                      <span className="text-[12.5px] font-medium text-[#7A4D00]">
                         {reqType}
                       </span>
                       {sourceVerified && (
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#9A6300]">
+                        <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7A4D00]">
                           <LinkIcon size={12} />
                           Linked to source
                         </span>
@@ -758,7 +758,7 @@ export function RequirementAnalysisSection() {
                         <span
                           data-reviewed="true"
                           title="Reviewed as unclear — ambiguity still needs client clarification"
-                          className="inline-flex items-center gap-1 rounded-full bg-[#E2ECE0] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#128770]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#E2ECE0] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0B5D4C]"
                         >
                           <CheckIcon size={12} />
                           Reviewed
@@ -901,7 +901,7 @@ export function RequirementAnalysisSection() {
             })}
 
             {missing.length === 0 && (
-              <div className="br-card bg-white p-6 text-center text-sm text-[#128770]">
+              <div className="br-card bg-white p-6 text-center text-sm text-[#0B5D4C]">
                 No missing decisions detected.
               </div>
             )}
@@ -1100,7 +1100,7 @@ export function RequirementAnalysisSection() {
                             Note for proposal
                           </button>
                         ) : (
-                          <span className="rounded-full bg-[#E2ECE0] px-2 py-0.5 text-[11px] font-semibold text-[#128770]">
+                          <span className="rounded-full bg-[#E2ECE0] px-2 py-0.5 text-[11px] font-semibold text-[#0B5D4C]">
                             Saved as your idea
                           </span>
                         )}

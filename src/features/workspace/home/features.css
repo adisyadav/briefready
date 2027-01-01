@@ -100,7 +100,7 @@
   .f-card { transform-origin: 50% 0; filter: brightness(calc(1 - var(--depth, 0) * .06));
     transform: perspective(1600px) translateY(calc(var(--depth, 0) * -19px)) scale(calc(1 - var(--depth, 0) * .055)) rotateX(calc(var(--away, 0) * -5deg)); }
 
-  .f-loop { height: 380vh; }
+  .f-loop { height: 195vh; }
   .f-pin { position: sticky; top: 0; height: 100vh; padding: 0; overflow: hidden; }
   .f-pin > .f-h2 { padding-top: clamp(76px, 11vh, 130px); }
   .f-wheel { --r: clamp(700px, 72vw, 1400px); --a: 40deg; display: block; position: absolute; left: 50%; top: max(170px, 29vh); width: 0; margin: 0; }
