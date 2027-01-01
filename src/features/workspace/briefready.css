@@ -560,6 +560,51 @@ body:has(.br-app) {
 .br-liquid-nav-scroll::-webkit-scrollbar {
   display: none;
 }
+/* Soft edge fades hint that additional tabs sit off-screen on narrow viewports. */
+.br-liquid-nav-scroll[data-fade-right] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+}
+.br-liquid-nav-scroll[data-fade-left] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 36px,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 36px,
+    #000 100%
+  );
+}
+.br-liquid-nav-scroll[data-fade-left][data-fade-right] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 36px,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 36px,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+}
 
 /* Extended full-width frosted-glass navigation plate integrating tabs + geometric art */
 .br-nav-plate {
