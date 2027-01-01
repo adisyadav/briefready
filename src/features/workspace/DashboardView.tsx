@@ -77,6 +77,10 @@ export function DashboardView() {
 
   const [deletingProject, setDeletingProject] =
     useState<ProjectFolderMeta | null>(null);
+  const [openClientMenuId, setOpenClientMenuId] = useState<string | null>(null);
+  const [openProjectMenuId, setOpenProjectMenuId] = useState<string | null>(
+    null
+  );
 
   const filteredClients = useMemo(() => {
     const q = clientSearch.trim().toLowerCase();
@@ -222,7 +226,12 @@ export function DashboardView() {
                 const isSelected = selectedClient?.id === client.id;
                 const count = countForClient(client.id);
                 return (
-                  <li key={client.id}>
+                  <li
+                    key={client.id}
+                    className={
+                      openClientMenuId === client.id ? 'relative z-30' : ''
+                    }
+                  >
                     <div
                       role="button"
                       tabIndex={0}
@@ -261,6 +270,9 @@ export function DashboardView() {
                       <DropdownMenu
                         label={`Manage ${client.name}`}
                         trigger={<MoreHorizontalIcon size={15} />}
+                        onOpenChange={(isOpen) =>
+                          setOpenClientMenuId(isOpen ? client.id : null)
+                        }
                       >
                         {(close) => (
                           <>
@@ -374,6 +386,9 @@ export function DashboardView() {
                         key={folder.id}
                         role="button"
                         tabIndex={0}
+                        data-menu-open={
+                          openProjectMenuId === folder.id ? 'true' : undefined
+                        }
                         onClick={() => openProject(folder.id)}
                         onKeyDown={(e) => {
                           if (e.target !== e.currentTarget) return;
@@ -434,6 +449,12 @@ export function DashboardView() {
                               </button>
                               <DropdownMenu
                                 label={`More actions for ${folder.name}`}
+                                triggerClassName="br-folder-icon-btn"
+                                onOpenChange={(isOpen) =>
+                                  setOpenProjectMenuId(
+                                    isOpen ? folder.id : null
+                                  )
+                                }
                                 trigger={
                                   <MoreHorizontalIcon
                                     size={16}

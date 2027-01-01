@@ -309,9 +309,18 @@ body:has(.br-app) {
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
-.br-icon-btn:hover {
+.br-icon-btn:hover,
+.br-icon-btn[aria-expanded="true"] {
   background: var(--br-hero);
   color: var(--br-text);
+}
+.br-folder-icon-btn {
+  color: #1a1b1f;
+}
+.br-folder-icon-btn:hover,
+.br-folder-icon-btn[aria-expanded="true"] {
+  background: rgba(26, 27, 31, 0.14);
+  color: #1a1b1f;
 }
 .br-icon-btn:focus-visible,
 .br-btn-navy:focus-visible,
@@ -322,8 +331,8 @@ body:has(.br-app) {
 
 /* Cards & surfaces */
 .br-card {
-  background: var(--br-card);
-  border: 1px solid var(--br-border);
+  background: var(--br-card, #ffffff);
+  border: 1px solid var(--br-border, #d4d5cf);
   border-radius: 14px;
 }
 
@@ -359,6 +368,10 @@ body:has(.br-app) {
 }
 .br-folder:hover {
   transform: translateY(-3px);
+}
+.br-folder[data-menu-open="true"] {
+  z-index: 30;
+  transform: none;
 }
 .br-folder:active {
   transform: translateY(-1px) scale(0.992);

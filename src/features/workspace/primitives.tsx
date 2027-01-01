@@ -64,7 +64,8 @@ export function ModalDialog({
         aria-modal="true"
         aria-labelledby="br-dialog-title"
         tabIndex={-1}
-        className="br-card br-fade-in w-full max-w-md bg-white p-6 shadow-xl focus:outline-none"
+        style={{ backgroundColor: '#FFFFFF' }}
+        className="br-card w-full max-w-md bg-white p-6 shadow-xl focus:outline-none"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -100,12 +101,14 @@ export function DropdownMenu({
   trigger,
   children,
   align = 'right',
+  triggerClassName = '',
   onOpenChange,
 }: {
   label: string;
   trigger: ReactNode;
   children: (close: () => void) => ReactNode;
   align?: 'left' | 'right';
+  triggerClassName?: string;
   onOpenChange?: (open: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -152,7 +155,7 @@ export function DropdownMenu({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="br-icon-btn"
+        className={`br-icon-btn ${triggerClassName}`.trim()}
       >
         {trigger}
       </button>
@@ -160,7 +163,8 @@ export function DropdownMenu({
         <div
           role="menu"
           onClick={(e) => e.stopPropagation()}
-          className={`br-card br-fade-in absolute z-40 mt-1 min-w-[176px] bg-white p-1.5 shadow-lg ${
+          style={{ backgroundColor: '#FFFFFF' }}
+          className={`br-card absolute top-full z-[60] mt-1 min-w-[176px] bg-white p-1.5 shadow-lg ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >

@@ -235,7 +235,7 @@ export function ProjectWorkspace() {
     <div className="br-fade-in flex min-h-dvh flex-col bg-[#F0F0EE] text-[#1A1B1F]">
       {/* Workspace Header: 56px non-sticky single row on phones (<768px) with only tabs pinned; full sticky header on >=768px */}
       <header className="contents md:sticky md:top-0 md:z-30 md:block">
-        <div className="br-workspace-header">
+        <div className="br-workspace-header relative z-40 md:z-auto">
           {/* Compact 56px single-row phone header (<768px) */}
           <div className="flex h-14 items-center gap-2 px-3 md:hidden">
             <button
