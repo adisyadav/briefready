@@ -26,12 +26,16 @@ import {
 } from '@/features/workspace/example';
 import {
   deleteProjectState,
+  detectCrossTabVersionConflict,
   formatProjectJson,
   isVersionConflictError,
   listAllSavedProjects,
   loadProjectStateById,
+  loadSessionNavState,
   parseImportedProject,
+  reconcileNavState,
   saveProjectState,
+  saveSessionNavState,
 } from '@/features/workspace/persistence';
 import {
   PRIORITY_META,
@@ -2475,5 +2479,143 @@ describe('Manual Reactivation UI — eligibility, engine integration & persisten
     ).toBe('inactive');
     expect(reloadedB.value.items.length).toBe(otherProject.items.length);
     expect(reloadedB.value.version).toBe(otherProject.version);
+  });
+
+  it('reconciles session/back-button nav safely across 0, 1, and 20 clients and deleted or unanalysed projects', () => {
+    const emptyMeta = { schemaVersion: 1 as const, clients: [], projects: [] };
+    // 0 clients: landing stays landing, missing project degrades cleanly to dashboard
+    expect(
+      reconcileNavState(
+        {
+          screen: 'project',
+          selectedClientId: 'missing-client',
+          activeProjectId: 'missing-proj',
+          section: 'brief',
+        },
+        emptyMeta,
+        {}
+      )
+    ).toEqual({
+      screen: 'dashboard',
+      selectedClientId: null,
+      activeProjectId: null,
+      section: 'input',
+    });
+
+    // 20 clients + 20 projects: round-trips sessionStorage nav and falls back to 'input' when unanalysed
+    const now = '2026-06-01T10:00:00.000Z';
+    const manyMeta = {
+      schemaVersion: 1 as const,
+      clients: Array.from({ length: 20 }, (_, i) => ({
+        id: `c-${i}`,
+        name: `Client ${i}`,
+        createdAt: now,
+      })),
+      projects: Array.from({ length: 20 }, (_, i) => ({
+        id: `p-${i}`,
+        clientId: `c-${i}`,
+        name: `Project ${i}`,
+        color: 'cobalt' as const,
+        createdAt: now,
+        updatedAt: now,
+        draftRequestText: 'Draft text mid-edit',
+        analysisOutdated: false,
+        completedItemIds: [],
+        customQuestions: [],
+        questionTextOverrides: {},
+        hiddenDecisionIds: [],
+        briefDraft: null,
+        customBriefSections: [],
+      })),
+    };
+
+    const mem = new Map<string, string>();
+    const fakeSession = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        mem.set(k, v);
+      },
+    };
+    const saved = {
+      screen: 'project' as const,
+      selectedClientId: 'c-19',
+      activeProjectId: 'p-19',
+      section: 'brief' as const,
+    };
+    expect(saveSessionNavState(saved, fakeSession)).toBe(true);
+    const loaded = loadSessionNavState(fakeSession);
+    expect(loaded).toEqual(saved);
+
+    // Unanalysed project restores directly to Request tab ('input') instead of empty Brief
+    expect(reconcileNavState(loaded, manyMeta, {})).toEqual({
+      screen: 'project',
+      selectedClientId: 'c-19',
+      activeProjectId: 'p-19',
+      section: 'input',
+    });
+
+    // Analysed project restores directly to the exact tab being edited ('brief')
+    const sample = briefSampleState('p-19');
+    expect(reconcileNavState(loaded, manyMeta, { 'p-19': sample })).toEqual(saved);
+  });
+
+  it('detects cross-tab localStorage updates on the same project before overwriting', () => {
+    const local = briefSampleState('proj_two_tabs');
+    const same = { ...local };
+    expect(detectCrossTabVersionConflict(local, same)).toBeNull();
+
+    const newerVersion = {
+      ...local,
+      version: local.version + 1,
+      updatedAt: '2026-06-02T12:00:00.000Z',
+    };
+    const conflictA = detectCrossTabVersionConflict(local, newerVersion);
+    expect(conflictA).not.toBeNull();
+    expect(conflictA?.latestSavedVersion).toBe(local.version + 1);
+
+    const sameVersionDiverged = {
+      ...local,
+      updatedAt: '2026-06-02T13:00:00.000Z',
+    };
+    const conflictB = detectCrossTabVersionConflict(local, sameVersionDiverged);
+    expect(conflictB).not.toBeNull();
+  });
+
+  it('preserves exact UTF-16 highlight segments across 5000-char, Hindi, Hinglish, and emoji messages', () => {
+    const hindi = 'मुझे 5 पेज की आधुनिक वेबसाइट चाहिए 🎨✨ ';
+    const hinglish = 'Online booking system chahiye aur budget ₹20,000 hai 🚀 ';
+    const padding = 'a'.repeat(5000 - hindi.length - hinglish.length);
+    const fullText = `${hindi}${hinglish}${padding}`;
+    expect(fullText.length).toBe(5000);
+
+    const hiStart = fullText.indexOf('5 पेज की आधुनिक वेबसाइट');
+    const hiEnd = hiStart + '5 पेज की आधुनिक वेबसाइट'.length;
+    const engStart = fullText.indexOf('budget ₹20,000 hai 🚀');
+    const engEnd = engStart + 'budget ₹20,000 hai 🚀'.length;
+
+    const segments = buildHighlightSegments(fullText, [
+      {
+        itemId: 'i1',
+        title: '5-page website',
+        kind: 'confirmed',
+        start: hiStart,
+        end: hiEnd,
+      },
+      {
+        itemId: 'i2',
+        title: 'Budget ₹20,000',
+        kind: 'unclear',
+        start: engStart,
+        end: engEnd,
+      },
+    ]);
+
+    expect(segments.map((s) => s.text).join('')).toBe(fullText);
+    expect(segments.find((s) => s.highlight?.itemId === 'i1')?.text).toBe(
+      '5 पेज की आधुनिक वेबसाइट'
+    );
+    expect(segments.find((s) => s.highlight?.itemId === 'i2')?.text).toBe(
+      'budget ₹20,000 hai 🚀'
+    );
   });
 });
