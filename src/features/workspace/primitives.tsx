@@ -1,12 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { CheckIcon, CopyIcon, XIcon } from './icons';
 import {
   FOLDER_COLORS,
   FOLDER_COLOR_ORDER,
   type FolderColor,
 } from './types';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) =>
+      !el.hasAttribute('disabled') &&
+      el.getAttribute('aria-hidden') !== 'true' &&
+      (el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)
+  );
+}
 
 export function ModalDialog({
   open,
@@ -21,6 +33,9 @@ export function ModalDialog({
   onClose: () => void;
   children: ReactNode;
 }) {
+  const autoId = useId();
+  const titleId = `br-dialog-title-${autoId}`;
+  const descId = `br-dialog-desc-${autoId}`;
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
 
@@ -32,19 +47,45 @@ export function ModalDialog({
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const panel = panelRef.current;
-    // Focus the first editable input once on open without stealing focus on re-renders.
+    // Focus the first editable input (or first focusable button) once on open without stealing focus on re-renders.
     if (panel && !panel.contains(document.activeElement)) {
       const firstInput = panel.querySelector<HTMLElement>(
         'input:not([type="hidden"]):not(:disabled), textarea:not(:disabled), select:not(:disabled)'
       );
-      (firstInput ?? panel).focus();
+      const firstFocusable = firstInput ?? getFocusableElements(panel)[0];
+      (firstFocusable ?? panel).focus();
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && panel) {
+        const focusables = getFocusableElements(panel);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          panel.focus();
+          return;
+        }
+        const first = focusables[0]!;
+        const last = focusables[focusables.length - 1]!;
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (!active || active === first || !panel.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !panel.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
       prev?.focus?.();
     };
   }, [open]);
@@ -62,7 +103,8 @@ export function ModalDialog({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="br-dialog-title"
+        aria-labelledby={titleId}
+        aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         style={{ backgroundColor: '#FFFFFF' }}
         className="br-card w-full max-w-md bg-white p-6 shadow-xl focus:outline-none"
@@ -70,13 +112,16 @@ export function ModalDialog({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2
-              id="br-dialog-title"
+              id={titleId}
               className="break-words [overflow-wrap:anywhere] text-lg font-bold text-[#1A1B1F]"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-1 break-words [overflow-wrap:anywhere] text-sm text-[#43474F]">
+              <p
+                id={descId}
+                className="mt-1 break-words [overflow-wrap:anywhere] text-sm text-[#43474F]"
+              >
                 {description}
               </p>
             )}
@@ -113,6 +158,9 @@ export function DropdownMenu({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const focusFirstOnOpenRef = useRef(false);
   const onOpenChangeRef = useRef(onOpenChange);
   const didMountRef = useRef(false);
 
@@ -126,6 +174,13 @@ export function DropdownMenu({
       return;
     }
     onOpenChangeRef.current?.(open);
+    if (open && focusFirstOnOpenRef.current) {
+      focusFirstOnOpenRef.current = false;
+      const first = menuRef.current?.querySelector<HTMLElement>(
+        '[role="menuitem"]:not(:disabled)'
+      );
+      first?.focus();
+    }
   }, [open]);
 
   useEffect(() => {
@@ -134,7 +189,14 @@ export function DropdownMenu({
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus();
+      } else if (e.key === 'Tab') {
+        setOpen(false);
+      }
     };
     window.addEventListener('mousedown', onPointer);
     window.addEventListener('keydown', onKey);
@@ -144,9 +206,33 @@ export function DropdownMenu({
     };
   }, [open]);
 
+  function handleMenuKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    const items = Array.from(
+      menuRef.current?.querySelectorAll<HTMLElement>(
+        '[role="menuitem"]:not(:disabled)'
+      ) ?? []
+    );
+    if (items.length === 0) return;
+    const cur = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[(cur + 1 + items.length) % items.length]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[(cur - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  }
+
   return (
     <div ref={rootRef} className="relative inline-block">
       <button
+        ref={triggerRef}
         type="button"
         aria-label={label}
         aria-haspopup="menu"
@@ -155,14 +241,24 @@ export function DropdownMenu({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' && !open) {
+            e.preventDefault();
+            e.stopPropagation();
+            focusFirstOnOpenRef.current = true;
+            setOpen(true);
+          }
+        }}
         className={`br-icon-btn ${triggerClassName}`.trim()}
       >
         {trigger}
       </button>
       {open && (
         <div
+          ref={menuRef}
           role="menu"
           onClick={(e) => e.stopPropagation()}
+          onKeyDown={handleMenuKeyDown}
           style={{ backgroundColor: '#FFFFFF' }}
           className={`br-card absolute top-full z-[60] mt-1 min-w-[176px] bg-white p-1.5 shadow-lg ${
             align === 'right' ? 'right-0' : 'left-0'

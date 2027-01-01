@@ -322,6 +322,17 @@ body:has(.br-app) {
   background: rgba(26, 27, 31, 0.14);
   color: #1a1b1f;
 }
+.br-app button:focus-visible,
+.br-app a:focus-visible,
+.br-app summary:focus-visible,
+.br-app [role="button"]:focus-visible,
+.br-app input:focus-visible,
+.br-app select:focus-visible,
+.br-app textarea:focus-visible {
+  outline: 2px solid var(--br-text);
+  outline-offset: 2px;
+}
+
 .br-icon-btn:focus-visible,
 .br-btn-navy:focus-visible,
 .br-btn-outline:focus-visible {
