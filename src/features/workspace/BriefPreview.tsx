@@ -9,14 +9,19 @@ export function BriefPreview({ onOpen }: { onOpen: () => void }) {
       <div className="mx-auto max-w-[77rem]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 id="preview-title" className="huge">This is what you work in</h2>
-            <p className="soft mt-4 text-lg">The real screen, filled with a made-up example</p>
+            <h2 id="preview-title" className="huge">BriefReady in action.</h2>
+            <p className="soft mt-4 text-lg">From requirements to readiness, all in one workspace.</p>
           </div>
           <button type="button" className="btn btn-ink btn-xl" onClick={onOpen}>Open the example</button>
         </div>
         <div className="preview-window mt-12">
           <div>
-            <Image src={shot} alt="The BriefReady workspace showing the made-up restaurant request with its quoted points" className="w-full" />
+            <Image
+              src={shot}
+              alt="The BriefReady workspace showing the made-up restaurant request with its quoted points"
+              unoptimized
+              className="block h-auto w-full"
+            />
           </div>
         </div>
       </div>
