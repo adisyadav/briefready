@@ -523,7 +523,7 @@ export function DashboardView() {
       <ModalDialog
         open={newClientOpen}
         title="New client"
-        description="Create a workspace sidebar profile to group this client's project briefs."
+        description="Add a client to keep their projects and briefs together."
         onClose={() => setNewClientOpen(false)}
       >
         <form
@@ -655,7 +655,7 @@ export function DashboardView() {
         title="New project folder"
         description={
           selectedClient
-            ? `Create an independent project workspace under ${selectedClient.name}.`
+            ? `Start a new project under ${selectedClient.name.replace(/\.+$/, '')}.`
             : undefined
         }
         onClose={() => setNewProjectOpen(false)}

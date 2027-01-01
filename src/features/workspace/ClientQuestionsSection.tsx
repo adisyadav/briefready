@@ -399,6 +399,7 @@ export function ClientQuestionsSection() {
         <div className="br-card border-[#1A1B1F]/25 bg-white p-6">
           {proposal ? (
             <ProposalReviewer
+              key={proposal.id}
               proposal={proposal}
               openPendingCount={openPendingDecisions.length}
               onApply={(filtered) => {
@@ -514,7 +515,7 @@ export function ClientQuestionsSection() {
                       onClick={() => void readClientReply(replyText, true)}
                       className="br-btn-outline text-xs"
                     >
-                      Run local sample diff
+                      Preview sample changes
                     </button>
                   )}
                   <button
@@ -1468,10 +1469,15 @@ function ProposalReviewer({
 }) {
   const { activeProject } = useWorkspaceContext();
   const rows = activeProject ? groupProposalChanges(activeProject, proposal) : [];
-  // Require explicit opt-in tick for deferred pendingChange acceptances so
-  // unrelated affirmative replies are never auto-applied without verification.
+  // Require explicit opt-in tick for uncertain and deferred changes so
+  // nothing is approved or added unless the user ticks it.
   const [skippedKeys, setSkippedKeys] = useState<string[]>(() =>
-    rows.filter((r) => r.requiresBuilderVerification).map((r) => r.key)
+    rows
+      .filter(
+        (r) =>
+          r.requiresBuilderVerification || r.pendingChangeStatus === 'pending'
+      )
+      .map((r) => r.key)
   );
 
   if (!activeProject) return null;
@@ -1495,8 +1501,12 @@ function ProposalReviewer({
               : 'No verified changes found in this reply'}
         </h2>
         <p className="text-xs text-[#43474F]">
-          {rows.some((r) => r.requiresBuilderVerification)
-            ? 'Deferred scope changes start unticked. Compare the exact client quote against each proposed diff before ticking to authorize.'
+          {rows.some(
+            (r) =>
+              r.requiresBuilderVerification ||
+              r.pendingChangeStatus === 'pending'
+          )
+            ? 'Uncertain or deferred changes start unticked. Tick a row to keep it as an open question or apply a confirmed change.'
             : 'Tick the changes you approve. Unticked items will not modify your project brief.'}
         </p>
       </div>

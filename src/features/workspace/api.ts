@@ -48,7 +48,7 @@ async function postJson<T>(
     }
     throw new WorkspaceApiError(
       error instanceof Error && error.message
-        ? "Couldn't reach the server. Check your connection, try again, or click Try example."
+        ? "Couldn't reach the server. Check your internet connection and try again."
         : "Couldn't reach the server. Try again.",
       'NETWORK_ERROR',
       true

@@ -740,15 +740,35 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const pasteFromLanding = useCallback(() => {
-    const empty = meta.projects.find((p) => !projectsById[p.id] && !p.draftRequestText.trim());
+    const sampleClientId =
+      meta.projects.find((p) => p.id === SAMPLE_PROJECT_ID)?.clientId ?? null;
+    const empty = meta.projects.find(
+      (p) =>
+        p.clientId !== sampleClientId &&
+        !projectsById[p.id] &&
+        !p.draftRequestText.trim()
+    );
     if (empty) {
       openProject(empty.id, 'input');
       return;
     }
-    const client = meta.clients[0] ?? createClient('My client');
-    createProject(client.id, 'Untitled project', FOLDER_COLOR_ORDER[meta.projects.length % FOLDER_COLOR_ORDER.length]!);
+    const client =
+      meta.clients.find((c) => c.id !== sampleClientId) ??
+      createClient('My client');
+    createProject(
+      client.id,
+      'Untitled project',
+      FOLDER_COLOR_ORDER[meta.projects.length % FOLDER_COLOR_ORDER.length]!
+    );
     window.scrollTo(0, 0);
-  }, [meta.projects, meta.clients, projectsById, openProject, createClient, createProject]);
+  }, [
+    meta.projects,
+    meta.clients,
+    projectsById,
+    openProject,
+    createClient,
+    createProject,
+  ]);
 
   const openSampleFromLanding = useCallback(() => {
     const existingSample = meta.projects.find((p) => p.id === SAMPLE_PROJECT_ID);

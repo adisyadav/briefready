@@ -35,7 +35,7 @@ Built for the **BuildWithBold** hackathon by team **Goated**.
 
 <a href="docs/assets/ad.mp4"><img src="docs/assets/demo.gif" alt="BriefReady ad: a vague client message becomes a quote-checked brief" width="800"></a>
 
-**[▶️ Watch the ad with voiceover (38 s)](docs/assets/ad.mp4)** · **[🎥 Watch the full walkthrough (2 min 30 s)](docs/assets/demo.mp4)**
+**[▶️ Watch the ad with voiceover (38 s)](docs/assets/ad.mp4)** · **[🎥 Watch the full walkthrough (2 min 9 s)](docs/assets/demo.mp4)**
 
 </div>
 
@@ -43,7 +43,7 @@ The walkthrough scrolls the whole home page, then uses the tool with a made-up c
 
 ## 📸 Screens
 
-Taken with the built-in example and made-up client names (no AI call). The videos above were recorded before the latest dashboard design.
+Taken with the built-in example and made-up client names (no AI call).
 
 <table>
 <tr>

@@ -923,7 +923,7 @@ export function RequirementAnalysisSection() {
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold text-[#1A1B1F]">
-                Additional scope signals
+                More notes &amp; exclusions
               </span>
               <span className="rounded-full bg-[#ECECE8] px-2.5 py-0.5 text-xs font-medium text-[#43474F]">
                 Excluded ({excluded.length})
