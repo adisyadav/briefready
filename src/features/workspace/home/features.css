@@ -15,7 +15,7 @@
 .f-copy h3 + p { margin: .6rem 0 1.4rem; max-width: 25rem; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .f-side { min-width: 0; padding: 1.1rem; background: var(--c); }
 .f-panel { height: 100%; overflow: hidden; padding: 1.25rem; border-radius: 14px; background: var(--lp-bg); }
-.f-panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; color: #62625f; font-size: 12px; }
+.f-panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; color: #454542; font-size: 12px; }
 .f-panel-top strong { font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
 .f-message { padding: 1rem 1.1rem; border-radius: 10px; background: #fff; font-size: 16px; line-height: 1.75; }
 .f-mark { padding: .1em .15em; border-radius: 4px; color: inherit; background: linear-gradient(var(--bg), var(--bg)) left / calc(100% - var(--sweep, 0) * 100%) 100% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -32,7 +32,7 @@
 .f-cats li.cat-unclear { background: #fff0d9; }
 .f-cats li.cat-missing { background: #fce4dc; }
 .f-cats b { display: block; font-weight: 600; font-size: 14px; }
-.f-aside { margin-top: 10px; color: #62625f; font-size: 12px; }
+.f-aside { margin-top: 10px; color: #454542; font-size: 12px; }
 .f-rows > li.f-q { padding-left: 1rem; box-shadow: inset 5px 0 0 #f28365; }
 .f-rows > li.f-q[data-priority='medium'] { box-shadow: inset 5px 0 0 #f2bc77; }
 .f-rows > li.f-q[data-priority='low'] { box-shadow: inset 5px 0 0 #a8c3a8; }
@@ -47,7 +47,7 @@
 .f-change { display: flex; gap: .8rem; }
 .f-change > i { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 5px; background: var(--lp-ink); }
 .f-change > i::before { content: ''; display: block; width: 5px; height: 9px; margin: 3px auto; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.f-change small, .f-change del { display: block; color: #62625f; font-size: 13px; }
+.f-change small, .f-change del { display: block; color: #454542; font-size: 13px; }
 .f-brief { display: grid; gap: .8rem; padding: 1rem 1.1rem; border-radius: 10px; background: #fff; font-size: 14px; line-height: 1.5; }
 
 /* 2. Tiles */

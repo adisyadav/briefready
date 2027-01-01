@@ -219,8 +219,8 @@ export function ProjectWorkspace() {
       {/* Sticky Workspace Header (Sage top band + Neutral nav band with geometric artwork) */}
       <header className="sticky top-0 z-30">
         <div className="br-workspace-header">
-          <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
@@ -237,7 +237,7 @@ export function ProjectWorkspace() {
               <button
                 type="button"
                 onClick={() => setScreen('landing')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55"
+                className="hidden min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[#1A1B1F] transition-colors hover:bg-white/55 sm:inline-flex"
               >
                 <HomeIcon size={15} />
                 <span>Home</span>
@@ -246,13 +246,13 @@ export function ProjectWorkspace() {
               <button
                 type="button"
                 onClick={() => setScreen('dashboard')}
-                className="br-btn-soft"
+                className="br-btn-soft px-2 sm:px-3"
               >
                 <ArrowLeftIcon size={14} />
-                <span>Client Workspace</span>
+                <span className="sr-only sm:not-sr-only">Client Workspace</span>
               </button>
 
-              <div className="min-w-0 pl-1">
+              <div className="min-w-0 basis-full pl-1 sm:basis-auto">
                 <div className="flex items-center gap-2">
                   <span
                     className="h-3 w-3 shrink-0 rounded-full bg-[#FA8F65]"
@@ -262,7 +262,7 @@ export function ProjectWorkspace() {
                     {activeMeta.name}
                   </span>
                 </div>
-                <p className="truncate text-xs text-[#43474F]">
+                <p className="hidden truncate text-xs text-[#43474F] sm:block">
                   Home / Client Dashboard / {activeClient?.name ?? 'Client'} /{' '}
                   {activeMeta.name}
                 </p>
@@ -286,7 +286,7 @@ export function ProjectWorkspace() {
 
         {/* Extended Full-Width Liquid Glass Navigation Plate + Integrated Geometric Artwork */}
         <div className="br-nav-row">
-          <div className="mx-auto max-w-[86rem] px-4 py-2 sm:px-6">
+          <div className="mx-auto max-w-[86rem] px-2 py-1 sm:px-6 sm:py-2">
             <div className="br-nav-plate">
               <LiquidGlassNav
                 embedded

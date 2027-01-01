@@ -68,6 +68,7 @@ import {
   missingDecisions,
   orderedChecklistRows,
   persistentReviewGates,
+  proposalChangesInitiallySkipped,
   resolveDecisionPriority,
   resolvedSpecifications,
   suggestionGuidanceForMissing,
@@ -204,6 +205,12 @@ describe('BriefReady multi-project persistence & contract round-trips', () => {
     });
     expect(uncertainProposal.ok).toBe(true);
     if (!uncertainProposal.ok) return;
+
+    const reviewRows = groupProposalChanges(base, uncertainProposal.value);
+    expect(reviewRows.length).toBeGreaterThan(0);
+    expect(proposalChangesInitiallySkipped(reviewRows)).toEqual(
+      reviewRows.map((row) => row.key)
+    );
 
     const applied = applyProposal({
       project: base,

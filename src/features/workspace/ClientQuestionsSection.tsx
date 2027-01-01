@@ -49,6 +49,7 @@ import {
   highPriorityReason,
   highestEvidenceSequence,
   newerReplySourcesForSequence,
+  proposalChangesInitiallySkipped,
   PRIORITY_WEIGHT,
   priorityToCustomImpact,
   resolveDecisionPriority,
@@ -396,6 +397,7 @@ export function ClientQuestionsSection() {
         <div className="br-card border-[#1A1B1F]/25 bg-white p-6">
           {proposal ? (
             <ProposalReviewer
+              key={proposal.id}
               proposal={proposal}
               openPendingCount={openPendingDecisions.length}
               onApply={(filtered) => {
@@ -429,7 +431,7 @@ export function ClientQuestionsSection() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold text-[#1A1B1F]">
-                    Paste client reply
+                    <label htmlFor="client-reply-text">Paste client reply</label>
                   </h2>
                   <p className="text-xs text-[#43474F]">
                     Proposed changes are checked against exact reply quotes and
@@ -457,6 +459,7 @@ export function ClientQuestionsSection() {
               </div>
 
               <textarea
+                id="client-reply-text"
                 rows={4}
                 maxLength={MAX_INPUT}
                 value={replyText}
@@ -502,7 +505,7 @@ export function ClientQuestionsSection() {
                       onClick={() => void readClientReply(replyText, true)}
                       className="br-btn-outline text-xs"
                     >
-                      Run local sample diff
+                      Preview sample changes
                     </button>
                   )}
                   <button
@@ -1423,10 +1426,8 @@ function ProposalReviewer({
 }) {
   const { activeProject } = useWorkspaceContext();
   const rows = activeProject ? groupProposalChanges(activeProject, proposal) : [];
-  // Require explicit opt-in tick for deferred pendingChange acceptances so
-  // unrelated affirmative replies are never auto-applied without verification.
   const [skippedKeys, setSkippedKeys] = useState<string[]>(() =>
-    rows.filter((r) => r.requiresBuilderVerification).map((r) => r.key)
+    proposalChangesInitiallySkipped(rows)
   );
 
   if (!activeProject) return null;
@@ -1451,8 +1452,8 @@ function ProposalReviewer({
         </h2>
         <p className="text-xs text-[#43474F]">
           {rows.some((r) => r.requiresBuilderVerification)
-            ? 'Deferred scope changes start unticked. Compare the exact client quote against each proposed diff before ticking to authorize.'
-            : 'Tick the changes you approve. Unticked items will not modify your project brief.'}
+            ? 'Changes start unticked. Compare the exact client quote against each proposed change before ticking to approve.'
+            : 'Changes start unticked. Tick only the changes you approve.'}
         </p>
       </div>
 

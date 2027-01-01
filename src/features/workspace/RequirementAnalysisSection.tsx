@@ -257,7 +257,7 @@ export function RequirementAnalysisSection() {
             heading={
               src.kind === 'initial'
                 ? 'Original request'
-                : `Client reply ${idx}`
+                : `Client reply ${idx + 1}`
             }
             activeItemId={activeItemId}
             onSelectItem={focusCardFromHighlight}
