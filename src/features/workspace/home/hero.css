@@ -113,3 +113,24 @@ main.lp .h-hero h1.h-title { font-stretch: 100%; font-size: clamp(4.5rem, 7.8vw,
   .h-label:nth-of-type(odd):not(:last-of-type) .lp-dot { left: 0; }
   .h-label:nth-of-type(2) .lp-dot, .h-label:nth-of-type(5) .lp-dot { left: 100%; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.lp) .topbar { transition: none !important; translate: none !important; }
+  .h-line, .h-phrase > span, .h-intro, .h-label, .h-mark path, .h-stage::before, .h-stage::after, .h-row::before, .h-row::after {
+    animation: none !important; opacity: 1 !important; filter: none !important;
+  }
+  .h-tile { animation: none !important; transition: none !important; opacity: 1 !important; }
+}
+body[data-lp-still] .topbar { transition: none !important; translate: none !important; }
+body[data-lp-still] .h-line,
+body[data-lp-still] .h-phrase > span,
+body[data-lp-still] .h-intro,
+body[data-lp-still] .h-label,
+body[data-lp-still] .h-mark path,
+body[data-lp-still] .h-stage::before,
+body[data-lp-still] .h-stage::after,
+body[data-lp-still] .h-row::before,
+body[data-lp-still] .h-row::after {
+  animation: none !important; opacity: 1 !important; filter: none !important;
+}
+body[data-lp-still] .h-tile { animation: none !important; transition: none !important; opacity: 1 !important; }

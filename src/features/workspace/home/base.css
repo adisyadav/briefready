@@ -10,6 +10,7 @@ body:has(.lp) { background: #f0f0ee; }
 .lp-cta > i { width: 2.1rem; }
 .lp-cta > span { padding: 0 1.25rem; }
 .lp-cta:hover > i { transform: rotate(45deg); }
+.lp a:focus-visible, .lp button:focus-visible, .lp summary:focus-visible, body:has(.lp) .topbar a:focus-visible, body:has(.lp) .topbar button:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 2px; }
 /* thin guide lines with small black squares at the corners */
 .lp-dot { position: absolute; width: 5px; height: 5px; background: var(--lp-ink); transform: translate(-50%, -50%); }
 /* the product preview keeps the app's own heading sizes */

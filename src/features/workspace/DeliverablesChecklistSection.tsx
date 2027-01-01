@@ -178,7 +178,7 @@ export function DeliverablesChecklistSection() {
         <div
           role="status"
           aria-live="polite"
-          className="br-fade-in flex items-center gap-2 rounded-xl border border-[#128770]/35 bg-[#E2ECE0] px-4 py-2.5 text-sm font-medium text-[#128770]"
+          className="br-fade-in flex items-center gap-2 rounded-xl border border-[#0B5D4C]/30 bg-[#E2ECE0] px-4 py-2.5 text-sm font-medium text-[#0B5D4C]"
         >
           <CheckIcon size={15} />
           <span>Checklist copied to clipboard.</span>
@@ -272,7 +272,7 @@ export function DeliverablesChecklistSection() {
                     <p
                       className={`br-card-title font-medium transition-colors ${
                         isChecked
-                          ? 'text-[#128770] line-through'
+                          ? 'text-[#0B5D4C] line-through'
                           : 'text-[#1A1B1F]'
                       }`}
                     >
@@ -449,7 +449,7 @@ export function DeliverablesChecklistSection() {
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
                       {spec.clientConfirmed ? (
-                        <span className="rounded-full bg-[#E2ECE0] px-2.5 py-0.5 font-semibold text-[#128770]">
+                        <span className="rounded-full bg-[#E2ECE0] px-2.5 py-0.5 font-semibold text-[#0B5D4C]">
                           Client-confirmed
                         </span>
                       ) : (
@@ -490,7 +490,7 @@ export function DeliverablesChecklistSection() {
         </h2>
 
         {unresolvedDecisions.length === 0 ? (
-          <p className="mt-3 text-sm text-[#128770]">
+          <p className="mt-3 text-sm text-[#0B5D4C]">
             All tracked project fields have been resolved.
           </p>
         ) : (
@@ -600,7 +600,7 @@ export function DeliverablesChecklistSection() {
         }
         description={
           editingRow?.kind === 'confirmed'
-            ? 'Editing a client-quoted deliverable marks its provenance as builder-edited so it is distinguished from verbatim client commitments in the brief.'
+            ? "Edited wording is marked as your own edit, separate from the client's exact words."
             : undefined
         }
         onClose={() => setEditingRow(null)}
@@ -793,7 +793,7 @@ export function DeliverablesChecklistSection() {
                 rows={3}
                 value={resolveEvidence}
                 onChange={(e) => setResolveEvidence(e.target.value)}
-                placeholder="Paste the client's exact message confirming this (e.g. “We need it live by 15 January.”). Leave blank to record as a manual builder note awaiting client confirmation."
+                placeholder="Paste the client's exact message confirming this (e.g. “We need it live by 15 January.”). Leave blank to save as your own note until they confirm."
                 className="br-input resize-y text-sm"
               />
             </div>
@@ -854,7 +854,7 @@ export function DeliverablesChecklistSection() {
 
               {resolveEvidence.trim() ? (
                 <div className="space-y-1 pt-1">
-                  <span className="inline-block rounded-full bg-[#E2ECE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#128770]">
+                  <span className="inline-block rounded-full bg-[#E2ECE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B5D4C]">
                     Client-confirmed with verified quote
                   </span>
                   <p className="rounded-lg bg-white px-3 py-1.5 text-xs italic text-[#43474F]">

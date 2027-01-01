@@ -40,10 +40,10 @@ export function ReadinessSection() {
 
   const badgeStyle =
     readiness.statusLabel === 'Ready to quote'
-      ? 'bg-[#E2ECE0] text-[#128770]'
+      ? 'bg-[#E2ECE0] text-[#0B5D4C]'
       : readiness.statusLabel === 'Not ready to quote'
         ? 'bg-[#FCE4DC] text-[#BA1A1A]'
-        : 'bg-[#FFF0D9] text-[#9A6300]';
+        : 'bg-[#FFF0D9] text-[#7A4D00]';
 
   const noticeCount =
     advisoryFlags.length +
@@ -104,7 +104,7 @@ export function ReadinessSection() {
             bg="#FFF0D9"
           />
           <MetricTile
-            label="Awaiting your review"
+            label="Confirmed awaiting review"
             value={readiness.confirmedPendingReviewCount}
             bg="#DCE7D9"
           />
@@ -129,7 +129,7 @@ export function ReadinessSection() {
         </div>
 
         {blockers.length === 0 ? (
-          <p className="mt-3 text-[14px] text-[#128770]">
+          <p className="mt-3 text-[14px] text-[#0B5D4C]">
             No decisions currently block quotation.
           </p>
         ) : (
@@ -222,7 +222,7 @@ export function ReadinessSection() {
                 className={
                   readiness.invalidatedChangesCount > 0
                     ? 'text-[#BA1A1A]'
-                    : 'text-[#9A6300]'
+                    : 'text-[#7A4D00]'
                 }
               />
               <div>
@@ -270,6 +270,20 @@ export function ReadinessSection() {
                   outdated after target requirements changed.
                 </p>
               )}
+              {activeProject.decisions
+                .filter(
+                  (d) =>
+                    d.status === 'open' && d.pendingChange?.status === 'pending'
+                )
+                .map((d) => (
+                  <p
+                    key={`pending-${d.id}`}
+                    className="rounded-xl border border-[#F3BC76]/80 bg-[#FFF0D9] px-4 py-2.5 text-[13px] text-[#1A1B1F]"
+                  >
+                    <span className="font-semibold">Awaiting client confirmation: </span>
+                    {d.question}
+                  </p>
+                ))}
               {advisoryFlags.map((f) => (
                 <p
                   key={f.id}

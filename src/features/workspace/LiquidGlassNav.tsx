@@ -193,10 +193,14 @@ export function LiquidGlassNav<T extends string>({
       }
 
       if (targetLeft !== null) {
-        scroller.scrollTo?.({
-          left: targetLeft,
-          behavior: smooth ? 'smooth' : 'auto',
-        });
+        if (typeof scroller.scrollTo === 'function') {
+          scroller.scrollTo({
+            left: targetLeft,
+            behavior: smooth ? 'smooth' : 'auto',
+          });
+        } else {
+          scroller.scrollLeft = targetLeft;
+        }
       }
       updateScrollFades();
     },

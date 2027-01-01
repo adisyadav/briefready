@@ -19,7 +19,10 @@ import {
   UploadIcon,
 } from './icons';
 import { ColorPicker, DropdownMenu, MenuItem, ModalDialog } from './primitives';
-import { dashboardReadinessStatus } from './selectors';
+import {
+  dashboardReadinessStatus,
+  stableClientAvatarIndex,
+} from './selectors';
 import { WarningBanner } from './WarningBanner';
 import {
   FOLDER_COLORS,
@@ -74,6 +77,10 @@ export function DashboardView() {
 
   const [deletingProject, setDeletingProject] =
     useState<ProjectFolderMeta | null>(null);
+  const [openClientMenuId, setOpenClientMenuId] = useState<string | null>(null);
+  const [openProjectMenuId, setOpenProjectMenuId] = useState<string | null>(
+    null
+  );
 
   const filteredClients = useMemo(() => {
     const q = clientSearch.trim().toLowerCase();
@@ -187,13 +194,13 @@ export function DashboardView() {
       )}
 
       {/* Main Two-Column Dashboard matching approved visual reference */}
-      <div className="mx-auto grid w-full max-w-[92rem] flex-1 md:grid-cols-[276px_1fr]">
+      <div className="mx-auto grid w-full max-w-[92rem] flex-1 grid-cols-1 md:grid-cols-[292px_minmax(0,1fr)]">
         {/* Left Sidebar — Clients */}
         <aside
           aria-label="Clients"
-          className="br-dash-sidebar flex flex-col border-b md:border-b-0 md:border-r"
+          className="br-dash-sidebar flex min-w-0 flex-col border-b md:border-b-0 md:border-r"
         >
-          <div className="p-5 pb-4">
+          <div className="p-4 pb-4">
             <p className="text-[13px] font-semibold text-[#1A1B1F]">
               Clients
             </p>
@@ -219,7 +226,12 @@ export function DashboardView() {
                 const isSelected = selectedClient?.id === client.id;
                 const count = countForClient(client.id);
                 return (
-                  <li key={client.id}>
+                  <li
+                    key={client.id}
+                    className={
+                      openClientMenuId === client.id ? 'relative z-30' : ''
+                    }
+                  >
                     <div
                       role="button"
                       tabIndex={0}
@@ -232,12 +244,12 @@ export function DashboardView() {
                           selectClient(client.id);
                         }
                       }}
-                      className="br-dash-client-row group flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 py-3"
+                      className="br-dash-client-row group flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3 py-2.5"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <ClientAvatar
                           name={client.name}
-                          index={clients.indexOf(client)}
+                          index={stableClientAvatarIndex(client.id)}
                           selected={isSelected}
                         />
                         <div className="min-w-0">
@@ -258,6 +270,9 @@ export function DashboardView() {
                       <DropdownMenu
                         label={`Manage ${client.name}`}
                         trigger={<MoreHorizontalIcon size={15} />}
+                        onOpenChange={(isOpen) =>
+                          setOpenClientMenuId(isOpen ? client.id : null)
+                        }
                       >
                         {(close) => (
                           <>
@@ -301,7 +316,7 @@ export function DashboardView() {
         </aside>
 
         {/* Main Project Folders Grid */}
-        <main className="bg-[var(--dash-canvas-bg)] p-6 sm:px-10 sm:py-9">
+        <main className="min-w-0 bg-[var(--dash-canvas-bg)] p-6 sm:px-10 sm:py-9">
           {!selectedClient ? (
             <div className="br-card mx-auto mt-10 max-w-md p-8 text-center">
               <h1 className="text-xl font-bold text-[#1A1B1F]">
@@ -324,10 +339,10 @@ export function DashboardView() {
               </button>
             </div>
           ) : (
-            <div className="mx-auto max-w-5xl">
+            <div className="mx-auto min-w-0 max-w-5xl">
               <div className="flex items-start justify-between gap-6">
-                <div className="min-w-0 pt-1">
-                  <h1 className="break-words text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1A1B1F] sm:text-[44px]">
+                <div className="min-w-0 flex-1 pt-1">
+                  <h1 className="break-words [overflow-wrap:anywhere] text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#1A1B1F] sm:text-[44px]">
                     {selectedClient.name}
                   </h1>
                   <p className="mt-2 text-[15px] font-medium text-[#4A5349]">
@@ -342,7 +357,7 @@ export function DashboardView() {
 
               {visibleProjects.length === 0 ? (
                 <div className="mt-6 rounded-2xl border border-dashed border-[#C7CCC3] bg-[#F1F2EF] p-10 text-center">
-                  <p className="font-semibold text-[#1A1B1F]">
+                  <p className="break-words [overflow-wrap:anywhere] font-semibold text-[#1A1B1F]">
                     No projects for {selectedClient.name} yet
                   </p>
                   <p className="mt-1 text-sm text-[#4A5349]">
@@ -359,7 +374,7 @@ export function DashboardView() {
                   </button>
                 </div>
               ) : (
-                <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
                   {visibleProjects.map((folder) => {
                     const palette = FOLDER_COLORS[folder.color];
                     const projectState = projectsById[folder.id];
@@ -371,6 +386,9 @@ export function DashboardView() {
                         key={folder.id}
                         role="button"
                         tabIndex={0}
+                        data-menu-open={
+                          openProjectMenuId === folder.id ? 'true' : undefined
+                        }
                         onClick={() => openProject(folder.id)}
                         onKeyDown={(e) => {
                           if (e.target !== e.currentTarget) return;
@@ -431,6 +449,12 @@ export function DashboardView() {
                               </button>
                               <DropdownMenu
                                 label={`More actions for ${folder.name}`}
+                                triggerClassName="br-folder-icon-btn"
+                                onOpenChange={(isOpen) =>
+                                  setOpenProjectMenuId(
+                                    isOpen ? folder.id : null
+                                  )
+                                }
                                 trigger={
                                   <MoreHorizontalIcon
                                     size={16}
@@ -473,10 +497,11 @@ export function DashboardView() {
                             </div>
                           </div>
 
-                          <div className="mt-7">
+                          <div className="mt-7 min-w-0">
                             <h2
                               className="truncate text-[21px] font-bold tracking-[-0.015em]"
                               style={{ color: palette.text }}
+                              title={folder.name}
                             >
                               {folder.name}
                             </h2>
@@ -500,7 +525,7 @@ export function DashboardView() {
                                   {readinessBadge.label}
                                 </span>
                               ) : (
-                                <span className="text-[12px] opacity-85">
+                                <span className="inline-flex items-center rounded-full border border-[#1A1B1F]/15 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold leading-tight text-[#1A1B1F]">
                                   New request
                                 </span>
                               )}
@@ -623,7 +648,7 @@ export function DashboardView() {
         title="Delete client?"
         description={
           deletingClient
-            ? `This will permanently remove "${deletingClient.name}" and its ${countForClient(deletingClient.id)} project folders from browser storage.`
+            ? `This will permanently remove "${deletingClient.name}" and its ${countForClient(deletingClient.id)} ${countForClient(deletingClient.id) === 1 ? 'project' : 'projects'} from this browser.`
             : undefined
         }
         onClose={() => setDeletingClient(null)}

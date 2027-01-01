@@ -43,15 +43,21 @@ import {
 } from './example';
 import {
   deleteProjectState,
+  detectCrossTabVersionConflict,
   downloadProjectJson,
   isVersionConflictError,
   listAllSavedProjects,
   loadProjectStateById,
+  loadSessionNavState,
   loadWorkspaceMeta,
   parseImportedProject,
+  reconcileNavState,
   saveProjectState,
+  saveSessionNavState,
   saveWorkspaceMeta,
+  type WorkspaceNavState,
 } from './persistence';
+import { ModalDialog } from './primitives';
 import {
   addAppWarnings,
   addProjectWarnings,
@@ -240,7 +246,7 @@ export interface WorkspaceContextValue {
   dismissDashboardWarnings: () => void;
   storageSaved: boolean;
   activeVersionConflict: ProjectVersionConflict | null;
-  reloadLatestProjectVersion: () => boolean;
+  reloadLatestProjectVersion: () => Promise<boolean>;
   dismissVersionConflictBanner: () => void;
 
   proposal: ChangeProposal | null;
@@ -319,16 +325,27 @@ const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const initial = useMemo(() => hydrateInitialState(), []);
+  const initialNav = useMemo(
+    () =>
+      reconcileNavState(
+        loadSessionNavState(),
+        initial.meta,
+        initial.projectsMap
+      ),
+    [initial]
+  );
   const [meta, setMeta] = useState<WorkspaceMetaStore>(initial.meta);
   const [projectsById, setProjectsById] = useState<Record<string, ProjectState>>(
     initial.projectsMap
   );
-  const [screen, setScreen] = useState<AppScreen>('landing');
-  const [section, setSection] = useState<WorkspaceSection>('input');
+  const [screen, setScreen] = useState<AppScreen>(initialNav.screen);
+  const [section, setSection] = useState<WorkspaceSection>(initialNav.section);
   const [selectedClientId, setSelectedClientId] = useState<string | null>(
-    initial.meta.clients[0]?.id ?? null
+    initialNav.selectedClientId
   );
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(
+    initialNav.activeProjectId
+  );
   const [busyProjectId, setBusyProjectId] = useState<string | null>(null);
   const [busyLabel, setBusyLabel] = useState<string | null>(null);
   const [appError, setAppError] = useState<WorkspaceErrorState | null>(null);
@@ -348,22 +365,157 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [versionConflictsByProject, setVersionConflictsByProject] = useState<
     Record<string, ProjectVersionConflict>
   >({});
+  const [confirmDialog, setConfirmDialog] = useState<{
+    title: string;
+    description: string;
+    confirmLabel: string;
+    danger?: boolean;
+  } | null>(null);
+  const confirmResolverRef = useRef<((confirmed: boolean) => void) | null>(null);
+  const requestConfirm = useCallback(
+    (req: {
+      title: string;
+      description: string;
+      confirmLabel: string;
+      danger?: boolean;
+    }): Promise<boolean> => {
+      if (confirmResolverRef.current) {
+        confirmResolverRef.current(false);
+        confirmResolverRef.current = null;
+      }
+      setConfirmDialog(req);
+      return new Promise<boolean>((resolve) => {
+        confirmResolverRef.current = resolve;
+      });
+    },
+    []
+  );
+  const respondConfirm = useCallback((accepted: boolean) => {
+    const resolve = confirmResolverRef.current;
+    confirmResolverRef.current = null;
+    setConfirmDialog(null);
+    resolve?.(accepted);
+  }, []);
   const abortRef = useRef<AbortController | null>(null);
   const screenRef = useRef<AppScreen>(screen);
   const metaRef = useRef<WorkspaceMetaStore>(meta);
+  const projectsByIdRef = useRef<Record<string, ProjectState>>(projectsById);
   const activeProjectIdRef = useRef<string | null>(activeProjectId);
   const busyProjectIdRef = useRef<string | null>(busyProjectId);
   const versionConflictsRef = useRef<Record<string, ProjectVersionConflict>>(
     versionConflictsByProject
   );
+  const suppressHistoryPushRef = useRef(false);
+  const lastHistoryKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     screenRef.current = screen;
     metaRef.current = meta;
+    projectsByIdRef.current = projectsById;
     activeProjectIdRef.current = activeProjectId;
     busyProjectIdRef.current = busyProjectId;
     versionConflictsRef.current = versionConflictsByProject;
   });
+
+  // Persist tab-scoped navigation state for reload recovery & sync browser Back/Forward history.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const nav: WorkspaceNavState = {
+      screen,
+      selectedClientId,
+      activeProjectId,
+      section,
+    };
+    saveSessionNavState(nav);
+
+    const historyKey = `${screen}:${activeProjectId ?? ''}`;
+    if (lastHistoryKeyRef.current === null) {
+      lastHistoryKeyRef.current = historyKey;
+      try {
+        window.history.replaceState({ brNav: nav }, '');
+      } catch {
+        // Ignore restricted history environments
+      }
+      return;
+    }
+
+    if (suppressHistoryPushRef.current) {
+      suppressHistoryPushRef.current = false;
+      lastHistoryKeyRef.current = historyKey;
+      return;
+    }
+
+    if (lastHistoryKeyRef.current !== historyKey) {
+      lastHistoryKeyRef.current = historyKey;
+      try {
+        window.history.pushState({ brNav: nav }, '');
+      } catch {
+        // Ignore restricted history environments
+      }
+    } else {
+      try {
+        window.history.replaceState({ brNav: nav }, '');
+      } catch {
+        // Ignore restricted history environments
+      }
+    }
+  }, [screen, selectedClientId, activeProjectId, section]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = (e: PopStateEvent) => {
+      const candidate =
+        e.state && typeof e.state === 'object' && 'brNav' in e.state
+          ? (e.state as { brNav?: WorkspaceNavState }).brNav ?? null
+          : null;
+      const next = reconcileNavState(
+        candidate,
+        metaRef.current,
+        projectsByIdRef.current
+      );
+      suppressHistoryPushRef.current = true;
+      setScreen(next.screen);
+      setSelectedClientId(next.selectedClientId);
+      setActiveProjectId(next.activeProjectId);
+      setSection(next.section);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Detect updates made in another browser tab to the same saved project.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.storageArea && e.storageArea !== window.localStorage) return;
+      const loadedIds = Object.keys(projectsByIdRef.current);
+      for (const projectId of loadedIds) {
+        const localProject = projectsByIdRef.current[projectId];
+        if (!localProject) continue;
+        const stored = loadProjectStateById(projectId);
+        if (!stored.ok) continue;
+        const conflict = detectCrossTabVersionConflict(
+          localProject,
+          stored.value
+        );
+        if (conflict) {
+          setVersionConflictsByProject((prev) => ({
+            ...prev,
+            [projectId]: {
+              projectId,
+              unsavedProject: localProject,
+              latestSavedVersion: conflict.latestSavedVersion,
+              code: 'VERSION_CONFLICT',
+              message: conflict.message,
+              dismissedBanner: false,
+            },
+          }));
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const busy = busyProjectId !== null && busyProjectId === activeProjectId;
   const storageSaved =
@@ -848,10 +1000,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     abortRef.current?.abort();
   }, []);
 
-  const loadSampleIntoActiveProject = useCallback(() => {
+  const loadSampleIntoActiveProject = useCallback(async () => {
     if (!activeProjectId || projectsById[activeProjectId]) return;
     const typed = activeMeta?.draftRequestText.trim();
-    if (typed && typed !== briefSampleText.trim() && !window.confirm('Replace the text you typed with the example?')) return;
+    if (typed && typed !== briefSampleText.trim()) {
+      const ok = await requestConfirm({
+        title: 'Replace typed request?',
+        description: 'Replace the text you typed with the built-in example?',
+        confirmLabel: 'Use example',
+      });
+      if (!ok) return;
+    }
     if (!persistProject(briefSampleState(activeProjectId))) return;
     updateActiveMeta((cur) => ({
       ...cur,
@@ -868,6 +1027,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     activeProjectId,
     activeMeta?.draftRequestText,
     projectsById,
+    requestConfirm,
     persistProject,
     updateActiveMeta,
     setProjectError,
@@ -902,7 +1062,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (projectsById[originProjectId] && !window.confirm('Analyse again? This replaces the current points, answers and client replies for this project.')) return;
+      if (projectsById[originProjectId]) {
+        const ok = await requestConfirm({
+          title: 'Analyse again?',
+          description:
+            'This replaces the current points, answers, and client replies for this project.',
+          confirmLabel: 'Analyse again',
+          danger: true,
+        });
+        if (!ok) return;
+      }
 
       const controller = new AbortController();
       abortRef.current = controller;
@@ -1014,6 +1183,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [
       activeProjectId,
       projectsById,
+      requestConfirm,
       persistProject,
       commitMeta,
       setProjectError,
@@ -1640,11 +1810,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         const versionHint = parsed.existingMetadata
           ? ` (saved version ${parsed.existingMetadata.version}, file version ${imported.version})`
           : '';
-        if (
-          !window.confirm(
-            `A saved project with this ID already exists${versionHint}. Replacing it will overwrite the existing project data and any changes made since the file was exported. Continue?`
-          )
-        ) {
+        const ok = await requestConfirm({
+          title: 'Replace existing project?',
+          description: `A saved project with this ID already exists${versionHint}. Replacing it will overwrite the existing project data and any changes made since the file was exported.`,
+          confirmLabel: 'Replace project',
+          danger: true,
+        });
+        if (!ok) {
           return;
         }
       }
@@ -1726,6 +1898,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       selectedClientId,
       meta.clients,
       projectsById,
+      requestConfirm,
       createClient,
       commitMeta,
       setProjectError,
@@ -1745,14 +1918,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }
   }, [activeProject, activeMeta?.name, setProjectError]);
 
-  const reloadLatestProjectVersion = useCallback((): boolean => {
+  const reloadLatestProjectVersion = useCallback(async (): Promise<boolean> => {
     const projectId = activeProjectIdRef.current;
     if (!projectId) return false;
     const conflict = versionConflictsRef.current[projectId];
     if (conflict) {
-      const confirmed = window.confirm(
-        'Loading the latest saved version will discard your unsaved local changes in this tab. Continue?'
-      );
+      const confirmed = await requestConfirm({
+        title: 'Load latest saved version?',
+        description:
+          'Loading the latest saved version will discard your unsaved local changes in this tab.',
+        confirmLabel: 'Load latest version',
+        danger: true,
+      });
       if (!confirmed) return false;
     }
     const loaded = loadProjectStateById(projectId);
@@ -1794,7 +1971,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setProjectError(projectId, null);
     appendProjectWarnings(projectId, loaded.warnings);
     return true;
-  }, [appendProjectWarnings, commitMeta, setProjectError, setProjectProposal]);
+  }, [
+    appendProjectWarnings,
+    commitMeta,
+    requestConfirm,
+    setProjectError,
+    setProjectProposal,
+  ]);
 
   const dismissVersionConflictBanner = useCallback(() => {
     const projectId = activeProjectIdRef.current;
@@ -2338,6 +2521,33 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   return (
     <WorkspaceContext.Provider value={value}>
       {children}
+      <ModalDialog
+        open={Boolean(confirmDialog)}
+        title={confirmDialog?.title ?? ''}
+        description={confirmDialog?.description}
+        onClose={() => respondConfirm(false)}
+      >
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => respondConfirm(false)}
+            className="br-btn-outline"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={() => respondConfirm(true)}
+            className={
+              confirmDialog?.danger
+                ? 'inline-flex min-h-[2.75rem] cursor-pointer items-center rounded-[10px] bg-[#BA1A1A] px-4 text-sm font-semibold text-white hover:bg-[#991515]'
+                : 'br-btn-navy'
+            }
+          >
+            {confirmDialog?.confirmLabel ?? 'Continue'}
+          </button>
+        </div>
+      </ModalDialog>
     </WorkspaceContext.Provider>
   );
 }

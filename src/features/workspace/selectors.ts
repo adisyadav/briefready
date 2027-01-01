@@ -781,8 +781,8 @@ export function groupProposalChanges(
           title: change.decision.question,
           detail: pc
             ? pc.operation.kind === 'supersede'
-              ? 'Original requirement stays active until the client definitively confirms removal.'
-              : `Proposed revision ("${pc.operation.next.title ?? 'updated wording'}") held pending until definitive client reply.`
+              ? 'Current requirement stays active until the client clearly confirms removing it.'
+              : `Suggested change ("${pc.operation.next.title ?? 'updated wording'}") is on hold until the client gives a clear yes.`
             : undefined,
           evidence: pc ? pc.proposalEvidence : change.decision.evidence,
           pendingChangeStatus: pc?.status,
@@ -1598,7 +1598,7 @@ export function dashboardReadinessStatus(
       label: 'Review required',
       tone: 'review',
       bg: '#FFF0D9',
-      fg: '#8A5800',
+      fg: '#7A4D00',
     };
   }
   return {
@@ -1607,6 +1607,22 @@ export function dashboardReadinessStatus(
     bg: '#E2ECE0',
     fg: '#1A1B1F',
   };
+}
+
+/**
+ * Deterministic avatar palette index derived strictly from `clientId` so
+ * deleting or reordering clients never shifts another client's icon colour.
+ */
+export function stableClientAvatarIndex(clientId: string): number {
+  if (clientId === 'client-olive') return 0;
+  if (clientId === 'client-studio-north') return 1;
+  if (clientId === 'client-bloom') return 2;
+  let hash = 2166136261;
+  for (let i = 0; i < clientId.length; i += 1) {
+    hash ^= clientId.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return Math.abs(hash) % 5;
 }
 
 export interface ScopedWarningStore {

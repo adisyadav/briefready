@@ -109,3 +109,20 @@
   .f-arc svg { display: block; width: 100%; overflow: visible; }
   .f-arc circle { fill: none; stroke: var(--lp-ink); stroke-width: 18; stroke-dasharray: .16 .84; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .f-tile, .f-tile svg > *, .f-card, .f-step { transform: none !important; filter: none !important; transition: none !important; }
+  .f-mark { background-size: 100% 100% !important; }
+}
+body[data-lp-still] .f-stack > ol > li { position: static !important; }
+body[data-lp-still] .f-tile,
+body[data-lp-still] .f-tile svg > *,
+body[data-lp-still] .f-card,
+body[data-lp-still] .f-step { transform: none !important; filter: none !important; transition: none !important; }
+body[data-lp-still] .f-mark { background-size: 100% 100% !important; }
+body[data-lp-still] .f-loop { height: auto !important; }
+body[data-lp-still] .f-pin { position: relative !important; height: auto !important; padding: 5rem 1rem !important; }
+body[data-lp-still] .f-pin > .f-h2 { padding-top: 0 !important; }
+body[data-lp-still] .f-wheel { position: static !important; width: auto !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; margin: 2.5rem auto 0 !important; }
+body[data-lp-still] .f-step { position: static !important; left: auto !important; width: 100% !important; }
+body[data-lp-still] .f-arc { display: none !important; }

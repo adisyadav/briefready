@@ -12,7 +12,7 @@ import {
   type StorageErrorCode,
   type StorageResult,
 } from '@/lib/storage';
-import type { WorkspaceMetaStore } from './types';
+import type { AppScreen, WorkspaceMetaStore, WorkspaceSection } from './types';
 
 export interface SaveProjectStateOptions {
   /**
@@ -32,6 +32,160 @@ export function isVersionConflictError(
 }
 
 export const WORKSPACE_META_KEY = 'briefready:ui-meta:v1';
+export const WORKSPACE_SESSION_NAV_KEY = 'briefready:session-nav:v1';
+
+export interface WorkspaceNavState {
+  screen: AppScreen;
+  selectedClientId: string | null;
+  activeProjectId: string | null;
+  section: WorkspaceSection;
+}
+
+const VALID_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
+  'landing',
+  'dashboard',
+  'project',
+]);
+const VALID_SECTIONS: ReadonlySet<string> = new Set<WorkspaceSection>([
+  'input',
+  'analysis',
+  'questions',
+  'checklist',
+  'brief',
+  'readiness',
+  'history',
+]);
+
+export function loadSessionNavState(
+  storage?: Pick<Storage, 'getItem'>
+): WorkspaceNavState | null {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.sessionStorage : null);
+    if (!target) return null;
+    const raw = target.getItem(WORKSPACE_SESSION_NAV_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<WorkspaceNavState>;
+    if (
+      typeof parsed.screen !== 'string' ||
+      !VALID_SCREENS.has(parsed.screen) ||
+      typeof parsed.section !== 'string' ||
+      !VALID_SECTIONS.has(parsed.section)
+    ) {
+      return null;
+    }
+    return {
+      screen: parsed.screen as AppScreen,
+      selectedClientId:
+        typeof parsed.selectedClientId === 'string'
+          ? parsed.selectedClientId
+          : null,
+      activeProjectId:
+        typeof parsed.activeProjectId === 'string'
+          ? parsed.activeProjectId
+          : null,
+      section: parsed.section as WorkspaceSection,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveSessionNavState(
+  nav: WorkspaceNavState,
+  storage?: Pick<Storage, 'setItem'>
+): boolean {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.sessionStorage : null);
+    if (!target) return false;
+    target.setItem(WORKSPACE_SESSION_NAV_KEY, JSON.stringify(nav));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Reconciles a restored session or browser-history navigation snapshot against
+ * the current clients and saved projects so deleted or unanalysed projects
+ * never leave the workspace in a broken screen or tab.
+ */
+export function reconcileNavState(
+  nav: WorkspaceNavState | null,
+  meta: WorkspaceMetaStore,
+  projectsMap: Record<string, ProjectState>
+): WorkspaceNavState {
+  const defaultClientId = meta.clients[0]?.id ?? null;
+  if (!nav) {
+    return {
+      screen: 'landing',
+      selectedClientId: defaultClientId,
+      activeProjectId: null,
+      section: 'input',
+    };
+  }
+
+  const validClientId =
+    nav.selectedClientId &&
+    meta.clients.some((c) => c.id === nav.selectedClientId)
+      ? nav.selectedClientId
+      : defaultClientId;
+
+  if (nav.screen === 'project') {
+    const metaEntry = nav.activeProjectId
+      ? meta.projects.find((p) => p.id === nav.activeProjectId)
+      : undefined;
+    if (!metaEntry) {
+      return {
+        screen: 'dashboard',
+        selectedClientId: validClientId,
+        activeProjectId: null,
+        section: 'input',
+      };
+    }
+    const hasProjectState = Boolean(projectsMap[metaEntry.id]);
+    return {
+      screen: 'project',
+      selectedClientId: metaEntry.clientId,
+      activeProjectId: metaEntry.id,
+      section: hasProjectState ? nav.section : 'input',
+    };
+  }
+
+  return {
+    screen: nav.screen,
+    selectedClientId: validClientId,
+    activeProjectId: null,
+    section: 'input',
+  };
+}
+
+/**
+ * Detects when another browser tab has written a newer or divergent version of
+ * the same project to localStorage so the current tab can warn before overwriting.
+ */
+export function detectCrossTabVersionConflict(
+  localProject: ProjectState,
+  storedProject: ProjectState
+): { latestSavedVersion: number; message: string } | null {
+  if (storedProject.version > localProject.version) {
+    return {
+      latestSavedVersion: storedProject.version,
+      message: `Another tab saved version ${storedProject.version} while this tab is still on version ${localProject.version}.`,
+    };
+  }
+  if (
+    storedProject.version === localProject.version &&
+    storedProject.updatedAt !== localProject.updatedAt
+  ) {
+    return {
+      latestSavedVersion: storedProject.version,
+      message: `Another tab updated version ${storedProject.version} of this project.`,
+    };
+  }
+  return null;
+}
 
 /**
  * Multi-project authoritative persistence built directly on Aditya's validated

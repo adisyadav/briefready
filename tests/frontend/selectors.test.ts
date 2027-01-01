@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { categoryOf, formatRevisionSummary } from '@/features/workspace/selectors';
+import {
+  categoryOf,
+  formatRevisionSummary,
+  stableClientAvatarIndex,
+} from '@/features/workspace/selectors';
 import { exampleState } from '@/features/workspace/example';
 
 describe('categoryOf', () => {
@@ -51,6 +55,18 @@ describe('formatRevisionSummary', () => {
         []
       )
     ).toBe('Updated project state.');
+  });
+});
+
+describe('stableClientAvatarIndex', () => {
+  it('assigns stable indices independent of client list position', () => {
+    const ids = ['client-olive', 'client-studio-north', 'client-bloom', 'client-custom-42'];
+    const before = ids.map((id) => stableClientAvatarIndex(id));
+    // Simulate deleting the first client: remaining clients must retain identical indices
+    const remaining = ids.slice(1);
+    const after = remaining.map((id) => stableClientAvatarIndex(id));
+    expect(after).toEqual(before.slice(1));
+    expect(new Set(before.slice(0, 3)).size).toBe(3);
   });
 });
 

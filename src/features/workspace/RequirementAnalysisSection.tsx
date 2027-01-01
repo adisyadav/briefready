@@ -1305,7 +1305,7 @@ export function RequirementAnalysisSection() {
       <ModalDialog
         open={Boolean(editingItem)}
         title="Edit requirement"
-        description="Editing wording marks this item as builder-edited so it is clearly distinguished from verbatim client quotes in the compiled checklist."
+        description="Edited wording is marked as your own edit, separate from the client's exact words."
         onClose={() => setEditingItem(null)}
       >
         <form

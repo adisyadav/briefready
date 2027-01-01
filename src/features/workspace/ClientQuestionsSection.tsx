@@ -495,8 +495,9 @@ export function ClientQuestionsSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-[#43474F]">
-                  Client replies are sent to Groq for proposal drafting (unless
-                  using sample mode).
+                  Replies are sent to an outside AI service (Groq) to suggest
+                  updates. The built-in example runs on your device with no AI
+                  call.
                 </span>
                 <div className="flex items-center gap-2">
                   {busy && (
@@ -1044,7 +1045,8 @@ export function ClientQuestionsSection() {
                                 Client&apos;s answer
                               </label>
                               <span className="text-[11.5px] text-[#43474F]">
-                                Saved as a builder note (use Paste client reply for quote-verified confirmation)
+                                Saved as your own note. Use Paste client reply to
+                                verify against the client&apos;s exact words.
                               </span>
                             </div>
 
@@ -1133,7 +1135,7 @@ export function ClientQuestionsSection() {
                   <span>
                     {dec.answer?.evidence.length
                       ? 'Verified from client reply'
-                      : 'Builder note (not client-confirmed)'}
+                      : 'Your note (not yet confirmed by client)'}
                   </span>
                   {dec.pendingChange && (
                     <span className="rounded-full bg-[#ECECE8] px-2 py-0.5 font-medium">
@@ -1497,17 +1499,19 @@ function ProposalReviewer({
           {rows.length > 0
             ? 'Review proposed changes from client reply'
             : hasAuthHold
-              ? 'Reply held for explicit builder verification'
+              ? 'Reply waiting for your confirmation'
               : 'No verified changes found in this reply'}
         </h2>
         <p className="text-xs text-[#43474F]">
-          {rows.some(
-            (r) =>
-              r.requiresBuilderVerification ||
-              r.pendingChangeStatus === 'pending'
-          )
-            ? 'Uncertain or deferred changes start unticked. Tick a row to keep it as an open question or apply a confirmed change.'
-            : 'Tick the changes you approve. Unticked items will not modify your project brief.'}
+          {rows.length === 0
+            ? 'Nothing in this reply needs to change your brief right now.'
+            : rows.some(
+                  (r) =>
+                    r.requiresBuilderVerification ||
+                    r.pendingChangeStatus === 'pending'
+                )
+              ? 'Uncertain or deferred changes start unticked. Tick a row to keep it as an open question or apply a confirmed change.'
+              : 'Tick the changes you approve. Unticked items will not modify your project brief.'}
         </p>
       </div>
 

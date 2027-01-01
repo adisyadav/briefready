@@ -69,7 +69,12 @@ function Figure({ name }: { name: keyof typeof FIGURES }) {
 
 function Words() {
   const track = useRef<HTMLDivElement>(null);
-  useProgress(track, (p) => track.current?.style.setProperty('--p', String(p)));
+  useProgress(track, (p) => {
+    const still =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.body.hasAttribute('data-lp-still');
+    track.current?.style.setProperty('--p', still ? '1' : String(p));
+  });
   return (
     <div className="o-track" ref={track}>
       <p className="o-words">

@@ -91,3 +91,18 @@
   .p-track { height: 185vh; }
   .p-scene { position: sticky; top: 0; clip-path: inset(calc((1 - var(--open, 1)) * 14vh) calc((1 - var(--open, 1)) * 16vw) round calc((1 - var(--open, 1)) * 32px)); }
 }
+@media (prefers-reduced-motion: reduce) {
+  .p-word, .p-big, .p-pop { opacity: 1 !important; filter: none !important; transform: none !important; translate: none !important; }
+  .p-track { height: auto !important; }
+  .p-scene { position: relative !important; clip-path: none !important; }
+  .p-blur, .p-card, .p-v, .p-h { transform: none !important; }
+}
+body[data-lp-still] .p-word,
+body[data-lp-still] .p-big,
+body[data-lp-still] .p-pop { opacity: 1 !important; filter: none !important; transform: none !important; translate: none !important; }
+body[data-lp-still] .p-track { height: auto !important; }
+body[data-lp-still] .p-scene { position: relative !important; clip-path: none !important; }
+body[data-lp-still] .p-blur,
+body[data-lp-still] .p-card,
+body[data-lp-still] .p-v,
+body[data-lp-still] .p-h { transform: none !important; }

@@ -309,10 +309,30 @@ body:has(.br-app) {
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
-.br-icon-btn:hover {
+.br-icon-btn:hover,
+.br-icon-btn[aria-expanded="true"] {
   background: var(--br-hero);
   color: var(--br-text);
 }
+.br-folder-icon-btn {
+  color: #1a1b1f;
+}
+.br-folder-icon-btn:hover,
+.br-folder-icon-btn[aria-expanded="true"] {
+  background: rgba(26, 27, 31, 0.14);
+  color: #1a1b1f;
+}
+.br-app button:focus-visible,
+.br-app a:focus-visible,
+.br-app summary:focus-visible,
+.br-app [role="button"]:focus-visible,
+.br-app input:focus-visible,
+.br-app select:focus-visible,
+.br-app textarea:focus-visible {
+  outline: 2px solid var(--br-text);
+  outline-offset: 2px;
+}
+
 .br-icon-btn:focus-visible,
 .br-btn-navy:focus-visible,
 .br-btn-outline:focus-visible {
@@ -322,8 +342,8 @@ body:has(.br-app) {
 
 /* Cards & surfaces */
 .br-card {
-  background: var(--br-card);
-  border: 1px solid var(--br-border);
+  background: var(--br-card, #ffffff);
+  border: 1px solid var(--br-border, #d4d5cf);
   border-radius: 14px;
 }
 
@@ -351,12 +371,18 @@ body:has(.br-app) {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   text-align: left;
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), filter 0.18s ease;
 }
 .br-folder:hover {
   transform: translateY(-3px);
+}
+.br-folder[data-menu-open="true"] {
+  z-index: 30;
+  transform: none;
 }
 .br-folder:active {
   transform: translateY(-1px) scale(0.992);
@@ -369,6 +395,7 @@ body:has(.br-app) {
   margin-bottom: -1px;
 }
 .br-folder-body {
+  min-width: 0;
   border-top-right-radius: 14px;
   border-bottom-left-radius: 14px;
   border-bottom-right-radius: 14px;
@@ -683,10 +710,10 @@ body:has(.br-app) {
 
 @media (min-width: 640px) {
   .br-liquid-glass {
-    gap: 10px;
+    gap: 8px;
   }
   .br-liquid-glass--embedded {
-    gap: 8px;
+    gap: 3px;
   }
 }
 
@@ -733,8 +760,8 @@ body:has(.br-app) {
 
 @media (min-width: 640px) {
   .br-liquid-tab {
-    font-size: 15px;
-    padding: 0 16px;
+    font-size: 14px;
+    padding: 0 11px;
   }
 }
 
