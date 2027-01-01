@@ -710,10 +710,10 @@ body:has(.br-app) {
 
 @media (min-width: 640px) {
   .br-liquid-glass {
-    gap: 10px;
+    gap: 8px;
   }
   .br-liquid-glass--embedded {
-    gap: 8px;
+    gap: 3px;
   }
 }
 
@@ -760,8 +760,8 @@ body:has(.br-app) {
 
 @media (min-width: 640px) {
   .br-liquid-tab {
-    font-size: 15px;
-    padding: 0 16px;
+    font-size: 14px;
+    padding: 0 11px;
   }
 }
 

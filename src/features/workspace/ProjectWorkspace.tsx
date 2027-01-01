@@ -380,7 +380,12 @@ export function ProjectWorkspace() {
                   disabled: tab.requiresProject && !activeProject,
                 }))}
                 activeId={section}
-                onSelect={setSection}
+                onSelect={(next) => {
+                  setSection(next);
+                  if (typeof window !== 'undefined' && window.scrollY > 60) {
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }
+                }}
                 ariaLabel="Project workspace sections"
               />
               <span className="br-nav-divider" aria-hidden="true" />

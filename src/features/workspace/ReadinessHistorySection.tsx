@@ -104,7 +104,7 @@ export function ReadinessSection() {
             bg="#FFF0D9"
           />
           <MetricTile
-            label="Awaiting your review"
+            label="Confirmed awaiting review"
             value={readiness.confirmedPendingReviewCount}
             bg="#DCE7D9"
           />
@@ -270,6 +270,20 @@ export function ReadinessSection() {
                   outdated after target requirements changed.
                 </p>
               )}
+              {activeProject.decisions
+                .filter(
+                  (d) =>
+                    d.status === 'open' && d.pendingChange?.status === 'pending'
+                )
+                .map((d) => (
+                  <p
+                    key={`pending-${d.id}`}
+                    className="rounded-xl border border-[#F3BC76]/80 bg-[#FFF0D9] px-4 py-2.5 text-[13px] text-[#1A1B1F]"
+                  >
+                    <span className="font-semibold">Awaiting client confirmation: </span>
+                    {d.question}
+                  </p>
+                ))}
               {advisoryFlags.map((f) => (
                 <p
                   key={f.id}

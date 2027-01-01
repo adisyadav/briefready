@@ -231,7 +231,9 @@ export function EditableBriefSection() {
             id="br-editable-brief"
             rows={Math.max(18, briefText.split('\n').length + 2)}
             value={briefText}
-            onChange={(e) => setBriefDraft(compiledText, e.target.value)}
+            onChange={(e) =>
+              setBriefDraft(compiledText, e.target.value.replace(/\r\n/g, '\n'))
+            }
             className="w-full resize-y rounded-xl border-0 bg-white px-4 py-4 text-[15px] leading-7 text-[#1A1B1F] focus:outline-none sm:px-5"
           />
         </div>

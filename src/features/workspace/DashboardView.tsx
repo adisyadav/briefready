@@ -194,13 +194,13 @@ export function DashboardView() {
       )}
 
       {/* Main Two-Column Dashboard matching approved visual reference */}
-      <div className="mx-auto grid w-full max-w-[92rem] flex-1 grid-cols-1 md:grid-cols-[276px_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full max-w-[92rem] flex-1 grid-cols-1 md:grid-cols-[292px_minmax(0,1fr)]">
         {/* Left Sidebar — Clients */}
         <aside
           aria-label="Clients"
           className="br-dash-sidebar flex min-w-0 flex-col border-b md:border-b-0 md:border-r"
         >
-          <div className="p-5 pb-4">
+          <div className="p-4 pb-4">
             <p className="text-[13px] font-semibold text-[#1A1B1F]">
               Clients
             </p>
@@ -244,9 +244,9 @@ export function DashboardView() {
                           selectClient(client.id);
                         }
                       }}
-                      className="br-dash-client-row group flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 py-3"
+                      className="br-dash-client-row group flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3 py-2.5"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <ClientAvatar
                           name={client.name}
                           index={stableClientAvatarIndex(client.id)}

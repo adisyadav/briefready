@@ -172,12 +172,23 @@ export function LiquidGlassNav<T extends string>({
       const scroller = scrollRef.current;
       const btn = buttonRefs.current[id];
       if (!scroller || !btn) return;
-      if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
-      btn.scrollIntoView?.({
-        behavior: smooth ? 'smooth' : 'auto',
-        inline: 'center',
-        block: 'nearest',
-      });
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScroll <= 2) return;
+      const targetLeft = Math.max(
+        0,
+        Math.min(
+          maxScroll,
+          btn.offsetLeft - (scroller.clientWidth - btn.offsetWidth) / 2
+        )
+      );
+      if (typeof scroller.scrollTo === 'function') {
+        scroller.scrollTo({
+          left: targetLeft,
+          behavior: smooth ? 'smooth' : 'auto',
+        });
+      } else {
+        scroller.scrollLeft = targetLeft;
+      }
     },
     []
   );
