@@ -84,6 +84,70 @@ const STALE_RECOMMENDATION_RULES: ReadonlyArray<{
   },
 ];
 
+const GENERIC_SLOT_WORDS = new Set([
+  "the", "and", "for", "with", "from", "into", "that", "this", "will", "want",
+  "need", "have", "make", "keep", "only", "also", "more", "less", "some", "many",
+  "each", "very", "just", "next", "last", "once", "then", "than", "when", "what",
+  "data", "page", "site", "form", "link", "file", "item", "task", "work", "user",
+  "users", "text", "copy", "date", "time", "week", "days", "cost", "rate", "flow",
+]);
+
+function tokenizeForSlotDiff(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9+#._-]+/i)
+    .filter((t) => t.length > 0);
+}
+
+/**
+ * Structurally extracts words explicitly replaced inside a shared frame
+ * between `previous` and `next` text (e.g., "from PostgreSQL database" ->
+ * "from Snowflake database" yields "postgresql").
+ *
+ * Uses NO technology lists and NO capitalization heuristics.
+ * Requires at least one matching anchor token on the left OR right with a
+ * non-empty replacement slot on both sides (pure additions/deletions return []).
+ */
+function extractReplacedSlotTerms(prevText: string, nextText: string): string[] {
+  const prev = tokenizeForSlotDiff(prevText);
+  const next = tokenizeForSlotDiff(nextText);
+  if (prev.length < 2 || next.length < 2) return [];
+
+  let prefix = 0;
+  while (
+    prefix < prev.length &&
+    prefix < next.length &&
+    prev[prefix] === next[prefix]
+  ) {
+    prefix++;
+  }
+  let suffix = 0;
+  while (
+    suffix < prev.length - prefix &&
+    suffix < next.length - prefix &&
+    prev[prev.length - 1 - suffix] === next[next.length - 1 - suffix]
+  ) {
+    suffix++;
+  }
+
+  // Must have a genuine surrounding frame anchor AND non-empty slot on both sides.
+  if (prefix === 0 && suffix === 0) return [];
+  const removed = prev.slice(prefix, prev.length - suffix);
+  const added = next.slice(prefix, next.length - suffix);
+  if (removed.length === 0 || added.length === 0) return [];
+  // Reject whole-sentence rewrites (too broad to attribute replacement cleanly).
+  if (removed.length > 3 || added.length > 3) return [];
+
+  const addedSet = new Set(added);
+  return removed.filter(
+    (tok) => tok.length >= 4 && !GENERIC_SLOT_WORDS.has(tok) && !addedSet.has(tok)
+  );
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function findStaleRecommendationWarnings(
   state: ProjectState
 ): { warnings: string[]; staleIds: Set<string> } {
@@ -104,9 +168,36 @@ function findStaleRecommendationWarnings(
       )
   );
 
+  // Structural revision-history replacement detection:
+  const activeTextLower = state.items
+    .filter((i) => i.lifecycle === "active" && i.commitment !== "excluded")
+    .map((i) => `${i.title} ${i.description}`)
+    .join(" ")
+    .toLowerCase();
+
+  const replacedTerms = new Set<string>();
+  for (const rev of state.revisions) {
+    for (const ch of rev.changes) {
+      if (ch.type !== "update_item") continue;
+      const pairs: Array<[unknown, unknown]> = [
+        [ch.previous?.title, ch.next?.title],
+        [ch.previous?.description, ch.next?.description],
+      ];
+      for (const [p, n] of pairs) {
+        if (typeof p !== "string" || typeof n !== "string" || p === n) continue;
+        for (const term of extractReplacedSlotTerms(p, n)) {
+          if (!activeTextLower.includes(term)) {
+            replacedTerms.add(term);
+          }
+        }
+      }
+    }
+  }
+
   for (const rec of state.recommendations) {
     if (rec.status === "dismissed") continue;
     const recText = `${rec.title} ${rec.description}`;
+    let matchedStale = false;
     for (const rule of STALE_RECOMMENDATION_RULES) {
       if (!rule.recPattern.test(recText)) continue;
       const matchesScope =
@@ -120,6 +211,18 @@ function findStaleRecommendationWarnings(
         staleIds.add(rec.id);
         warnings.push(
           `Suggestion "${rec.title}" mentions "${rule.label}", which is outside the current agreed scope. Review before sharing.`
+        );
+        matchedStale = true;
+        break;
+      }
+    }
+    if (matchedStale) continue;
+    for (const term of replacedTerms) {
+      const termRe = new RegExp(`\\b${escapeRegExp(term)}\\b`, "i");
+      if (termRe.test(recText)) {
+        staleIds.add(rec.id);
+        warnings.push(
+          `Suggestion "${rec.title}" mentions "${term}", which was replaced in current scope. Review before sharing.`
         );
         break;
       }
@@ -435,11 +538,15 @@ export function compileArtifacts(
     ),
     ...formatBriefSection(
       "Recommendations (separate from client scope)",
-      state.recommendations.map((rec) =>
-        staleRecs.staleIds.has(rec.id)
-          ? `${rec.title} (${rec.status}) [needs review against updated scope]`
-          : `${rec.title} (${rec.status})`
-      )
+      state.recommendations
+        .filter((rec) => !staleRecs.staleIds.has(rec.id))
+        .map((rec) => `${rec.title} (${rec.status})`)
+    ),
+    ...formatBriefSection(
+      "Outdated recommendations (replaced or excluded — retained for history)",
+      state.recommendations
+        .filter((rec) => staleRecs.staleIds.has(rec.id))
+        .map((rec) => `${rec.title} (${rec.status}) [needs review against updated scope]`)
     ),
   ];
 

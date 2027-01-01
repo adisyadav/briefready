@@ -31,6 +31,7 @@ import {
   isAdequateItemEvidence,
   nextSourceSequence,
   ok,
+  preserveNumericBudgetQualifier,
   resolveEditedProvenance,
   sentenceContextAround,
   unique,
@@ -291,7 +292,12 @@ export function buildProposalFromReply({
     const newItem: Item = {
       id: itemId,
       title: candidate.title,
-      description: candidate.description,
+      description: preserveNumericBudgetQualifier(
+        candidate.title,
+        candidate.description,
+        evResult.value.verified,
+        new Map([[replySource.id, replySource]])
+      ),
       provenance: "client-quoted",
       commitment: candidate.commitment,
       specStatus: candidate.specStatus,
@@ -524,6 +530,19 @@ export function buildProposalFromReply({
     ) {
       previous.description = existing.description;
       next.description = update.description;
+    }
+    const effectiveTitle = typeof next.title === "string" ? next.title : existing.title;
+    const effectiveDesc =
+      typeof next.description === "string" ? next.description : existing.description;
+    const qualifiedDesc = preserveNumericBudgetQualifier(
+      effectiveTitle,
+      effectiveDesc,
+      evResult.value.verified,
+      new Map([[replySource.id, replySource]])
+    );
+    if (qualifiedDesc !== effectiveDesc) {
+      previous.description = existing.description;
+      next.description = qualifiedDesc;
     }
     if (
       update.commitment !== undefined &&
