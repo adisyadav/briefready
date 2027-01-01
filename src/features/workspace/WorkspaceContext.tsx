@@ -740,36 +740,31 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const pasteFromLanding = useCallback(() => {
-    const sampleClientId = meta.projects.find((p) => p.id === SAMPLE_PROJECT_ID)?.clientId;
-    const selectedClient =
-      meta.clients.find((client) => client.id === selectedClientId) ?? meta.clients[0];
-    const empty =
-      selectedClient && selectedClient.id !== sampleClientId
-        ? meta.projects.find(
-            (project) =>
-              project.clientId === selectedClient.id &&
-              !projectsById[project.id] &&
-              !project.draftRequestText.trim()
-          )
-        : undefined;
+    const sampleClientId =
+      meta.projects.find((p) => p.id === SAMPLE_PROJECT_ID)?.clientId ?? null;
+    const empty = meta.projects.find(
+      (p) =>
+        p.clientId !== sampleClientId &&
+        !projectsById[p.id] &&
+        !p.draftRequestText.trim()
+    );
     if (empty) {
       openProject(empty.id, 'input');
       return;
     }
     const client =
-      selectedClient && selectedClient.id !== sampleClientId
-        ? selectedClient
-        : meta.clients.find(
-            (candidate) =>
-              candidate.id !== sampleClientId && candidate.name === 'My client'
-          ) ?? createClient('My client');
-    createProject(client.id, 'Untitled project', FOLDER_COLOR_ORDER[meta.projects.length % FOLDER_COLOR_ORDER.length]!);
+      meta.clients.find((c) => c.id !== sampleClientId) ??
+      createClient('My client');
+    createProject(
+      client.id,
+      'Untitled project',
+      FOLDER_COLOR_ORDER[meta.projects.length % FOLDER_COLOR_ORDER.length]!
+    );
     window.scrollTo(0, 0);
   }, [
     meta.projects,
     meta.clients,
     projectsById,
-    selectedClientId,
     openProject,
     createClient,
     createProject,

@@ -49,7 +49,6 @@ import {
   highPriorityReason,
   highestEvidenceSequence,
   newerReplySourcesForSequence,
-  proposalChangesInitiallySkipped,
   PRIORITY_WEIGHT,
   priorityToCustomImpact,
   resolveDecisionPriority,
@@ -1426,8 +1425,15 @@ function ProposalReviewer({
 }) {
   const { activeProject } = useWorkspaceContext();
   const rows = activeProject ? groupProposalChanges(activeProject, proposal) : [];
+  // Require explicit opt-in tick for uncertain and deferred changes so
+  // nothing is approved or added unless the user ticks it.
   const [skippedKeys, setSkippedKeys] = useState<string[]>(() =>
-    proposalChangesInitiallySkipped(rows)
+    rows
+      .filter(
+        (r) =>
+          r.requiresBuilderVerification || r.pendingChangeStatus === 'pending'
+      )
+      .map((r) => r.key)
   );
 
   if (!activeProject) return null;
@@ -1451,9 +1457,13 @@ function ProposalReviewer({
               : 'No verified changes found in this reply'}
         </h2>
         <p className="text-xs text-[#43474F]">
-          {rows.some((r) => r.requiresBuilderVerification)
-            ? 'Changes start unticked. Compare the exact client quote against each proposed change before ticking to approve.'
-            : 'Changes start unticked. Tick only the changes you approve.'}
+          {rows.some(
+            (r) =>
+              r.requiresBuilderVerification ||
+              r.pendingChangeStatus === 'pending'
+          )
+            ? 'Uncertain or deferred changes start unticked. Tick a row to keep it as an open question or apply a confirmed change.'
+            : 'Tick the changes you approve. Unticked items will not modify your project brief.'}
         </p>
       </div>
 

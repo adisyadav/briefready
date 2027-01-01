@@ -201,8 +201,8 @@ export function EditableBriefSection() {
       )}
 
       <p className="text-xs text-[#43474F]">
-        Working draft generated deterministically from one authoritative project
-        state. Unresolved fields remain explicitly marked “To be confirmed”.
+        Built directly from your saved project notes. Anything still undecided
+        stays marked “To be confirmed”.
       </p>
 
       {/* Add Section Modal */}

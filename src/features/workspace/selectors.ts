@@ -579,12 +579,6 @@ export interface ProposalReviewRow {
   requiresBuilderVerification?: boolean;
 }
 
-export function proposalChangesInitiallySkipped(
-  rows: readonly ProposalReviewRow[]
-): string[] {
-  return rows.map((row) => row.key);
-}
-
 /**
  * Groups ClarifyLoop `ChangeProposal.changes` into atomic selectable rows.
  * Crucially keeps `resolve_decision` + `update_decision` (pendingChange) +
