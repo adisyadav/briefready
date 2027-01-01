@@ -58,6 +58,10 @@ body:has(.lp) footer:not(.lp footer) { display: none; }
 .o-minis p { padding-top: .5rem; }
 .o-minis .o-note { padding-top: .2rem; font-size: 13px; line-height: 1.35; color: #454542; }
 
+@media (max-width: 767px) {
+  .o-demo .preview-window { margin-top: 3.5rem; border-radius: 20px; box-shadow: 0 -22px 0 -12px var(--lime), 0 -42px 0 -22px var(--steel); }
+  .o-demo .btn { position: static; translate: none; margin-top: 0.5rem; box-shadow: 0 6px 18px rgb(0 0 0 / .16); }
+}
 @media (max-width: 860px) {
   .o-faq { grid-template-columns: minmax(0, 1fr); }
   .o-faq-head { position: static; }
