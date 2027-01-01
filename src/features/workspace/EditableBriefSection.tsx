@@ -145,10 +145,10 @@ export function EditableBriefSection() {
         </label>
         <textarea
           id="br-editable-brief"
-          rows={18}
+          rows={Math.max(18, briefText.split('\n').length)}
           value={briefText}
           onChange={(e) => setBriefDraft(compiledText, e.target.value)}
-          className="w-full resize-y rounded-xl border-0 bg-white px-5 py-4 text-[15px] leading-7 text-[#1A1B1F] focus:outline-none"
+          className="min-h-[42rem] w-full resize-y rounded-xl border-0 bg-white px-5 py-4 text-[15px] leading-7 text-[#1A1B1F] focus:outline-none"
         />
       </div>
 

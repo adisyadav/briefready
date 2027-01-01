@@ -430,7 +430,7 @@ export function ClientQuestionsSection() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold text-[#1A1B1F]">
-                    Paste client reply
+                    <label htmlFor="client-reply-text">Paste client reply</label>
                   </h2>
                   <p className="text-xs text-[#43474F]">
                     Proposed changes are checked against exact reply quotes and
@@ -458,6 +458,7 @@ export function ClientQuestionsSection() {
               </div>
 
               <textarea
+                id="client-reply-text"
                 rows={4}
                 maxLength={MAX_INPUT}
                 value={replyText}
