@@ -19,7 +19,10 @@ import {
   UploadIcon,
 } from './icons';
 import { ColorPicker, DropdownMenu, MenuItem, ModalDialog } from './primitives';
-import { dashboardReadinessStatus } from './selectors';
+import {
+  dashboardReadinessStatus,
+  stableClientAvatarIndex,
+} from './selectors';
 import { WarningBanner } from './WarningBanner';
 import {
   FOLDER_COLORS,
@@ -237,7 +240,7 @@ export function DashboardView() {
                       <div className="flex min-w-0 items-center gap-3">
                         <ClientAvatar
                           name={client.name}
-                          index={clients.indexOf(client)}
+                          index={stableClientAvatarIndex(client.id)}
                           selected={isSelected}
                         />
                         <div className="min-w-0">

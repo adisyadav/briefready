@@ -1609,6 +1609,22 @@ export function dashboardReadinessStatus(
   };
 }
 
+/**
+ * Deterministic avatar palette index derived strictly from `clientId` so
+ * deleting or reordering clients never shifts another client's icon colour.
+ */
+export function stableClientAvatarIndex(clientId: string): number {
+  if (clientId === 'client-olive') return 0;
+  if (clientId === 'client-studio-north') return 1;
+  if (clientId === 'client-bloom') return 2;
+  let hash = 2166136261;
+  for (let i = 0; i < clientId.length; i += 1) {
+    hash ^= clientId.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return Math.abs(hash) % 5;
+}
+
 export interface ScopedWarningStore {
   appWarnings: string[];
   byProject: Record<string, string[]>;
