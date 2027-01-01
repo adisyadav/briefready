@@ -27,7 +27,7 @@ export function Features({ demo }: SectionProps) {
 const CARDS = [
   { color: '--coral', title: 'See the words behind every point', text: 'Each point keeps the exact phrase it came from, marked in your client’s message.', list: ['Quotes, not guesses', 'Checked by plain code, not by AI', 'No matching quote, no agreed point'], Mock: Message },
   { color: '--sage', title: 'Tell a yes from a maybe', text: 'Points are shown as Confirmed, Unclear or Missing, so a passing thought never turns into a promise.', list: ['Three groups up front', 'What the client refused, listed separately', 'AI suggestions kept apart'], Mock: Points },
-  { color: '--sky', title: 'Ask what blocks the price first', text: 'Open questions are marked High, Medium or Low, with price blockers first.', list: ['High priority on top', 'Note the answers you already know', 'Copy the questions as one message'], Mock: Questions },
+  { color: '--sky', title: 'Ask the right questions, in the right order.', text: 'Clarification questions are organised by High, Medium and Low priority, helping you resolve the most important uncertainties first.', list: ['High priority on top', 'Note the answers you already know', 'Copy the questions as one message'], Mock: Questions },
   { color: '--lime', title: 'Approve every change yourself', text: 'Paste the client’s reply and see what it changes. Nothing moves until you say so.', list: ['Old wording next to new', 'A quote with each change', 'Untick what you don’t want'], Mock: Changes },
   { color: '--steel', title: 'Leave with a brief you can send', text: 'Accepted points become plain text you can reword, copy and paste anywhere.', list: ['Editable project brief', 'Deliverables checklist', 'What is not included'], Mock: Brief },
 ];
@@ -181,7 +181,7 @@ const GROUPS: { tag: string; line: string; tiles: [string, string, ReactNode][] 
     ['Deliverables checklist', '--lime', <><path d="m0 52 22-22 30 30-22 22z" {...part('translate(-12px,-24px)')} /><path d="m30 82 80-80 22 22-80 80z" {...part('translate(34px,-10px)', 1)} /></>],
   ] },
   { tag: 'Agree', line: 'Turn a reply into an agreed change', tiles: [
-    ['Price blockers first', '--lemon', <>{[100, 74, 48, 22].map((h, i) => <path key={h} d={`M${i * 44} 100V${100 - h}h44v${h}z`} {...part(`scaleY(${[0.22, 0.65, 1.5, 4][i]})`, i)} />)}</>],
+    ['Questions by priority', '--lemon', <>{[100, 74, 48, 22].map((h, i) => <path key={h} d={`M${i * 44} 100V${100 - h}h44v${h}z`} {...part(`scaleY(${[0.22, 0.65, 1.5, 4][i]})`, i)} />)}</>],
     ['Reply changes', '--sand', <><path d="M0 50a50 50 0 0 1 100 0z" {...part('translateX(50px)')} /><path d="M50 54a50 50 0 0 0 100 0z" {...part('translateX(-50px)', 1)} /></>],
     ['Unsure changes wait', '--sage', <><g {...part('rotate(180deg)')}><path d="M0 0h84L42 50z" /><path d="M0 100h84L42 50z" /></g></>],
   ] },
