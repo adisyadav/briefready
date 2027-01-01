@@ -914,9 +914,12 @@ function applyProposalChanges(
   let decisions: Decision[] = project.decisions.map((d) => ({ ...d }));
   let dependencies: Dependency[] = project.dependencies.map((d) => ({ ...d }));
   let recommendations: Recommendation[] = project.recommendations.map((r) => ({ ...r }));
+  const existingFlagIds = new Set(project.reviewFlags.map((f) => f.id));
   let reviewFlags: ReviewFlag[] = [
     ...project.reviewFlags.map((f) => ({ ...f })),
-    ...prop.reviewFlags.map((f) => ({ ...f })),
+    ...prop.reviewFlags
+      .filter((f) => !existingFlagIds.has(f.id))
+      .map((f) => ({ ...f })),
   ];
 
   for (const change of prop.changes) {
@@ -1000,8 +1003,13 @@ function applyProposalChanges(
     }
   }
 
+  const alreadyHasCanonicalSource = project.sources.some(
+    (s) => s.id === prop.source.id
+  );
   return {
-    sources: [...project.sources, { ...prop.source }],
+    sources: alreadyHasCanonicalSource
+      ? [...project.sources]
+      : [...project.sources, { ...prop.source }],
     items,
     decisions,
     dependencies,
@@ -1046,22 +1054,51 @@ export function validateProposal({
     );
   }
 
-  if (state.sources.some((s) => s.id === prop.source.id)) {
+  const existingSource = state.sources.find((s) => s.id === prop.source.id);
+  const targetsOpenPendingChange = prop.changes.some(
+    (c) =>
+      c.type === "resolve_decision" &&
+      state.decisions.some(
+        (d) =>
+          d.id === c.decisionId &&
+          d.pendingChange?.status === "pending" &&
+          c.nextAnswer.optionId === d.pendingChange.acceptOptionId
+      )
+  );
+  const hasAuthHoldFlag = prop.reviewFlags.some(
+    (f) => f.status === "open" && classifyReviewFlagKind(f) === "authorization-hold"
+  );
+  // An ID suffix alone is never proof of trusted origin: require exact byte-for-byte
+  // canonical source equality INCLUDING sequence, AND an actual open pending-change
+  // authorization target. All authorization/provenance checks still run below.
+  const isReboundHeldSource =
+    prop.id.endsWith(":held") &&
+    existingSource !== undefined &&
+    existingSource.kind === prop.source.kind &&
+    existingSource.text === prop.source.text &&
+    existingSource.createdAt === prop.source.createdAt &&
+    prop.source.sequence !== undefined &&
+    existingSource.sequence === prop.source.sequence &&
+    (targetsOpenPendingChange || hasAuthHoldFlag);
+
+  if (existingSource && !isReboundHeldSource) {
     return fail(
       "DUPLICATE_ID",
       `Proposal source ID "${prop.source.id}" already exists in project "${state.id}".`
     );
   }
 
-  const expectedPropSeq = nextSourceSequence(state.sources);
-  if (
-    prop.source.sequence !== undefined &&
-    prop.source.sequence !== expectedPropSeq
-  ) {
-    return fail(
-      "INVALID_SCHEMA",
-      `Proposal source sequence must be ${expectedPropSeq}, received ${prop.source.sequence}.`
-    );
+  if (!existingSource) {
+    const expectedPropSeq = nextSourceSequence(state.sources);
+    if (
+      prop.source.sequence !== undefined &&
+      prop.source.sequence !== expectedPropSeq
+    ) {
+      return fail(
+        "INVALID_SCHEMA",
+        `Proposal source sequence must be ${expectedPropSeq}, received ${prop.source.sequence}.`
+      );
+    }
   }
 
   const pendingAuthSpanOwner = new Map<string, string>();

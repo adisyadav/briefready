@@ -1,4 +1,4 @@
-import type { ProjectState } from '@/lib/contracts';
+import { ChangeProposalSchema, type ChangeProposal, type ProjectState } from '@/lib/contracts';
 import {
   deleteProject,
   exportProjectToJson,
@@ -33,6 +33,179 @@ export function isVersionConflictError(
 
 export const WORKSPACE_META_KEY = 'briefready:ui-meta:v1';
 export const WORKSPACE_SESSION_NAV_KEY = 'briefready:session-nav:v1';
+export const HELD_PROPOSALS_KEY = 'briefready:held-proposals:v1';
+export const HELD_PROPOSAL_BACKUP_KEY = 'briefready:held-proposal-backup:v1';
+
+/**
+ * Crash-recovery backup for the full original unapplied proposal written
+ * before partial application pre-saves `heldProposal`. If execution stops
+ * between pre-saving `heldProposal` and committing `nextProject`, reload
+ * restores the full unapplied proposal when its `baseVersion === project.version`.
+ */
+export function loadProposalBackups(
+  storage?: Pick<Storage, 'getItem'>
+): Record<string, ChangeProposal> {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.localStorage : null);
+    if (!target) return {};
+    const raw = target.getItem(HELD_PROPOSAL_BACKUP_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
+    }
+    const result: Record<string, ChangeProposal> = {};
+    for (const [projectId, candidate] of Object.entries(parsed)) {
+      if (candidate == null) continue;
+      const valid = ChangeProposalSchema.safeParse(candidate);
+      if (valid.success && valid.data.projectId === projectId) {
+        result[projectId] = valid.data;
+      }
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+export function saveProposalBackupForProject(
+  projectId: string,
+  proposal: ChangeProposal | null,
+  storage?: Pick<Storage, 'getItem' | 'setItem'>
+): boolean {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.localStorage : null);
+    if (!target) return false;
+    const latest = loadProposalBackups(target);
+    if (proposal) {
+      latest[projectId] = proposal;
+    } else {
+      delete latest[projectId];
+    }
+    target.setItem(HELD_PROPOSAL_BACKUP_KEY, JSON.stringify(latest));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Reconciles persisted held proposals with any crash-recovery backup.
+ * When `backup.baseVersion === projectVersion`, an interrupted partial-apply
+ * occurred before `persistProject` succeeded, so the full original proposal
+ * takes precedence and zero unapplied changes are lost.
+ */
+export function recoverHeldProposalForProject(
+  projectId: string,
+  projectVersion: number,
+  storage?: Pick<Storage, 'getItem'>
+): ChangeProposal | null {
+  const backups = loadProposalBackups(storage);
+  const backup = backups[projectId];
+  if (backup && backup.baseVersion === projectVersion) {
+    return backup;
+  }
+  const held = loadHeldProposals(storage);
+  return held[projectId] ?? null;
+}
+
+/**
+ * Loads validated held/pending ChangeProposals across page reloads and navigation
+ * without requiring any shared `ProjectState` (`schemaVersion: 1`) schema change.
+ */
+export function loadHeldProposals(
+  storage?: Pick<Storage, 'getItem'>
+): Record<string, ChangeProposal> {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.localStorage : null);
+    if (!target) return {};
+    const raw = target.getItem(HELD_PROPOSALS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
+    }
+    const result: Record<string, ChangeProposal> = {};
+    for (const [projectId, candidate] of Object.entries(parsed)) {
+      if (candidate == null) continue;
+      const valid = ChangeProposalSchema.safeParse(candidate);
+      if (valid.success && valid.data.projectId === projectId) {
+        result[projectId] = valid.data;
+      }
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+export function saveHeldProposals(
+  proposals: Record<string, ChangeProposal | null | undefined>,
+  storage?: Pick<Storage, 'setItem'>
+): boolean {
+  try {
+    const target =
+      storage ?? (typeof window !== 'undefined' ? window.localStorage : null);
+    if (!target) return false;
+    const clean: Record<string, ChangeProposal> = {};
+    for (const [projectId, prop] of Object.entries(proposals)) {
+      if (prop) clean[projectId] = prop;
+    }
+    target.setItem(HELD_PROPOSALS_KEY, JSON.stringify(clean));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Updates a single project's held proposal in storage by merging against the
+ * latest persisted map so concurrent tabs editing other projects cannot erase
+ * unrelated held proposals. Never overwrites a newer held proposal for the same
+ * project if `expectedBaseVersion` is older than what is already persisted.
+ */
+export function saveHeldProposalForProject(
+  projectId: string,
+  proposal: ChangeProposal | null,
+  storage?: Pick<Storage, 'getItem' | 'setItem'>,
+  options?: { expectedBaseVersion?: number }
+): { ok: boolean; reason?: 'storage-error' | 'stale-tab' } {
+  try {
+    const target =
+      storage ??
+      (typeof window !== 'undefined' ? window.localStorage : null);
+    if (!target) return { ok: false, reason: 'storage-error' };
+    const latest = loadHeldProposals(target);
+    const existing = latest[projectId];
+    if (
+      proposal &&
+      existing &&
+      existing.baseVersion > proposal.baseVersion
+    ) {
+      return { ok: false, reason: 'stale-tab' };
+    }
+    if (
+      proposal === null &&
+      existing &&
+      options?.expectedBaseVersion !== undefined &&
+      existing.baseVersion > options.expectedBaseVersion
+    ) {
+      return { ok: false, reason: 'stale-tab' };
+    }
+    if (proposal) {
+      latest[projectId] = proposal;
+    } else {
+      delete latest[projectId];
+    }
+    target.setItem(HELD_PROPOSALS_KEY, JSON.stringify(latest));
+    return { ok: true };
+  } catch {
+    return { ok: false, reason: 'storage-error' };
+  }
+}
 
 export interface WorkspaceNavState {
   screen: AppScreen;

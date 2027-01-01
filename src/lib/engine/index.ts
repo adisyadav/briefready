@@ -72,6 +72,19 @@ export {
   validateProposal,
 } from "./proposal";
 export {
+  applyIndependentChangesWithHold,
+  partitionProposalByAuthorization,
+  rebindHeldProposal,
+} from "./partition";
+export type {
+  ApplyIndependentWithHoldInput,
+  ApplyIndependentWithHoldResult,
+  HeldDependencyGroup,
+  PartitionProposalInput,
+  ProposalPartition,
+  RebindHeldProposalInput,
+} from "./partition";
+export {
   applyAuthorizedBatch,
   buildBuilderAuthorizationBinding,
   clearConditionalScope,
