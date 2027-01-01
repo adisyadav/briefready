@@ -2,6 +2,15 @@ import { z } from 'zod';
 import { ExtractionDraftSchema, ReplyDraftSchema } from '@/lib/contracts';
 import { AiError, type AiAdapter, type AiErrorCode } from './adapter';
 import { analysePrompt, replyPrompt, type Prompt } from './prompts';
+import {
+  QuoteRepairResponseSchema,
+  applyValidatedRepairs,
+  buildRepairQuotesPrompt,
+  collectInvalidExtractionCandidates,
+  collectInvalidReplyCandidates,
+  type RepairAuditRecord,
+  type RepairCandidate,
+} from './repair';
 
 export const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 export const TIMEOUT_MS = 25_000;
@@ -58,11 +67,18 @@ export function dropNulls(schema: unknown, value: unknown): unknown {
 
 const Completion = z.object({ choices: z.array(z.object({ message: z.object({ content: z.string().nullish() }) })) });
 
-async function call(key: string, model: string, prompt: Prompt, name: string, schema: unknown): Promise<string> {
+async function call(
+  key: string,
+  model: string,
+  prompt: Prompt,
+  name: string,
+  schema: unknown,
+  timeoutMs: number = TIMEOUT_MS
+): Promise<string> {
   const response = await fetch(URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
     body: JSON.stringify({
       model,
       messages: [
@@ -109,7 +125,82 @@ async function structured<T>(prompt: Prompt, name: string, shape: z.ZodType<T>):
   throw new AiError('bad-output');
 }
 
+const MIN_REPAIR_TIMEOUT_MS = 2_500;
+
+function recordRepairAudit(audit: RepairAuditRecord): void {
+  // Credential-free, source-text-free audit summary (keys and outcome only).
+  console.info('[briefready:ai-repair]', audit);
+}
+
+async function attemptBoundedRepair<T extends import('@/lib/contracts').ExtractionDraft | import('@/lib/contracts').ReplyDraft>(
+  draft: T,
+  sourceText: string,
+  invalidCandidates: RepairCandidate[],
+  deadlineMs: number
+): Promise<T> {
+  if (invalidCandidates.length === 0) return draft;
+  const remainingMs = deadlineMs - Date.now();
+  if (remainingMs < MIN_REPAIR_TIMEOUT_MS) {
+    recordRepairAudit({
+      attempted: false,
+      repairedKeys: [],
+      rejectedKeys: invalidCandidates.map((c) => c.key),
+      skippedReason: 'budget-time',
+    });
+    return draft;
+  }
+
+  const key = process.env.GROQ_API_KEY?.trim();
+  if (!key) return draft;
+  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+  const schema = z.toJSONSchema(QuoteRepairResponseSchema);
+  const prompt = buildRepairQuotesPrompt(sourceText, invalidCandidates);
+
+  try {
+    const raw = await call(
+      key,
+      model,
+      prompt,
+      'quote_repair',
+      strictSchema(schema),
+      Math.min(TIMEOUT_MS, remainingMs)
+    );
+    const parsed = QuoteRepairResponseSchema.safeParse(dropNulls(schema, JSON.parse(raw)));
+    if (!parsed.success) {
+      recordRepairAudit({
+        attempted: true,
+        repairedKeys: [],
+        rejectedKeys: invalidCandidates.map((c) => c.key),
+        skippedReason: 'invalid-response',
+      });
+      return draft;
+    }
+    const result = applyValidatedRepairs(draft, sourceText, invalidCandidates, parsed.data);
+    recordRepairAudit(result.audit);
+    return result.draft;
+  } catch {
+    // On timeout, 429, malformed JSON, or provider error, retain original draft safely.
+    recordRepairAudit({
+      attempted: true,
+      repairedKeys: [],
+      rejectedKeys: invalidCandidates.map((c) => c.key),
+      skippedReason: 'provider-error',
+    });
+    return draft;
+  }
+}
+
 export const groq: AiAdapter = {
-  analyse: ({ text }) => structured(analysePrompt(text), 'extraction', ExtractionDraftSchema),
-  reply: ({ project, reply }) => structured(replyPrompt(project, reply), 'reply_changes', ReplyDraftSchema),
+  analyse: async ({ text }) => {
+    const deadlineMs = Date.now() + TIMEOUT_MS;
+    const draft = await structured(analysePrompt(text), 'extraction', ExtractionDraftSchema);
+    const invalid = collectInvalidExtractionCandidates(draft, text);
+    return attemptBoundedRepair(draft, text, invalid, deadlineMs);
+  },
+  reply: async ({ project, reply }) => {
+    const deadlineMs = Date.now() + TIMEOUT_MS;
+    const draft = await structured(replyPrompt(project, reply), 'reply_changes', ReplyDraftSchema);
+    const invalid = collectInvalidReplyCandidates(draft, reply);
+    return attemptBoundedRepair(draft, reply, invalid, deadlineMs);
+  },
 };

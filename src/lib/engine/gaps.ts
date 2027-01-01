@@ -4,6 +4,7 @@ import {
   prioritizeDecisions,
 } from "./scopeguard";
 import {
+  getComposableCapabilityTemplates,
   getTemplatesForDomain,
   inferProjectDomain,
 } from "./templates/domains";
@@ -215,7 +216,16 @@ function assessBudgetInItems(project: ProjectState): BudgetAssessment {
 export function getMissingTemplates(project: ProjectState): DecisionTemplate[] {
   const context = projectContextText(project);
   const domain = inferProjectDomain(context);
-  const templates = getTemplatesForDomain(domain);
+  const baseTemplates = getTemplatesForDomain(domain);
+  const capabilityTemplates = getComposableCapabilityTemplates(context);
+  // Deduplicate composable templates by key while keeping base templates first.
+  const seenKeys = new Set<string>();
+  const templates: DecisionTemplate[] = [];
+  for (const t of [...baseTemplates, ...capabilityTemplates]) {
+    if (seenKeys.has(t.key)) continue;
+    seenKeys.add(t.key);
+    templates.push(t);
+  }
   const explicitDeadline = hasExplicitDeadlineInItems(project);
   const explicitOrderingMethod = hasEstablishedOrderingMethodInItems(project);
   const establishedSingleRoleAuth = hasEstablishedSingleRoleAuth(project);
@@ -231,6 +241,39 @@ export function getMissingTemplates(project: ProjectState): DecisionTemplate[] {
       }
       if (decisionCoveredByExisting(template, project.decisions)) {
         return false;
+      }
+      // Suppress capability templates whose underlying detail is already established
+      // in an active confirmed requirement (conservative exact-topic match).
+      if (
+        (template.key === "copy.audience" ||
+          template.key === "analytics.refresh_cadence" ||
+          template.key === "analytics.access_control" ||
+          template.key === "analytics.history_window" ||
+          template.key === "ecommerce.tax_shipping") &&
+        project.items.some(
+          (item) =>
+            item.lifecycle === "active" &&
+            item.commitment === "confirmed" &&
+            item.evidence.length > 0 &&
+            template.coveredBy.test(`${item.title} ${item.description}`)
+        )
+      ) {
+        return false;
+      }
+      // Also suppress copy.audience when source text explicitly defines a non-TBD audience.
+      if (template.key === "copy.audience") {
+        const audienceMatch = project.sources
+          .map((s) => s.text)
+          .join("\n")
+          .match(/\b(?:target\s+audience|primary\s+audience|audience)\s+(?:is|are|:)\s+([^.!?\n,;]{1,80})/i);
+        if (
+          audienceMatch?.[1] &&
+          !/\b(?:tbd|undecided|unknown|unclear|not\s+decided|not\s+yet|still\s+deciding|to\s+be\s+decided|pending)\b/i.test(
+            audienceMatch[1]
+          )
+        ) {
+          return false;
+        }
       }
       if (
         template.key === "website.ordering_method" &&

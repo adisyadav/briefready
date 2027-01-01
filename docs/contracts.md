@@ -58,6 +58,7 @@ Contracts are environment-independent: no React, Next.js, browser APIs, environm
 - `verifyEvidenceWithRecovery(source, quotes) -> EngineResult<RecoveredEvidenceResult>` — Deterministic pre-quarantine recovery for symmetrically matched outer quote wrappers, leading/trailing ellipses, and unique ASCII case-only mismatches (`>= 12` chars, exact UTF-16 length, original source slice; rejects internal ellipses, ambiguous matches, Unicode folding, and transliteration), followed by strict `verifyEvidence` UTF-16 verification.
 - `recoverEvidenceQuote(sourceText, rawQuote) -> Omit<EvidenceRecoveryRecord, "originalQuote"> | null`
 - `inferProjectDomain(text) -> ProjectDomain` — Conservatively infers domain from non-excluded text (ignores negated English and bounded Hinglish exclusion phrases).
+- `getComposableCapabilityTemplates(text) -> DecisionTemplate[]` — Returns negation-aware composable capability templates (copywriting, analytics/BI, e-commerce) without replacing the primary `ProjectDomain` union.
 - `compileArtifacts(project) -> EngineResult<ProjectArtifacts>`
 - `updateItemManually(input) -> EngineResult<ProjectState>`
 - `updateRecommendationStatus(input) -> EngineResult<ProjectState>`

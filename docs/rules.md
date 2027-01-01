@@ -42,7 +42,7 @@ Whenever beginning a new task or synchronizing with `main`:
 - Preserve module ownership boundaries.
 - Validate all untrusted AI outputs, API payloads, and imported data.
 - Preserve verbatim evidence, provenance, revision history, and human oversight.
-- Evidence recovery belongs to the engine only (`src/lib/engine/evidence.ts`, `verifyEvidenceWithRecovery`). `src/lib/ai/` and `src/lib/server/` pass the model's quotes through unchanged; improve quoting in the prompts, not by rewriting quotes.
+- Evidence recovery belongs to the engine only (`src/lib/engine/evidence.ts`, `verifyEvidenceWithRecovery`). `src/lib/ai/` does not rewrite or normalize quotes in code; when one or more candidate quotes fail `verifyEvidenceWithRecovery`, `src/lib/ai/repair.ts` may perform **at most one** bounded, deadline-limited repair call that asks the model for unbroken verbatim quotes only (excluding `decisionResolutions`, enforcing `isRepairQuoteSemanticallySafe` against contradictory polarity, mismatched numbers/dates/entities, tentative evidence for confirmed candidates, and omitted material restrictions/qualifiers, and falling back to the original draft on error/timeout).
 - Write meaningful automated tests covering intended behavior and failure paths.
 - Avoid unnecessary dependencies, speculative optimization, and unrelated refactoring.
 - Report genuine defects, limitations, and failed checks honestly.
@@ -54,10 +54,11 @@ Whenever beginning a new task or synchronizing with `main`:
 - Update `docs/rules.md` when shared engineering agreements change.
 - Update `docs/contracts.md` when approved technical contracts change.
 - **Explicit Authorization Contract (E12.1–E12.1E)**: Additive `schemaVersion: 1` extensions (`Source.sequence`, `AuthorizationBinding`, `ReviewFlag.kind`, `ScopeClearance`) are active in `src/lib/contracts/`. Applying any `pendingChange` acceptance requires an explicit `mode: "builder-verified"` binding (via `authorizeProposalPendingChanges`, `buildBuilderAuthorizationBinding`, or `applyAuthorizedBatch`). Coordinate frontend and AI/API updates before merging into `main` so deferred-change confirmation flows remain unbroken.
-- **Scope-Relevance & E17 Integration Helpers (E17.1–E17.3)**:
+- **Scope-Relevance & E17/E19 Integration Helpers (E17.1–E19.2)**:
   - Frontend callers **must** pass `state.items` to `getOpenQuoteBlockers(state.decisions, state.items)` (not single-argument `getOpenQuoteBlockers(state.decisions)`) so open `quote-blocking` decisions linked exclusively to `superseded` items cannot falsely block readiness.
   - `compiler.ts` renders material `item.description` values (`title: description`) across agreed and non-agreed sections; checklist completion tracking continues to key off canonical `itemId`.
-  - `inferProjectDomain` ignores clearly negated English and bounded Hinglish phrases; `gaps.ts` suppresses `website.auth_roles` when single-user login is confirmed and team roles are excluded, and inspects linked evidence quotes for approximate/flexible budget qualifiers.
+  - `inferProjectDomain` ignores clearly negated English and bounded Hinglish phrases; `getComposableCapabilityTemplates` adds negation-aware composable templates for copywriting, analytics/BI, and e-commerce without changing the `ProjectDomain` contract. `gaps.ts` suppresses `website.auth_roles` when single-user login is confirmed and team roles are excluded, suppresses covered capability templates (`copy.audience`, `analytics.refresh_cadence`, `analytics.access_control`, `ecommerce.tax_shipping`) when established in active confirmed items, and inspects linked evidence quotes for approximate/flexible budget qualifiers.
+  - `src/lib/ai/prompts.ts` includes authoritative non-empty item `description` values in `replyPrompt` so replies preserve material qualifiers and prior details. `src/lib/ai/repair.ts` logs credential-free, source-text-free `[briefready:ai-repair]` audit summaries (`RepairAuditRecord`) only when invalid quotes trigger the repair path.
 - **Temporary Compiler-to-Selector Text Dependency**: `src/features/workspace/selectors.ts` (`conditionalScopeEntries`) currently parses the exact heading `"Requirements with conditions (awaiting confirmation)"` and trailing item marker `" [condition to confirm]"` emitted by `src/lib/engine/compiler.ts` (lines 399–400). Do **not** rename either string in `compiler.ts` without updating `selectors.ts` and `tests/engine/e10-adversarial.test.ts` together in a coordinated change (or migrating the selector to read structured state).
 
 ## 7. Final Cleanup

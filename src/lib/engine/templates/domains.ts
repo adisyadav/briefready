@@ -321,6 +321,140 @@ export const GENERAL_TEMPLATES: readonly DecisionTemplate[] = [
   },
 ];
 
+export const COPYWRITING_TEMPLATES: readonly DecisionTemplate[] = [
+  {
+    key: "copy.brand_voice",
+    title: "Tone and brand voice",
+    question: "What tone or brand voice should the copy follow (for example, formal, conversational, technical, or bold)?",
+    impact: "effort-shaping",
+    options: [
+      { label: "Formal / executive" },
+      { label: "Conversational / friendly" },
+      { label: "Technical / concise" },
+    ],
+    coveredBy: /\b(?:tone|voice|brand\s+voice|writing\s+style|copy\s+style)\b/i,
+  },
+  {
+    key: "copy.audience",
+    title: "Target audience",
+    question: "Who is the primary target audience for this copy?",
+    impact: "effort-shaping",
+    options: [],
+    coveredBy: /\b(?:target\s+audience|audience|reader|persona|buyer|decision[- ]maker)\b/i,
+  },
+  {
+    key: "copy.revision_rounds",
+    title: "Copy revision limits",
+    question: "How many rounds of copy revisions are included in scope?",
+    impact: "effort-shaping",
+    options: [
+      { label: "1 revision round" },
+      { label: "2 revision rounds" },
+      { label: "3 revision rounds" },
+    ],
+    coveredBy: /\b(?:revisions?|feedback\s+rounds?|edits?\s+included)\b/i,
+  },
+];
+
+export const ANALYTICS_TEMPLATES: readonly DecisionTemplate[] = [
+  {
+    key: "analytics.refresh_cadence",
+    title: "Data refresh schedule",
+    question: "How frequently should dashboard data refresh (real-time, hourly, daily, or manual)?",
+    impact: "effort-shaping",
+    options: [
+      { label: "Daily refresh" },
+      { label: "Hourly refresh" },
+      { label: "Real-time / streaming" },
+    ],
+    coveredBy:
+      /\b(?:refresh|sync\s+schedule|cadence|daily\s+pull|pull\s+daily|real[- ]?time|(?:daily|hourly|weekly|monthly)\s+(?:shipment|sales|data|report|sync|update|pull|load))\b/i,
+  },
+  {
+    key: "analytics.access_control",
+    title: "Dashboard access and permissions",
+    question: "Who should have access to the dashboard, and is role-based or row-level security required?",
+    impact: "effort-shaping",
+    options: [
+      { label: "Shared view for all users" },
+      { label: "Role-based / row-level access" },
+    ],
+    coveredBy: /\b(?:row[- ]level|rls|access\s+control|permissions?|regional\s+managers?)\b/i,
+  },
+  {
+    key: "analytics.history_window",
+    title: "Historical data range",
+    question: "How much historical data should be loaded into the dashboard initially?",
+    impact: "detail",
+    options: [
+      { label: "Current period only" },
+      { label: "Last 12 months" },
+      { label: "Full available history" },
+    ],
+    coveredBy: /\b(?:historical|history\s+window|backfill|lookback|past\s+\d+\s+(?:months?|years?))\b/i,
+  },
+];
+
+export const ECOMMERCE_TEMPLATES: readonly DecisionTemplate[] = [
+  {
+    key: "ecommerce.tax_shipping",
+    title: "Tax and shipping rules",
+    question: "Are tax rules and shipping rates already configured, or should they be set up as part of scope?",
+    impact: "effort-shaping",
+    options: [
+      { label: "Already configured / client provides" },
+      { label: "Builder configures tax and shipping" },
+    ],
+    coveredBy: /\b(?:tax|gst|shipping|delivery\s+rate|shiprocket|courier)\b/i,
+  },
+  {
+    key: "ecommerce.catalog_data",
+    title: "Product catalog data source",
+    question: "Who will provide the cleaned product catalog (titles, prices, variants, and images)?",
+    impact: "effort-shaping",
+    options: [
+      { label: "Client provides final CSV/sheet" },
+      { label: "Builder migrates/cleans catalog" },
+    ],
+    coveredBy: /\b(?:catalog\s+data|csv|product\s+images?|sku\s+list|product\s+upload|migration)\b/i,
+  },
+];
+
+const CAPABILITY_PATTERNS: ReadonlyArray<{
+  templates: readonly DecisionTemplate[];
+  pattern: RegExp;
+}> = [
+  {
+    templates: COPYWRITING_TEMPLATES,
+    pattern: /\b(?:copywriting|copy\s+rewrite|website\s+copy|sales\s+copy|landing\s+page\s+copy|brand\s+messaging)\b/i,
+  },
+  {
+    templates: ANALYTICS_TEMPLATES,
+    pattern: /\b(?:power\s*bi|tableau|looker|analytics\s+dashboard|bi\s+dashboard|reporting\s+dashboard|snowflake|data\s+warehouse)\b/i,
+  },
+  {
+    templates: ECOMMERCE_TEMPLATES,
+    pattern: /\b(?:shopify|woocommerce|e-?commerce|online\s+store|sku(?:s)?|checkout|product\s+catalog)\b/i,
+  },
+];
+
+/**
+ * Returns composable capability-specific templates matching non-excluded text.
+ * Does not replace the primary `ProjectDomain` contract.
+ */
+export function getComposableCapabilityTemplates(
+  text: string
+): DecisionTemplate[] {
+  const cleaned = stripNegatedDomainMentions(text);
+  const out: DecisionTemplate[] = [];
+  for (const cap of CAPABILITY_PATTERNS) {
+    if (cap.pattern.test(cleaned)) {
+      out.push(...cap.templates);
+    }
+  }
+  return out;
+}
+
 export function getTemplatesForDomain(
   domain: ProjectDomain
 ): readonly DecisionTemplate[] {
