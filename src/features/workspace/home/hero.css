@@ -50,7 +50,7 @@ body:has(.lp) .topbar { --lp-ink: #0b0b0b; }
 
 /* Headline and intro */
 .h-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.35rem; padding: clamp(1.5rem, 4vh, 2.75rem) clamp(16px, 2.2vw, 30px) 1.5rem; }
-main.lp .h-hero h1.h-title { font-size: clamp(4.5rem, 7.8vw, 8.5rem); line-height: .96; letter-spacing: -.05em; text-wrap: wrap; }
+main.lp .h-hero h1.h-title { font-stretch: 100%; font-size: clamp(4.5rem, 7.8vw, 8.5rem); line-height: .96; letter-spacing: -.05em; text-wrap: wrap; }
 .h-line { display: block; animation: h-in .7s var(--w) ease-out backwards; }
 .h-phrase { white-space: pre; padding-bottom: .12em; animation: none; }
 .h-phrase > span { display: inline-block; animation: h-in .5s calc(var(--w) + var(--i) * 38ms) ease-out backwards, h-out .3s calc(var(--w) + 2.9s + var(--i) * 14ms) ease-in forwards; }

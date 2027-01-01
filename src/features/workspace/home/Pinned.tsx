@@ -39,20 +39,22 @@ export function Pinned({ demo }: SectionProps) {
 
     const t = text.current.getBoundingClientRect();
     const words = text.current.querySelectorAll('.p-word').length;
-    const read = clamp((vh * 0.9 - t.top) / (t.height + vh * 0.25)) * (words + 8);
+    const read = clamp((vh * 0.9 - t.top) / Math.max(1, t.height + vh * 0.15)) * (words + 8);
     each(text.current, '.p-word', (i) => clamp((read - i) / 8));
 
     const s = track.current.getBoundingClientRect();
     const p = clamp(-s.top / Math.max(1, s.height - vh));
-    set(track.current, '--open', ease(clamp((vh * 0.85 - s.top) / (vh * 0.65))));
+    set(track.current, '--open', ease(clamp((vh * 0.9 - s.top) / (vh * 0.6))));
     set(track.current, '--p', p);
     each(track.current, '.p-big', (i) =>
-      i === 0 ? ease(clamp((p + 0.14) / 0.18)) : ease(clamp((p - 0.56) / 0.18))
+      i === 0
+        ? 0.4 + 0.6 * ease(clamp((p + 0.1) / 0.25))
+        : 0.2 + 0.8 * ease(clamp((p - 0.36) / 0.26))
     );
-    each(track.current, '.p-pop', (i) => ease(clamp((p - 0.02 - i * 0.036) / 0.09)));
+    each(track.current, '.p-pop', (i) => ease(clamp((p - 0.02 - i * 0.028) / 0.12)));
 
     const g = grid.current.getBoundingClientRect();
-    set(grid.current, '--k', ease(clamp((vh - g.top) / (vh * 0.9))));
+    set(grid.current, '--k', ease(clamp((vh * 1.05 - g.top) / (vh * 0.6))));
   });
 
   const points = activeItems(demo);

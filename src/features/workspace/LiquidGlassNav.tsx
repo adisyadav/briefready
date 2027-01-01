@@ -172,14 +172,35 @@ export function LiquidGlassNav<T extends string>({
       const scroller = scrollRef.current;
       const btn = buttonRefs.current[id];
       if (!scroller || !btn) return;
-      if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
-      btn.scrollIntoView?.({
-        behavior: smooth ? 'smooth' : 'auto',
-        inline: 'center',
-        block: 'nearest',
-      });
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScroll <= 2) {
+        updateScrollFades();
+        return;
+      }
+
+      // Leave space clear of the 28px edge fade on narrow viewports without scrolling outer containers.
+      const fadePad = 32;
+      const scrollerRect = scroller.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const btnLeft = btnRect.left - scrollerRect.left + scroller.scrollLeft;
+      const btnRight = btnLeft + btnRect.width;
+
+      let targetLeft: number | null = null;
+      if (btnLeft < scroller.scrollLeft + fadePad) {
+        targetLeft = Math.max(0, btnLeft - fadePad);
+      } else if (btnRight > scroller.scrollLeft + scroller.clientWidth - fadePad) {
+        targetLeft = Math.min(maxScroll, btnRight - scroller.clientWidth + fadePad);
+      }
+
+      if (targetLeft !== null) {
+        scroller.scrollTo?.({
+          left: targetLeft,
+          behavior: smooth ? 'smooth' : 'auto',
+        });
+      }
+      updateScrollFades();
     },
-    []
+    [updateScrollFades]
   );
 
   // Initial synchronous layout measurement + animated liquid transitions on activeId change.
@@ -243,7 +264,7 @@ export function LiquidGlassNav<T extends string>({
     updateScrollFades,
   ]);
 
-  // Keep SVG indicator perfectly aligned across window resizes and webfont swaps.
+  // Keep SVG indicator and scroll fade cues aligned across resizes and webfont swaps.
   useEffect(() => {
     const rail = railRef.current;
     const scroller = scrollRef.current;
@@ -261,6 +282,7 @@ export function LiquidGlassNav<T extends string>({
       } else {
         snapToActive(activeIdRef.current);
       }
+      ensureActiveTabVisible(activeIdRef.current, false);
       updateScrollFades();
     };
 
@@ -278,6 +300,8 @@ export function LiquidGlassNav<T extends string>({
       if (!cancelled) handleRelayout();
     });
 
+    updateScrollFades();
+
     return () => {
       cancelled = true;
       ro?.disconnect();
@@ -285,7 +309,14 @@ export function LiquidGlassNav<T extends string>({
       window.removeEventListener('resize', handleRelayout);
       cancelLoop();
     };
-  }, [cancelLoop, measureTab, snapToActive, syncCanvasMetrics, updateScrollFades]);
+  }, [
+    cancelLoop,
+    ensureActiveTabVisible,
+    measureTab,
+    snapToActive,
+    syncCanvasMetrics,
+    updateScrollFades,
+  ]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
     if (
