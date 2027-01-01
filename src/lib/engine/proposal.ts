@@ -526,7 +526,14 @@ export function buildProposalFromReply({
     }
     if (
       update.description !== undefined &&
-      update.description !== existing.description
+      update.description !== existing.description &&
+      // Never allow a partial non-withdrawal update carrying an empty description
+      // to silently erase previously established material details.
+      !(
+        update.description.trim() === "" &&
+        existing.description.trim() !== "" &&
+        update.commitment !== "excluded"
+      )
     ) {
       previous.description = existing.description;
       next.description = update.description;

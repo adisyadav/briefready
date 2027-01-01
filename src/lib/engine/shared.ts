@@ -217,10 +217,13 @@ export function createSequentialIdFactory(): (prefix: string) => string {
 const BUDGET_CEILING_RE =
   /\b(?:up\s+to|cap(?:\s+for\s+[^.!?,]{0,24})?\s+is|max(?:imum)?(?:\s+budget|\s+spend)?(?:\s+is)?|at\s+most|no\s+more\s+than|not\s+exceed(?:ing)?|tak\s+stretch|stretch(?:\s+up)?\s+to|budget\s+ceiling)\b/i;
 const BUDGET_APPROX_RE =
-  /\b(?:around|approx(?:imately)?|roughly|about|nearly|ke\s+aas[- ]?paas|aas[- ]?paas|estimated|est\.?)\b|~/i;
+  /\b(?:around|approx(?:imately)?|roughly|nearly|ke\s+aas[- ]?paas|aas[- ]?paas|estimated|est\.?)\b|\babout\s+(?:[$£€₹]|\d|inr|usd|eur|gbp|rs\.?)|~/i;
 const BUDGET_TITLE_HAS_QUALIFIER_RE =
-  /\b(?:up\s+to|cap|max(?:imum)?|at\s+most|ceiling|around|approx(?:imately)?|roughly|about|nearly|aas[- ]?paas|estimated|flexible|stretch)\b|~/i;
-const BUDGET_TERM_RE = /\b(?:budget|cap|spend|cost|price|pricing|quote)\b|[$£€₹]|\b(?:inr|usd|eur|gbp|rs\.?)\b/i;
+  /\b(?:up\s+to|cap|max(?:imum)?|at\s+most|ceiling|around|approx(?:imately)?|roughly|about\s+(?:[$£€₹]|\d)|nearly|aas[- ]?paas|estimated|flexible|stretch)\b|~/i;
+const PROJECT_BUDGET_RE =
+  /\b(?:budget|price\s+cap|cost\s+cap|quote\s+cap|max(?:imum)?\s+spend|spend\s+cap|total\s+cost|fixed\s+price|project\s+fee|investment)\b/i;
+const NON_BUDGET_MONEY_RE =
+  /\b(?:deposit|transaction\s+fee|platform\s+fee|booking\s+fee|shipping\s+fee|late\s+fee|subscription|monthly\s+fee|per\s+(?:month|year|user|seat|unit|order|booking|ticket)|unit\s+(?:cost|price)|commission|hourly\s+rate|refundable)\b/i;
 
 const BARE_BUDGET_NUM_RE = /\bbudget\b[^.!?\n]{0,24}?(\d[\d,]*(?:\.\d+)?(?:\s*(?:k|m|lakhs?|lacs?))?)\b/i;
 
@@ -263,8 +266,15 @@ export function preserveNumericBudgetQualifier(
   sourceMap: ReadonlyMap<string, Source>,
   sourceSeqMap?: ReadonlyMap<string, number>
 ): string {
-  if (!BUDGET_TERM_RE.test(title)) return description;
   const cleanedDescription = stripEngineQualifierNotes(description);
+  // Restrict automatic qualifier annotations to actual project budget constraints;
+  // never annotate deposits, transaction fees, subscriptions, or unit costs.
+  if (
+    !PROJECT_BUDGET_RE.test(title) ||
+    (NON_BUDGET_MONEY_RE.test(title) && !/\bbudget\b/i.test(title))
+  ) {
+    return cleanedDescription;
+  }
   if (BUDGET_TITLE_HAS_QUALIFIER_RE.test(`${title} ${cleanedDescription}`)) {
     return cleanedDescription;
   }
