@@ -781,8 +781,8 @@ export function groupProposalChanges(
           title: change.decision.question,
           detail: pc
             ? pc.operation.kind === 'supersede'
-              ? 'Original requirement stays active until the client definitively confirms removal.'
-              : `Proposed revision ("${pc.operation.next.title ?? 'updated wording'}") held pending until definitive client reply.`
+              ? 'Current requirement stays active until the client clearly confirms removing it.'
+              : `Suggested change ("${pc.operation.next.title ?? 'updated wording'}") is on hold until the client gives a clear yes.`
             : undefined,
           evidence: pc ? pc.proposalEvidence : change.decision.evidence,
           pendingChangeStatus: pc?.status,

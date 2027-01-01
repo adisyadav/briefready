@@ -600,7 +600,7 @@ export function DeliverablesChecklistSection() {
         }
         description={
           editingRow?.kind === 'confirmed'
-            ? 'Editing a client-quoted deliverable marks its provenance as builder-edited so it is distinguished from verbatim client commitments in the brief.'
+            ? "Edited wording is marked as your own edit, separate from the client's exact words."
             : undefined
         }
         onClose={() => setEditingRow(null)}
@@ -793,7 +793,7 @@ export function DeliverablesChecklistSection() {
                 rows={3}
                 value={resolveEvidence}
                 onChange={(e) => setResolveEvidence(e.target.value)}
-                placeholder="Paste the client's exact message confirming this (e.g. “We need it live by 15 January.”). Leave blank to record as a manual builder note awaiting client confirmation."
+                placeholder="Paste the client's exact message confirming this (e.g. “We need it live by 15 January.”). Leave blank to save as your own note until they confirm."
                 className="br-input resize-y text-sm"
               />
             </div>

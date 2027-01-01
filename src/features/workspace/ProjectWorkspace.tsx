@@ -458,8 +458,8 @@ export function ProjectWorkspace() {
             BriefReady — Clarity Before Creation
           </span>
           <span>
-            Saved locally in unencrypted browser storage. Always confirm final
-            scope directly with your client.
+            Saved only in this browser (not private on a shared device). Always
+            confirm final scope directly with your client.
           </span>
         </div>
       </footer>

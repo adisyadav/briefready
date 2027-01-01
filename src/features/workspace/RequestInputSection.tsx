@@ -182,10 +182,10 @@ export function RequestInputSection() {
           </div>
 
           <p className="mt-4 text-xs text-[#43474F]">
-            Privacy notice: Pasted requests are sent to Groq (external AI
-            provider) to draft structured requirements. Remove confidential
-            personal details before submitting. Sample mode uses synthetic data
-            locally with no AI call.
+            Privacy note: Pasted requests are sent to an outside AI service
+            (Groq) to suggest points. Leave out private personal details you
+            wouldn&apos;t share. The built-in example stays on your device with
+            no AI call.
           </p>
         </form>
       </div>

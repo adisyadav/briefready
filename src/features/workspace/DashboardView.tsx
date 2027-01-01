@@ -623,7 +623,7 @@ export function DashboardView() {
         title="Delete client?"
         description={
           deletingClient
-            ? `This will permanently remove "${deletingClient.name}" and its ${countForClient(deletingClient.id)} project folders from browser storage.`
+            ? `This will permanently remove "${deletingClient.name}" and its ${countForClient(deletingClient.id)} ${countForClient(deletingClient.id) === 1 ? 'project' : 'projects'} from this browser.`
             : undefined
         }
         onClose={() => setDeletingClient(null)}
