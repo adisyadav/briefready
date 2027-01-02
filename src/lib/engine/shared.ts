@@ -214,6 +214,96 @@ export function createSequentialIdFactory(): (prefix: string) => string {
  * referenced source texts verbatim. Neither `builder-edited` provenance nor
  * `reviewStatus: "reviewed"` establishes client agreement on its own.
  */
+const BUDGET_CEILING_RE =
+  /\b(?:up\s+to|cap(?:\s+for\s+[^.!?,]{0,24})?\s+is|max(?:imum)?(?:\s+budget|\s+spend)?(?:\s+is)?|at\s+most|no\s+more\s+than|not\s+exceed(?:ing)?|tak\s+stretch|stretch(?:\s+up)?\s+to|budget\s+ceiling)\b/i;
+const BUDGET_APPROX_RE =
+  /\b(?:around|approx(?:imately)?|roughly|about|nearly|ke\s+aas[- ]?paas|aas[- ]?paas|estimated|est\.?)\b|~/i;
+const BUDGET_TITLE_HAS_QUALIFIER_RE =
+  /\b(?:up\s+to|cap|max(?:imum)?|at\s+most|ceiling|around|approx(?:imately)?|roughly|about|nearly|aas[- ]?paas|estimated|flexible|stretch)\b|~/i;
+const BUDGET_TERM_RE = /\b(?:budget|cap|spend|cost|price|pricing|quote)\b|[$£€₹]|\b(?:inr|usd|eur|gbp|rs\.?)\b/i;
+
+const BARE_BUDGET_NUM_RE = /\bbudget\b[^.!?\n]{0,24}?(\d[\d,]*(?:\.\d+)?(?:\s*(?:k|m|lakhs?|lacs?))?)\b/i;
+
+function extractBudgetMatchAmounts(text: string): string[] {
+  const normalized = extractNormalizedAmounts(text);
+  if (normalized.length > 0) return normalized;
+  const bare = BARE_BUDGET_NUM_RE.exec(text);
+  if (bare?.[1]) return [bare[1].replace(/,/g, "").toLowerCase().trim()];
+  return [];
+}
+
+const ENGINE_CEILING_NOTE = "Budget ceiling (maximum per client quote).";
+const ENGINE_APPROX_NOTE = "Approximate budget (not a fixed final quote).";
+const ENGINE_QUALIFIER_NOTES_RE =
+  /\s*(?:Budget ceiling \(maximum per client quote\)\.|Approximate budget \(not a fixed final quote\)\.)/g;
+
+function stripEngineQualifierNotes(description: string): string {
+  return description.replace(ENGINE_QUALIFIER_NOTES_RE, "").trim();
+}
+
+/**
+ * Preserves ceiling or approximate budget qualifiers inside authoritative
+ * `item.description` when the AI flattened `item.title` to a bare fixed amount
+ * (e.g., "Budget is $13,500" when the quote says "up to $13,500").
+ *
+ * Lifecycle:
+ * - Always strips previously appended engine qualifier notes before evaluating
+ *   current evidence, so transitions (approximate -> fixed, ceiling -> fixed,
+ *   fixed -> approximate, approximate -> ceiling) replace rather than accumulate.
+ * - Inspects only evidence attached to this item matching the exact same
+ *   normalized numeric amount as `title` (ignores historical or unrelated amounts).
+ * - When multiple evidence spans match the same amount, inspects only the
+ *   highest canonical source sequence so old qualifiers never leak forward.
+ * - Never modifies `item.title` or introduces schema changes.
+ */
+export function preserveNumericBudgetQualifier(
+  title: string,
+  description: string,
+  evidence: readonly Evidence[],
+  sourceMap: ReadonlyMap<string, Source>,
+  sourceSeqMap?: ReadonlyMap<string, number>
+): string {
+  if (!BUDGET_TERM_RE.test(title)) return description;
+  const cleanedDescription = stripEngineQualifierNotes(description);
+  if (BUDGET_TITLE_HAS_QUALIFIER_RE.test(`${title} ${cleanedDescription}`)) {
+    return cleanedDescription;
+  }
+
+  const titleAmounts = extractBudgetMatchAmounts(title);
+  if (titleAmounts.length !== 1) return cleanedDescription;
+  const targetAmt = titleAmounts[0]!;
+
+  // Find verified evidence matching the exact same amount; pick highest sequence.
+  const matching: Array<{ ev: Evidence; seq: number; ctx: string }> = [];
+  for (const ev of evidence) {
+    const src = sourceMap.get(ev.sourceId);
+    if (!src) continue;
+    const ctx = clauseContextAround(src.text, ev.start, ev.end);
+    const ctxAmounts = extractBudgetMatchAmounts(ctx);
+    if (!ctxAmounts.includes(targetAmt)) continue;
+    const seq = sourceSeqMap?.get(ev.sourceId) ?? src.sequence ?? 0;
+    matching.push({ ev, seq, ctx });
+  }
+  if (matching.length === 0) return cleanedDescription;
+
+  const maxSeq = Math.max(...matching.map((m) => m.seq));
+  const latest = matching.filter((m) => m.seq === maxSeq);
+
+  // Ambiguity check: require consistent qualifier verdict across latest matches.
+  const verdicts = new Set<string>();
+  for (const m of latest) {
+    if (BUDGET_CEILING_RE.test(m.ctx)) verdicts.add("ceiling");
+    else if (BUDGET_APPROX_RE.test(m.ctx)) verdicts.add("approximate");
+    else verdicts.add("exact");
+  }
+  if (verdicts.size !== 1) return cleanedDescription;
+  const verdict = [...verdicts][0]!;
+  if (verdict === "exact") return cleanedDescription;
+
+  const note = verdict === "ceiling" ? ENGINE_CEILING_NOTE : ENGINE_APPROX_NOTE;
+  return cleanedDescription.length > 0 ? `${cleanedDescription} ${note}` : note;
+}
+
 export function canBeClientConfirmed(
   item: Pick<Item, "evidence">,
   sourceMap: ReadonlyMap<string, Source>

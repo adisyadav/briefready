@@ -49,7 +49,8 @@ function contextualSignature(
 export type EvidenceRecoveryKind =
   | "outer-quote-wrapper"
   | "edge-ellipsis"
-  | "quote-and-edge-ellipsis";
+  | "quote-and-edge-ellipsis"
+  | "case-only";
 
 export interface EvidenceRecoveryRecord {
   originalQuote: string;
@@ -70,6 +71,35 @@ const OUTER_WRAPPER_PAIRS: ReadonlyArray<readonly [string, string]> = [
 
 const EDGE_ELLIPSIS_RE = /^(?:\.{3}|\u2026)+|(?:\.{3}|\u2026)+$/g;
 const INTERNAL_ELLIPSIS_RE = /(?:\.{3}|\u2026)+/;
+const MIN_CASE_ONLY_RECOVERY_LEN = 12;
+
+/**
+ * ASCII-only lowercasing preserving exact UTF-16 code-unit length.
+ * Non-ASCII characters (Unicode punctuation, Devanagari, combining marks,
+ * non-breaking hyphens) are left completely untouched.
+ */
+function toAsciiLower(input: string): string {
+  return input.replace(/[A-Z]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) + 32)
+  );
+}
+
+function findUniqueAsciiCaseInsensitiveSpan(
+  sourceText: string,
+  candidate: string
+): ExactSpan | null {
+  if (candidate.length < MIN_CASE_ONLY_RECOVERY_LEN) return null;
+  const loweredSource = toAsciiLower(sourceText);
+  const loweredCandidate = toAsciiLower(candidate);
+  if (loweredSource.length !== sourceText.length) return null;
+  if (loweredCandidate.length !== candidate.length) return null;
+
+  const matches = findAllExactOccurrences(loweredSource, loweredCandidate);
+  if (matches.length !== 1) return null;
+  const span = matches[0]!;
+  if (span.end - span.start !== candidate.length) return null;
+  return span;
+}
 
 function stripMatchedOuterQuotes(input: string): { text: string; stripped: boolean } {
   const trimmed = input.trim();
@@ -95,15 +125,12 @@ function stripEdgeEllipses(input: string): { text: string; stripped: boolean } {
 
 /**
  * Attempts deterministic, conservative recovery of an exact contiguous UTF-16
- * source span from harmless outer formatting wrappers only (symmetrically
- * matched outer double quotes and/or leading/trailing ellipses).
+ * source span from harmless outer formatting wrappers (symmetrically matched
+ * outer double quotes and/or leading/trailing ellipses) or a unique ASCII
+ * case-only mismatch (>= 12 chars, identical UTF-16 length).
  *
- * Internal ellipses are intentionally NOT auto-recovered because omitted
- * middle spans can conceal material quantities, scope restrictions ("only"),
- * exceptions ("except"), budget limits, or caps without triggering keyword
- * contextual signals.
- *
- * Returns `null` when recovery is unavailable or ambiguous (0 or >1 matches).
+ * Internal ellipses, ambiguous matches, transliterations, Unicode folding,
+ * and fuzzy matches are intentionally rejected.
  */
 export function recoverEvidenceQuote(
   sourceText: string,
@@ -121,22 +148,35 @@ export function recoverEvidenceQuote(
 
   // Never auto-recover internal ellipses — omitted words can conceal qualifiers.
   if (INTERNAL_ELLIPSIS_RE.test(candidate)) return null;
-  if (!quoteResult.stripped && !edgeResult.stripped) return null;
 
-  const matches = findAllExactOccurrences(sourceText, candidate);
-  if (matches.length !== 1) return null;
-  const span = matches[0]!;
-  const slice = sourceText.slice(span.start, span.end);
-  if (slice !== candidate) return null;
+  if (quoteResult.stripped || edgeResult.stripped) {
+    const matches = findAllExactOccurrences(sourceText, candidate);
+    if (matches.length !== 1) return null;
+    const span = matches[0]!;
+    const slice = sourceText.slice(span.start, span.end);
+    if (slice !== candidate) return null;
 
-  const recoveryKind: EvidenceRecoveryKind =
-    quoteResult.stripped && edgeResult.stripped
-      ? "quote-and-edge-ellipsis"
-      : quoteResult.stripped
-        ? "outer-quote-wrapper"
-        : "edge-ellipsis";
+    const recoveryKind: EvidenceRecoveryKind =
+      quoteResult.stripped && edgeResult.stripped
+        ? "quote-and-edge-ellipsis"
+        : quoteResult.stripped
+          ? "outer-quote-wrapper"
+          : "edge-ellipsis";
 
-  return { recoveredQuote: slice, recoveryKind, start: span.start, end: span.end };
+    return { recoveredQuote: slice, recoveryKind, start: span.start, end: span.end };
+  }
+
+  // Unique ASCII case-only fallback (never folds Unicode or accepts ambiguity).
+  const caseSpan = findUniqueAsciiCaseInsensitiveSpan(sourceText, candidate);
+  if (!caseSpan) return null;
+  const exactSlice = sourceText.slice(caseSpan.start, caseSpan.end);
+  if (exactSlice.length !== candidate.length) return null;
+  return {
+    recoveredQuote: exactSlice,
+    recoveryKind: "case-only",
+    start: caseSpan.start,
+    end: caseSpan.end,
+  };
 }
 
 /**

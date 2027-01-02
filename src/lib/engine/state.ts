@@ -20,6 +20,7 @@ import {
   fail,
   isBlockedByUnresolvedBudgetConflict,
   ok,
+  preserveNumericBudgetQualifier,
   unique,
 } from "./shared";
 
@@ -106,10 +107,16 @@ export function createProjectState(
         .filter((id): id is string => id !== undefined)
     );
 
+    const srcMap = new Map([[source.id, source]]);
     items.push({
       id: canonicalId,
       title: candidate.title,
-      description: candidate.description,
+      description: preserveNumericBudgetQualifier(
+        candidate.title,
+        candidate.description,
+        evResult.value.verified,
+        srcMap
+      ),
       provenance: "client-quoted",
       commitment: candidate.commitment,
       specStatus: candidate.specStatus,
