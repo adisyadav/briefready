@@ -37,7 +37,7 @@ function decisionCoveredByExisting(
 }
 
 const CONCRETE_DATE_OR_DURATION =
-  /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|\d+\s+(?:business\s+)?(?:days?|weeks?|months?|din|hafte?|mahine?))\b/i;
+  /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:business\s+)?(?:days?|weeks?|months?|din|hafte?|mahine?)|fortnight)\b/i;
 const DEADLINE_CUE =
   /\b(?:deadline|timeline|launch(?:\s+date)?|due(?:\s+date)?|deliver(?:y|able)?\s+(?:date|by)|turnaround|complete(?:d|ion)?\s+by)\b/i;
 const VAGUE_DEADLINE = /\b(?:asap|as\s+soon\s+as\s+possible|soon|tbd|flexible)\b/i;
@@ -213,6 +213,139 @@ function assessBudgetInItems(project: ProjectState): BudgetAssessment {
  * covered by any existing decision (open, resolved, or deactivated) or
  * established confirmed requirement.
  */
+const EXPLICIT_DEFERRAL_EVIDENCE_RE =
+  /\b(?:phase\s*2|later\s+phase|future\s+phase|next\s+year|after\s+launch|defer(?:red)?|postpone[ds]?|hold\s+off|not\s+now|baad\s+mein)\b/i;
+
+/**
+ * Reconciles deterministic template questions and deferred-scope impact:
+ * 1. Resolves open `general.deadline` template decision ONLY when an active
+ *    confirmed actionable deadline item explicitly establishes a date/duration
+ *    with no active conflict flag or open pendingChange on that decision.
+ *    Never auto-resolves AI-originated decisions or authorization holds.
+ * 2. Downgrades open `quote-blocking` decisions to `"detail"` when ALL linked
+ *    items are `tentative` AND backed by verified client evidence containing
+ *    explicit deferral wording (preserving the future decision cleanly).
+ */
+export function reconcileDecisionLifecycle(project: ProjectState): ProjectState {
+  const confirmedDeadlineItem = project.items.find((item) => {
+    if (!isEstablishedConfirmedItem(item)) return false;
+    const text = itemText(item);
+    return (
+      DEADLINE_CUE.test(text) &&
+      CONCRETE_DATE_OR_DURATION.test(text) &&
+      !VAGUE_DEADLINE.test(text)
+    );
+  });
+  const hasDeadlineConflict = project.reviewFlags.some(
+    (f) =>
+      f.status === "open" &&
+      f.kind === "conflict" &&
+      Boolean(confirmedDeadlineItem && f.itemId === confirmedDeadlineItem.id)
+  );
+  const hasConflictingAiDeadline = project.decisions.some(
+    (d) =>
+      d.status === "open" &&
+      d.id !== "general.deadline" &&
+      d.origin !== "missing" &&
+      DEADLINE_CUE.test(`${d.title} ${d.question}`)
+  );
+
+  let changed = false;
+  const nextDecisions = project.decisions.map((decision) => {
+    if (decision.pendingChange) {
+      return decision;
+    }
+
+    // (1b) Reopen previously auto-resolved `general.deadline` ONLY if a genuine
+    // conflict appears or the confirmed deadline is no longer established.
+    // Manually resolved decisions are never touched.
+    if (
+      decision.id === "general.deadline" &&
+      decision.origin === "missing" &&
+      decision.status === "resolved" &&
+      decision.answer?.text?.startsWith("Resolved by confirmed deadline:") &&
+      (!confirmedDeadlineItem || hasDeadlineConflict || hasConflictingAiDeadline)
+    ) {
+      changed = true;
+      return {
+        ...decision,
+        status: "open" as const,
+        answer: null,
+      };
+    }
+
+    if (decision.status !== "open") {
+      return decision;
+    }
+
+    // (1) Retire answered deterministic `general.deadline` template decision.
+    if (
+      decision.id === "general.deadline" &&
+      decision.origin === "missing" &&
+      confirmedDeadlineItem &&
+      !hasDeadlineConflict &&
+      !hasConflictingAiDeadline
+    ) {
+      changed = true;
+      return {
+        ...decision,
+        status: "resolved" as const,
+        answer: {
+          optionId: null,
+          text: `Resolved by confirmed deadline: ${confirmedDeadlineItem.title}`,
+          evidence: [...confirmedDeadlineItem.evidence],
+        },
+      };
+    }
+
+    // (2) Downgrade explicitly deferred `quote-blocking` decisions to `detail`,
+    // and restore `quote-blocking` if a previously deferred linked item is
+    // subsequently confirmed as under-specified current scope.
+    if (decision.linkedItemIds.length > 0) {
+      const linkedItems = decision.linkedItemIds
+        .map((id) => project.items.find((it) => it.id === id))
+        .filter((it): it is ProjectState["items"][number] => Boolean(it));
+
+      if (decision.impact === "quote-blocking") {
+        const allExplicitlyDeferred =
+          linkedItems.length > 0 &&
+          linkedItems.every(
+            (it) =>
+              it.commitment === "tentative" &&
+              it.evidence.length > 0 &&
+              it.evidence.some((ev) => EXPLICIT_DEFERRAL_EVIDENCE_RE.test(ev.quote))
+          );
+        if (allExplicitlyDeferred) {
+          changed = true;
+          return {
+            ...decision,
+            impact: "detail" as const,
+          };
+        }
+      } else if (decision.impact === "detail" && linkedItems.length > 0) {
+        const hadDeferralNowConfirmed = linkedItems.some(
+          (it) =>
+            it.lifecycle === "active" &&
+            it.commitment === "confirmed" &&
+            it.specStatus === "under-specified" &&
+            it.evidence.some((ev) => EXPLICIT_DEFERRAL_EVIDENCE_RE.test(ev.quote))
+        );
+        if (hadDeferralNowConfirmed) {
+          changed = true;
+          return {
+            ...decision,
+            impact: "quote-blocking" as const,
+          };
+        }
+      }
+    }
+
+    return decision;
+  });
+
+  return changed ? { ...project, decisions: nextDecisions } : project;
+}
+
 export function getMissingTemplates(project: ProjectState): DecisionTemplate[] {
   const context = projectContextText(project);
   const domain = inferProjectDomain(context);

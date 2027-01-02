@@ -6,7 +6,10 @@ import {
   type StateChange,
 } from "@/lib/contracts";
 import { propagateDependenciesInternal } from "./dependencies";
-import { buildMissingDecisionsFromTemplates } from "./gaps";
+import {
+  buildMissingDecisionsFromTemplates,
+  reconcileDecisionLifecycle,
+} from "./gaps";
 import { validateProjectState } from "./integrity";
 import { ensureSourceSequences, fail, ok } from "./shared";
 
@@ -62,16 +65,16 @@ export function commitTransaction(
     return propagated;
   }
 
-  const missingDecisions = buildMissingDecisionsFromTemplates(
-    propagated.value.state
-  );
+  const reconciled = reconcileDecisionLifecycle(propagated.value.state);
+
+  const missingDecisions = buildMissingDecisionsFromTemplates(reconciled);
   const withGaps: ProjectState =
     missingDecisions.length > 0
       ? {
-          ...propagated.value.state,
-          decisions: [...propagated.value.state.decisions, ...missingDecisions],
+          ...reconciled,
+          decisions: [...reconciled.decisions, ...missingDecisions],
         }
-      : propagated.value.state;
+      : reconciled;
 
   const revision: Revision = {
     id: meta.revisionId,

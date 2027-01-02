@@ -101,7 +101,25 @@ const ENTITY_STOPWORDS = new Set([
   "Fri", "Friday", "Sat", "Saturday", "Sun", "Sunday", "AM", "PM",
 ]);
 
-function extractDistinctiveEntities(text: string): Set<string> {
+function collectMidSentenceCaps(text: string): Set<string> {
+  const found = new Set<string>();
+  const sentences = text.split(/[.!?\n]+/);
+  for (const s of sentences) {
+    const words = s.trim().match(/\b[A-Za-z][A-Za-z0-9]{1,}\b/g) ?? [];
+    for (let i = 1; i < words.length; i++) {
+      const w = words[i]!;
+      if (!ENTITY_STOPWORDS.has(w) && /^[A-Z][a-z]+/.test(w)) {
+        found.add(w.toLowerCase());
+      }
+    }
+  }
+  return found;
+}
+
+function extractDistinctiveEntities(
+  text: string,
+  referenceMidSentenceCaps?: ReadonlySet<string>
+): Set<string> {
   const entities = new Set<string>();
   const words = text.match(/\b[A-Za-z][A-Za-z0-9]{1,}\b/g) ?? [];
   for (let i = 0; i < words.length; i++) {
@@ -110,7 +128,13 @@ function extractDistinctiveEntities(text: string): Set<string> {
     const isAcronym = w.length >= 2 && w === w.toUpperCase() && /[A-Z]/.test(w);
     const isCamelOrMixed = /[a-z][A-Z]/.test(w);
     const isMidSentenceCap = i > 0 && /^[A-Z][a-z]+/.test(w);
-    if (isAcronym || isCamelOrMixed || isMidSentenceCap) {
+    // Recognize sentence-initial proper nouns (e.g. "French audio guide...") when
+    // the reference source confirms they are capitalized mid-sentence.
+    const isConfirmedInitialProper =
+      i === 0 &&
+      /^[A-Z][a-z]+/.test(w) &&
+      (referenceMidSentenceCaps?.has(w.toLowerCase()) ?? false);
+    if (isAcronym || isCamelOrMixed || isMidSentenceCap || isConfirmedInitialProper) {
       entities.add(w.toLowerCase());
     }
   }
@@ -197,8 +221,9 @@ export function isRepairQuoteSemanticallySafe(
   }
 
   // 5. Mismatched distinctive named entities / proper technical terms.
-  const candEntities = extractDistinctiveEntities(candText);
-  const quoteEntities = extractDistinctiveEntities(quote);
+  const midSentenceCaps = collectMidSentenceCaps(sourceText);
+  const candEntities = extractDistinctiveEntities(candText, midSentenceCaps);
+  const quoteEntities = extractDistinctiveEntities(quote, midSentenceCaps);
   if (candEntities.size > 0 && quoteEntities.size > 0) {
     const hasEntityMatch = [...candEntities].some((e) => quoteEntities.has(e));
     const hasForeignEntity = [...quoteEntities].some((e) => !candEntities.has(e));
