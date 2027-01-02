@@ -1,286 +1,342 @@
 <div align="center">
 
-# 📋 BriefReady
+# BriefReady
 
-### See what your client *actually* agreed to
+### Client conversations are not project specifications.
 
-Paste a vague client message. Get a brief where every agreed point has the client's own words behind it.
+Turn fragmented client messages into evidence-backed, reviewable and versioned project requirements — before you commit to the work.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-18181B?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-006B63?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)
-![Groq](https://img.shields.io/badge/AI-Groq-9B4500)
+**[Open BriefReady →](https://briefready-online.vercel.app)** · [Watch the demo](docs/assets/demo.mp4) · [Explore the architecture](#architecture) · [Evaluation](#evaluation)
 
-[🎬 Demo](#-demo) · [📸 Screens](#-screens) · [✨ Features](#-what-you-can-do) · [⚡ Quick start](#-quick-start) · [🔁 Flow](#-how-it-works) · [💡 Three ideas](#-three-ideas) · [🏗️ Architecture](#️-architecture) · [🗂️ Files](#️-how-the-files-connect) · [🎨 Theme](#-theme) · [⚠️ Limits](#️-limits)
+<img src="docs/assets/screens/1-home.jpg" alt="BriefReady landing page" width="920">
 
-<img src="docs/assets/quote-check.svg" alt="A client message with each proven phrase highlighted" width="800">
+Built by **Team Goated** for **BuildWithBold**.
 
 </div>
 
-> [!IMPORTANT]
-> **The one rule:** no matching quote, no "Confirmed". The AI only proposes. Plain code checks that the words are really there.
+## The problem
 
-## 🎯 In 30 seconds
+A freelancer receives a message: “We need a website with bookings. Maybe online payments later. Can we launch next month?”
 
-| 😵 The problem | ✅ What BriefReady does | 🙋 Who it is for |
-| --- | --- | --- |
-| "I need a modern website, soon" hides a dozen guesses | Sorts what was said, what is unclear and what is missing | Freelancers, small agencies and student teams, before they name a price |
+That sounds like a brief. It isn't one. What is included in the price? Is payment integration agreed or merely suggested? What does next month mean? When a later message changes the deadline, which earlier commitments still stand?
 
-Built for the **BuildWithBold** hackathon by team **Goated**.
+The expensive part of this ambiguity is not writing a summary. It is committing to work that neither party has clearly agreed to.
 
-## 🎬 Demo
+BriefReady gives freelancers, small agencies and student teams a workspace for resolving that ambiguity before quoting or building.
+
+## The missing layer between conversation and commitment
+
+A language model can produce an excellent summary. But a summary alone does not enforce evidence integrity, distinguish a proposed change from an authorized one, or maintain a validated revision history.
+
+BriefReady combines AI interpretation with a deterministic requirements engine and explicit human review. The AI proposes; the engine checks and governs; the builder decides.
 
 <div align="center">
+<img src="docs/assets/quote-check.svg" alt="Client wording highlighted as supporting evidence for requirements" width="800">
+</div>
 
-<a href="docs/assets/ad.mp4"><img src="docs/assets/demo.gif" alt="BriefReady ad: a vague client message becomes a quote-checked brief" width="800"></a>
+| From an ordinary conversation | To a governed project workspace |
+| --- | --- |
+| Scattered messages | Cumulative, versioned requirements |
+| Ambiguous promises | Confirmed, tentative and excluded scope |
+| Unanswered details | Prioritized clarification decisions |
+| Changing instructions | Reviewable change proposals and revision history |
+| A generated summary | Brief, checklist, exclusions and readiness derived from project state |
 
-**[▶️ Watch the ad with voiceover (38 s)](docs/assets/ad.mp4)** · **[🎥 Watch the full walkthrough (2 min 9 s)](docs/assets/demo.mp4)**
+## See it in action
+
+<div align="center">
+<a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="BriefReady product demonstration" width="800"></a>
+
+[Full walkthrough (2 min 9 s)](docs/assets/demo.mp4) · [Product introduction (38 s)](docs/assets/ad.mp4)
 
 </div>
 
-The walkthrough scrolls the whole home page, then uses the tool with a made-up client and real AI calls: paste, check and approve, questions, client reply, checklist, brief and copy. The voiceover in the ad was generated with a text-to-speech AI (Google Gemini).
-
-## 📸 Screens
-
-Taken with the built-in example and made-up client names (no AI call).
+**Try it without an API key:** open the application, select **Open the tool**, then **See an example**. The built-in restaurant project demonstrates the workflow using sample data.
 
 <table>
-<tr>
-<td width="50%" valign="top"><a href="docs/assets/screens/1-home.jpg"><img src="docs/assets/screens/1-home.jpg" alt="Home page"></a><br><p align="center"><b>Home page</b></p></td>
-<td width="50%" valign="top"><a href="docs/assets/screens/2-dashboard.jpg"><img src="docs/assets/screens/2-dashboard.jpg" alt="Client folders"></a><br><p align="center"><b>Client dashboard and project folders</b></p></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="docs/assets/screens/3-analysis.jpg"><img src="docs/assets/screens/3-analysis.jpg" alt="Every point with its quote"></a><br><p align="center"><b>Every point with its quote</b></p></td>
-<td width="50%" valign="top"><a href="docs/assets/screens/4-questions.jpg"><img src="docs/assets/screens/4-questions.jpg" alt="Questions to ask, by priority"></a><br><p align="center"><b>Questions to ask, by priority</b></p></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="docs/assets/screens/5-reply.jpg"><img src="docs/assets/screens/5-reply.jpg" alt="An unsure reply waits for you"></a><br><p align="center"><b>An unsure reply waits for you</b></p></td>
-<td width="50%" valign="top"><a href="docs/assets/screens/6-brief.jpg"><img src="docs/assets/screens/6-brief.jpg" alt="The brief, ready to copy"></a><br><p align="center"><b>The brief, ready to copy</b></p></td>
-</tr>
+<tr><td width="50%"><img src="docs/assets/screens/2-dashboard.jpg" alt="Client folders and project dashboard"><br><b>01 — Organize clients and projects</b><br>Keep scope and readiness visible across projects.</td><td width="50%"><img src="docs/assets/screens/3-analysis.jpg" alt="Requirement analysis with supporting quotations"><br><b>02 — Inspect the evidence</b><br>Review requirements against the client's own words.</td></tr>
+<tr><td><img src="docs/assets/screens/4-questions.jpg" alt="Prioritized clarification questions"><br><b>03 — Clarify what matters</b><br>Identify unanswered decisions before quoting.</td><td><img src="docs/assets/screens/5-reply.jpg" alt="Client reply and proposed changes"><br><b>04 — Review scope changes</b><br>Preview changes rather than silently replacing the brief.</td></tr>
+<tr><td colspan="2" align="center"><img src="docs/assets/screens/6-brief.jpg" alt="Compiled project brief" width="800"><br><b>05 — Work from reviewed scope</b><br>Compile a brief and checklist, inspect readiness and retain revision history.</td></tr>
 </table>
 
-## ✨ What you can do
+Screenshots use the built-in example and fictional client names. The recorded walkthrough uses a fictional client with real AI calls; the introduction uses AI-generated voiceover.
 
-| | Feature | In plain words |
-| :-: | --- | --- |
-| 🔍 | **Quote check** | Every point shows the client's exact words. No quote, no point. |
-| 🗂️ | **Client dashboard** | Folders for each client, with their projects inside. Each project shows whether it is ready to quote, needs review or is blocked. |
-| ✅ | **Review** | Approve, edit or remove each point. |
-| 💬 | **Questions and replies** | Sorted by priority. Paste the client's answer and approve each change. |
-| ⏳ | **Unsure changes wait** | "Maybe 25,000" is held as a question. The agreed amount stays until it is confirmed. |
-| 📝 | **Checklist and brief** | Built from agreed points, editable and ready to copy. |
-| 📊 | **Readiness and history** | What still blocks a price, and every change that was made. |
-| 📥 | **Import** | Load an exported WhatsApp chat (.txt) or a saved email (.eml) and pick the client's messages. |
-| 📤 | **Send questions** | Opens WhatsApp or your email app with the questions filled in. You press send. |
-
-## ⚡ Quick start
-
-You need Node.js 22.12 or newer and npm.
-
-```bash
-npm install
-cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
-```
-
-Add your key from the Groq console (console.groq.com) to `.env.local`:
-
-```
-GROQ_API_KEY=your-key
-GROQ_MODEL=              # optional, a default is used when empty
-```
-
-```bash
-npm run dev         # http://localhost:3000
-npm test            # engine, storage, contracts and API (AI faked)
-npm run lint
-npm run typecheck
-npm run build       # production build
-npm start           # serve the build
-```
-
-> [!TIP]
-> No key yet? Start the app and press **See an example**. It runs the whole flow on a made-up restaurant message.
-
-## 🔁 How it works
-
-<div align="center"><img src="docs/assets/flow.svg" alt="Paste, check, ask, approve" width="800"></div>
-
-<details>
-<summary><b>🔍 See every step, including what happens to a bad quote</b></summary>
+## How it works
 
 ```mermaid
 flowchart TD
-    Z["Import a chat or email file (optional)"] --> A
-    A["1. Paste the client's message"] --> B["POST /api/analyse"]
-    B --> C["AI proposes points and questions, each with a quote"]
-    C --> D{"Is the quote really in the message?"}
-    D -- No --> E["Set aside and shown as a warning"]
-    D -- Yes --> F["2. Requirement analysis: you review each point"]
-    F --> G["3. Follow-up questions, most urgent first"]
-    G --> H["Copy the questions and send them yourself"]
-    H --> I["Paste the client's reply"]
-    I --> J["POST /api/reply"]
-    J --> K["Proposed changes with quotes"]
-    K --> L{"Do you approve?"}
-    L -- Ticked --> F
-    L -- "Client was unsure" --> W["Held as a question until they confirm"]
-    W --> I
-    L -- Unticked --> M["Nothing changes"]
+    A[Paste client text or import a file] --> B[AI drafts requirements and decisions]
+    B --> C[Schema and evidence validation]
+    C --> D[Reviewable project state]
+    C --> Q[Quarantine unsupported evidence]
+    D --> E[Prioritized questions]
+    E --> F[Client reply]
+    F --> G[Version-bound change proposal]
+    G --> H{Builder review and authorization}
+    H -->|Approved independent changes| D
+    H -->|Authorization-dependent changes| I[Retained held proposal]
+    I -->|Verified authorization| H
+    D --> J[Brief, checklist, readiness and history]
 ```
 
-</details>
+Import exported WhatsApp `.txt` conversations or saved `.eml` emails, select the relevant text, and submit it for analysis. Questions can be copied or opened in WhatsApp or an email app; the user sends them. There is no live messaging integration.
 
-### 🚦 The five kinds of point
+A confirmed requirement is not automatically an agreed deliverable: builder review is a separate step. Recommendations remain distinct from client commitments, and unresolved scope stays visible.
 
-| | Kind | Meaning |
-| :-: | --- | --- |
-| 🟢 | **Confirmed** | The client clearly asked for it, and the quote is in the message |
-| 🟡 | **Unclear** | Vague, hedged ("maybe", "later") or flagged for your check |
-| 🔴 | **Missing** | Needed for a price, but the message does not say |
-| ⚪ | **Excluded** | The client said they do not want it |
-| 🔵 | **Suggested** | An AI idea the client did not ask for |
+## Core engineering
 
-A point is **agreed** only after *you* accept it. Wording you edit is marked as yours, not the client's.
+### 1. EvidenceLock — traceability instead of trust by default
 
-## 💡 Three ideas
+Every accepted evidence reference must match the original source text at exact UTF-16 offsets. The engine derives positions rather than trusting model-generated offsets.
 
-| | Name | In plain words | Code |
-| :-: | --- | --- | --- |
-| 🔄 | **ClarifyLoop** | Client replies, you see what would change, you tick what to keep. Old points stay in history. | `engine/proposal.ts` |
-| 🕸️ | **DecisionGraph** | One answer can switch other questions on, off or back open, without another AI call. | `engine/dependencies.ts` |
-| 🛡️ | **ScopeGuard** | Finds what was left out and puts price-blocking questions first. | `engine/gaps.ts`, `engine/scopeguard.ts` |
+Deterministic recovery handles outer quotation wrappers, edge ellipses and unique ASCII case-only mismatches under strict conditions. Ambiguous matches, internal ellipsis splices and transliteration are not accepted as exact evidence. A bounded AI repair attempt may propose replacement quotations, which must pass verification and semantic safety checks; failed repairs fall back to quarantine.
 
-> [!NOTE]
-> DecisionGraph rules currently come from the AI's draft, so many projects have none.
+**What this guarantees:** the retained evidence span exists in the source. **What it does not guarantee:** that the model interpreted the source correctly or extracted every requirement.
 
-## 🏗️ Architecture
+Implementation: [`evidence.ts`](src/lib/engine/evidence.ts), [`repair.ts`](src/lib/ai/repair.ts).
+
+### 2. ClarifyLoop — scope changes are transactions
+
+A reply produces a proposed change against a specific project version. The engine checks preconditions and provenance before applying it. Revisions preserve the history of accepted changes; stale proposals cannot silently overwrite newer state.
+
+Uncertain revisions require explicit builder-verified authorization bound to the decision, pending change, operation fingerprint, base version and verified evidence. AI proposals cannot grant themselves this authorization. Ordinary review cannot clear authorization, conflict or conditional-scope gates.
+
+Implementation: [`proposal.ts`](src/lib/engine/proposal.ts), [`transaction.ts`](src/lib/engine/transaction.ts), [`commands.ts`](src/lib/engine/commands.ts).
+
+### 3. Dependency-aware partial application — keep safe work moving
+
+Consider a reply that confirms a source-code handover but leaves a launch-date change uncertain. Holding the entire reply delays unrelated work; applying everything risks an unauthorized commitment.
+
+BriefReady conservatively partitions mixed proposals using structured dependencies, evidence overlap, review flags and semantic references. Independent changes can be applied atomically while dependent changes remain held. The retained proposal is rebound to the new project version only after preconditions are verified.
+
+```mermaid
+flowchart LR
+    P[Mixed proposal] --> S[Dependency-aware partition]
+    S --> A[Independent changes]
+    S --> H[Authorization-dependent changes]
+    A --> V[Atomic commit]
+    H --> R[Rebind and retain]
+    V --> R
+    R --> B[Explicit builder verification]
+    B --> C[Validated atomic commit]
+```
+
+The browser backs up the original proposal before saving the held complement and committing the new project. Interrupted writes can recover the appropriate proposal; stale-tab guards protect newer versions. This is browser-local recovery, not a distributed transaction system.
+
+Implementation: [`partition.ts`](src/lib/engine/partition.ts), [`persistence.ts`](src/features/workspace/persistence.ts), [authorization integration guide](docs/authorization-integration.md).
+
+### 4. DecisionGraph and ScopeGuard — readiness is derived, not guessed
+
+DecisionGraph propagates configured dependencies between decisions. ScopeGuard combines project-specific AI decisions with deterministic gap templates and identifies current quotation blockers. Answered deadline templates can resolve and reopen as scope changes; explicitly deferred work can stop blocking current quotation without disappearing from history.
+
+The compiler derives the brief, checklist, questions and exclusions from project state. Pending builder review remains visible rather than being silently treated as agreement.
+
+Dependency coverage and question relevance depend partly on the AI draft; these mechanisms do not guarantee that every important question is discovered.
+
+Implementation: [`dependencies.ts`](src/lib/engine/dependencies.ts), [`gaps.ts`](src/lib/engine/gaps.ts), [`scopeguard.ts`](src/lib/engine/scopeguard.ts), [`compiler.ts`](src/lib/engine/compiler.ts).
+
+## Architecture
 
 ```mermaid
 flowchart LR
     subgraph Browser
-        UI["Screens<br/>features/workspace"]
-        UIKIT["UI parts<br/>components/ui"]
-        ENG["Engine<br/>lib/engine"]
-        STORE["Storage<br/>lib/storage"]
-        LS[("localStorage")]
+        UI[React workspace]
+        E[Deterministic engine]
+        S[Validated persistence]
+        L[(localStorage)]
+        UI --> E
+        UI --> S --> L
     end
     subgraph Server
-        API["Routes<br/>app/api"]
-        SRV["Request handling<br/>lib/server"]
-        AI["AI adapter<br/>lib/ai"]
+        API[Analyse and reply routes]
+        G[Request guards]
+        AI[AI adapter and bounded repair]
+        SE[Shared engine]
+        API --> G --> AI
+        G --> SE
     end
-    GROQ["Groq API"]
-
-    UI --> UIKIT
-    UI --> ENG
-    UI --> STORE --> LS
-    UI -- "JSON" --> API --> SRV
-    SRV --> AI --> GROQ
-    SRV --> ENG
+    UI -->|JSON| API
+    AI -->|Server-side key| GROQ[Groq API]
+    Z[Shared Zod contracts] --- E
+    Z --- SE
 ```
 
-**Five rules the design keeps**
+The engine is independent of React, network, storage and the clock. Shared contracts define the data exchanged across layers. The browser owns project persistence; server routes handle AI requests and validation. The provider key stays on the server.
 
-- 🤖 **The AI only drafts.** Its output is checked against Zod schemas, then against the message text. It never sets IDs, quote positions or approval.
-- 🧱 **The engine is pure.** `lib/engine` has no React, network, storage or clock, so the same code runs in the browser and on the server.
-- 📜 **One contract.** `lib/contracts` defines the data model and API shapes used by every layer.
-- 🧾 **Changes are commands.** The project is never edited directly; each change adds a revision and a new version.
-- 🔐 **The key stays on the server.** The browser never calls the AI provider.
+| Layer | Technology and responsibility |
+| --- | --- |
+| Application | Next.js 16 App Router, React 19, Turbopack |
+| Language | Strict TypeScript |
+| Interface | Tailwind CSS 4, custom design tokens and responsive components |
+| Contracts | Zod 4 runtime validation and shared types |
+| AI | Groq, `openai/gpt-oss-120b` by default, swappable adapter |
+| Persistence | Browser localStorage, revision ancestry, JSON import/export |
+| Verification | Vitest, ESLint, TypeScript checks, production build |
+| Deployment | Vercel |
 
-Data model and API shapes: [docs/contracts.md](docs/contracts.md).
+## Evaluation
 
-## 🗂️ How the files connect
+We evaluated BriefReady against a standalone AI baseline using the same model and client conversations. The purpose was to identify actual failure modes, not to manufacture a winning score.
 
-```mermaid
-flowchart LR
-    PAGE["app/page.tsx"] --> WS["Workspace.tsx"]
-    WS --> LAND["Landing.tsx"] --> HOME["home/ sections"]
-    WS --> CTX["WorkspaceContext.tsx"]
-    WS --> DASH["DashboardView.tsx"]
-    WS --> PROJ["ProjectWorkspace.tsx"]
-    PROJ --> SECTIONS["Request, Analysis, Questions,<br/>Checklist, Brief, Readiness, History"]
-    SECTIONS --> CTX
-    SECTIONS --> IMP["ImportMessage.tsx"] --> FILES["messageFiles.ts"]
-    CTX --> PERSIST["persistence.ts"] --> STORAGE["lib/storage"]
-    CTX --> ENGINE["lib/engine"]
-    CTX --> API["api.ts"]
-    API -- "analyse" --> R1["api/analyse/route.ts"] --> H1["server/analyse.ts"]
-    API -- "reply" --> R2["api/reply/route.ts"] --> H2["server/reply.ts"]
-    H1 --> GUARD["server/guards.ts"]
-    H2 --> GUARD
-    H1 --> GROQ["ai/groq.ts"]
-    H2 --> GROQ
-    GROQ --> PROMPT["ai/prompts.ts"]
-    H1 --> ENGINE
-    H2 --> PROPOSE["ai/propose.ts and tidy.ts"] --> ENGINE
-```
+<div align="center">
+
+| **97.73%** | **100%** | **0/15** | **327/327** |
+| :---: | :---: | :---: | :---: |
+| Requirement recall | Evidence relevance | Exclusion leaks | Passing tests |
+
+</div>
+
+The first three figures are observations from the final **E23 regression**, not estimates of real-world accuracy. Tests are from the final integrated implementation.
+
+### Two evaluations, two different questions
+
+- **E20-B — unseen generalization:** frozen commit `408a804`, six synthetic projects, twelve cumulative turns per arm. Both systems ran live. This exposed extraction, clarification and lifecycle weaknesses.
+- **E23 — post-correction regression:** commit `9ff27e4`, the same frozen corpus, twelve new BriefReady outputs and twelve retained standalone outputs graded again. This measures behavior after targeted corrections, not fresh generalization. The deployed integration commit `35867f1` matched the evaluated tree.
+
+### E20-B — unseen results
+
+| Metric | Arm B (`408a804`) | Arm A (baseline) | Delta (B - A) |
+|---|---:|---:|---:|
+| `ReqRecall` | 75/88 (85.23%) | 87/88 (98.86%) | -13.63 pp |
+| `Unsupported` | 1/77 (1.30%) | 3/98 (3.06%) | -1.76 pp |
+| `ExclLeak` | 0/15 (0.00%) | 0/15 (0.00%) | +0.00 pp |
+| `Uncert` | 5/5 (100.00%) | 5/5 (100.00%) | +0.00 pp |
+| `MTTrans` | 53/62 (85.48%) | 60/62 (96.77%) | -11.29 pp |
+| `EvidRel` | 113/113 (100.00%) | 131/135 (97.04%) | +2.96 pp |
+| `ClarRecall` | 3/86 (3.49%) | 16/86 (18.60%) | -15.11 pp |
+| `RedundQ` | 11/61 (18.03%) | 0/25 (0.00%) | +18.03 pp |
+| `CompQ` | 5/61 (8.20%) | 4/25 (16.00%) | -7.80 pp |
+| `ArtCons`* (provisional) | 6/12 (50.00%) | 9/12 (75.00%) | -25.00 pp |
+| `ConfIso` | 1/2 (50.00%) | 1/2 (50.00%) | +0.00 pp |
+
+
+### E23 — final regression results
+
+| Metric | E23 BriefReady (`9ff27e4`) | Retained Arm A | Delta (B - A) |
+|---|---:|---:|---:|
+| `ReqRecall` | 86/88 (97.73%) | 87/88 (98.86%) | -1.13 pp |
+| `Unsupported` | 1/76 (1.32%) | 1/97 (1.03%) | +0.29 pp |
+| `ExclLeak` | 0/15 (0.00%) | 0/15 (0.00%) | +0.00 pp |
+| `Uncert` | 5/5 (100.00%) | 5/5 (100.00%) | +0.00 pp |
+| `MTTrans` | 55/62 (88.71%) | 60/62 (96.77%) | -8.06 pp |
+| `EvidRel` | 108/108 (100.00%) | 132/135 (97.78%) | +2.22 pp |
+| `ClarRecall` | 3/86 (3.49%) | 16/86 (18.60%) | -15.11 pp |
+| `RedundQ` | 16/60 (26.67%) | 0/25 (0.00%) | +26.67 pp |
+| `CompQ` | 3/60 (5.00%) | 4/25 (16.00%) | -11.00 pp |
+| `ArtCons` | 8/12 (66.67%) | 10/12 (83.33%) | -16.66 pp |
+| `ConfIso` | 1/2 (50.00%) | 1/2 (50.00%) | +0.00 pp |
+
+
+Higher is better for recall, uncertainty preservation, transitions, evidence relevance, conflict isolation and artifact consistency. Lower is better for unsupported commitments, exclusion leakage, redundant questions and compound questions.
+
+Requirement recall improved from 75/88 to 86/88 after targeted corrections. Evidence relevance remained perfect among retained quotations. E23 completed all twelve turns with twelve provider calls, no retries, no repair calls and 41,468 tokens. The initial six turns captured 37/37 requirements.
+
+**What did not improve:** essential clarification recall remained 3/86, redundant questions increased to 16/60, and multi-turn transitions still lagged the standalone comparator. Both systems isolated only one of two conflict scenarios. BriefReady did not demonstrate overall superiority to standalone AI.
 
 <details>
-<summary><b>📁 Open the folder tree</b></summary>
+<summary><b>Methodology, limitations and reproducibility identifiers</b></summary>
 
-```text
-src/
-  app/                     page, layout and the two API routes
-  features/workspace/      screens and browser state
-    Landing.tsx, home/       the home page and its scroll sections
-    DashboardView.tsx        clients and project folders
-    ProjectWorkspace.tsx     one project and its tabs
-    WorkspaceContext.tsx     state and every action the screens can take
-    persistence.ts           saved projects, import and export
-    ImportMessage.tsx        chat and email import
-    messageFiles.ts          reads WhatsApp exports and .eml files
-    selectors.ts             what each screen shows, including the brief text
-  styles/globals.css       shared styles
-  lib/
-    contracts/             Zod schemas and types shared by all layers
-    engine/                quote check, questions, client replies, history
-    ai/                    adapter, Groq client, prompts, reply clean-up
-    server/                request checks, rate limit, safe errors
-    storage/               localStorage and JSON files
-tests/                     Vitest tests and fixtures
-```
+The synthetic corpus was independently AI-audited before inference. Both arms used `openai/gpt-oss-120b`. Scores are micro-aggregated across matched turns under the frozen v4 rubric, with AI-assisted grading and adjudication (15 disputed cells in E20-B; 40 in E23). E23 used three AI-assisted evaluators. The different output structures limited blinding. Sample size is small and model sampling is non-deterministic; changes cannot be attributed exclusively to code corrections.
+
+E20-B artifact consistency is provisional: a packet projection bug omitted compiled brief/checklist fields. E23 corrected that projection for all twelve BriefReady samples, but standalone output representation still differs. The retained baseline was freshly graded for E23, so some baseline scores differ between reports. Ambiguous stakeholder authorization remains a coverage limitation.
+
+E20-B used 26 provider calls and 72,420 tokens across both arms, including one schema retry and one repair. E23 used 12 calls for BriefReady only. Both completed without failed turns. These are operational observations, not a latency or cost superiority claim.
+
+Reconciled ledger SHA-256 identifiers:
+
+- E20-B: `6bdeb26dc998fff1a12363ed3245b89dab638568fb4ffb4c2fc2ebeffd3e22c8`
+- E23: `81f253503e7eb2a180c5c1bd5340f33d8024386c6d317ebf65e43902cd239b23`
+
+The evaluation artifacts are retained outside the repository; these identifiers are provenance references, not a claim that the complete benchmark can currently be reproduced from this repository alone.
 
 </details>
 
-## 🎨 Theme
+## Getting started
 
-**Home page.** A light page with a loading screen, a mosaic of shapes, a dark scene of client worries, stacking feature cards and a rotating three-step wheel. Fonts: Instrument Sans, with Caveat for handwritten notes. Its styles are in `src/features/workspace/home/`.
+Requires **Node.js 22.12+** and npm.
 
-**The tool.** A soft sage header, charcoal buttons, a lime marker on the current tab and coloured project folders, with simple geometric shapes on the dashboard. Fonts: Archivo for headings and Reddit Sans for text. Its styles are in `src/features/workspace/briefready.css` and `src/styles/globals.css`. Green marks confirmed points, amber unclear and red missing, always with a written label.
+```bash
+git clone https://github.com/adisyadav/briefready.git
+cd briefready
+npm install
+cp .env.example .env.local
+```
 
-## 🧰 Stack
+On PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
 
-| Layer | Choice |
-|---|---|
-| Framework | Next.js 16 (App Router), React 19 |
-| Language | TypeScript, strict |
-| Styling | Tailwind CSS 4 plus the tokens above |
-| Validation | Zod 4 |
-| AI | Groq API (`openai/gpt-oss-120b` by default) behind a swappable adapter |
-| Storage | Browser localStorage, JSON export and import |
-| Tests and checks | Vitest, ESLint, `tsc` |
+For live AI analysis, obtain a key from the [Groq console](https://console.groq.com/) and configure `.env.local`:
 
-## 🔒 Privacy
+```dotenv
+GROQ_API_KEY=your-key
+GROQ_MODEL=openai/gpt-oss-120b
+```
 
-Imported chat and email files are read in your browser; only the text you then submit is sent. Client names and projects stay in your browser.
+The model override is optional. Never commit credentials.
 
-The message or reply you paste is sent to an external AI provider (Groq). With a reply, the current points and questions are sent too. Remove names and phone numbers first. The app's code does not log request or reply text. localStorage is not encrypted.
+```bash
+npm run dev
+```
 
-## ⚠️ Limits
+Open [localhost:3000](http://localhost:3000). The built-in example works without a provider key.
 
-- Not deployed yet.
-- A matching quote only shows that the words exist, not that they were understood correctly. Check the brief before relying on it.
-- The AI can miss a point, and the app can miss a follow-up question, such as the deadline for a website.
-- Some engine warnings use technical wording.
-- There are no end-to-end browser tests.
-- The request limit (10 per minute per IP address) is held in memory, so each server instance counts separately.
-- The free Groq quota is small, and back-to-back requests can be refused.
-- There are no accounts, database or collaboration. Projects stay in one browser unless you save them to a file.
-- Import uses files you export yourself. There is no live WhatsApp or Gmail connection.
+### Verification commands
 
-See also [SUBMISSION.md](SUBMISSION.md), the notes for the hackathon form.
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npm start
+```
 
-## 🤝 AI assistance
+Final integrated verification: 48 test files, 327 passing tests, zero typecheck errors, zero lint errors (two existing warnings), successful production build. A production walkthrough using sample data passed; it did not exercise fresh live AI inference.
 
-AI tools assisted the build of this project.
+## Repository guide
+
+```text
+src/
+  app/                  Pages and API routes
+  components/ui/        Reusable interface components
+  features/workspace/   Client dashboard, project screens, state integration
+  styles/               Shared styles
+  lib/
+    contracts/          Shared schemas and types
+    engine/             Evidence, decisions, proposals, transactions, compiler
+    ai/                 Provider adapter, prompts and bounded repair
+    server/             Request handling and guards
+    storage/            Validated browser persistence and JSON exchange
+tests/                  Automated tests and fixtures
+docs/                   Contracts, integration rules and product assets
+```
+
+Start with [shared contracts](docs/contracts.md), [module ownership and integration rules](docs/rules.md) and [authorization integration](docs/authorization-integration.md). See [submission notes](SUBMISSION.md) for the hackathon form.
+
+## Privacy and limitations
+
+- Imported files are processed in the browser. Submitted message/reply text and relevant project context are sent to Groq. Remove sensitive client information before submitting. The application code does not log request or reply content.
+- Projects are stored in unencrypted browser localStorage. There are no accounts, cloud database or real-time collaboration. JSON export/import supports committed project state; held proposals are stored separately and are not included in that export.
+- Exact evidence is not proof of semantic correctness. AI can omit requirements, misclassify commitments or miss questions. Human review remains necessary.
+- Hinglish support is bounded, not comprehensive multilingual understanding or translation.
+- Rate limiting is in memory (10 requests/minute/IP per server instance); provider quotas may restrict live usage.
+- Builder authorization is an application-level workflow safeguard, not authenticated client identity or legally binding approval.
+
+## Team Goated
+
+| Contributor | Responsibility |
+| --- | --- |
+| [Aditya Yadav](https://github.com/adisyadav) | Backend and engine architecture, deterministic verification, state transitions, persistence and technical evaluation |
+| Ashutosh Patra ([P0ler](https://github.com/P0ler) / [PolerFlyer](https://github.com/PolerFlyer)) | AI processing, APIs, server infrastructure and deployment |
+| [Khyati Garg](https://github.com/khyatigarg143-jpg) | Functional frontend, workspace workflows and state integration |
+| [Sukrit Saini](https://github.com/moonleasher134-bit) | UI components, styling, landing experience and responsiveness |
+
+Shared contracts and integration work were coordinated across the team. AI tools assisted development and evaluation.
+
+---
+
+<div align="center">
+
+**Know what was said. Know what is agreed. Know what still needs an answer.**
+
+[Try BriefReady](https://briefready-online.vercel.app)
+
+</div>
