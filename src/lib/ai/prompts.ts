@@ -16,7 +16,7 @@ function block(name: string, content: string): string {
 
 const OPTIONS = `Option labels are short answers. Choose an option only when the client's words say it, in any language.`;
 
-const ITEM = `title is one short plain-English statement in your own words that includes the actual value, such as "A contact form", "Menu on the website" or "Deadline is 5 March", never just a topic name such as "Contact" or "Deadline". Name what is wanted, not who wants it: never start with "Client wants" or "Client needs". Say "Client will ..." only for something the client says they will provide or do themselves, such as "Client will send the photos"; "add a contact form" asks you to build one. Start a money limit with "Budget is" and a due date with "Deadline is", keeping the amount or date as the client wrote it. When the client chooses a listed option, use that option's words in the title. description adds detail from the text only, or is "".
+const ITEM = `title is one short plain-English statement in your own words that includes the actual value and any material qualifier (such as "up to", "cap", "around", "roughly", "at most", quantity, or platform), such as "A contact form", "Budget ceiling up to INR 20,000" or "Deadline is 5 March", never just a topic name such as "Contact" or "Deadline". Never flatten a budget ceiling or approximate amount into a fixed price. Name what is wanted, not who wants it: never start with "Client wants" or "Client needs". Say "Client will ..." only for something the client says they will provide or do themselves, such as "Client will send the photos"; "add a contact form" asks you to build one. Start a money limit with "Budget is" (keeping "up to", "around", or "cap" when present) and a due date with "Deadline is", keeping the amount or date as the client wrote it. When the client chooses a listed option, use that option's words in the title. description preserves all other material details from the text (quantities, restrictions, target audience, delivery format, behavioral rules, and dependencies), or is "".
   - commitment "confirmed": clearly asked for or a clear preference. "excluded": clearly not wanted. "tentative": vague taste words, or "maybe", "might", "later", "if", "not sure".
   - specStatus "actionable" if a freelancer could act on it as written, else "under-specified". A stated amount, date, count or named choice is "actionable": "Budget is INR 20,000" needs nothing more.
   - evidenceQuotes: the client's exact words, usually one quote. An entry without one is thrown away.`;
@@ -30,7 +30,7 @@ Return JSON only. If the text does not ask for any work, return projectTitle "No
 - items: go through the text clause by clause and leave nothing out: every request, feature, preference, refusal, thing the client will provide, date, amount and tentative idea needs its own entry, starting with the main thing asked for. Split lists: "a price list and a contact form" is two entries. Before answering, check that every sentence of the text is covered. The text may mix languages such as Hindi and English; "nahi" or "mat" means not wanted, "shayad" means maybe. Two sentences never share an entry. "Blue, not black" is two entries: one confirmed, one excluded. An idea for later ("maybe later we will...", "shayad baad mein...") is an entry too.
   - tempId: "item_1", "item_2" and so on. ${ITEM}
   - linkedDecisionTempIds: tempIds of the decisions below that this entry answers or leaves open, usually none or one. A related feature is not an answer: a blog does not answer the number of pages.
-- decisions: important things the freelancer must still ask before pricing: unclear, contradictory or tentative points. At most 8, usually fewer than 4. Never ask about something the client already settled, and never ask two questions about one topic. Do ask one for each entry you marked tentative or "under-specified" whose answer changes the price or the work, such as what a taste word like "nice" or "modern" should look like. tempId "dec_1" and so on, one question each, up to 5 options with tempIds such as "dec_1_opt_1", quotes or [], and linkedItemTempIds.
+- decisions: important unresolved decisions specific to this project that the freelancer must ask before pricing or building (implementation, delivery, pricing boundaries, or acceptance criteria). At most 8, usually fewer than 4. Never ask a generic questionnaire item, never ask about something already settled in the client's text, never treat an optional recommendation as a required question, and never ask two questions about one topic. Do ask one for each entry you marked tentative or "under-specified" whose answer changes the price or the work, such as what a taste word like "nice" or "modern" should look like. tempId "dec_1" and so on, one question each, up to 5 options with tempIds such as "dec_1_opt_1", quotes or [], and linkedItemTempIds.
   - impact "quote-blocking", "effort-shaping" or "detail". A question about an idea for later is always "detail", never "quote-blocking". origin "ambiguity" if the text is unclear, "tension" if it contradicts itself, else "missing".
 - dependencies: usually []. Only when one option clearly switches another item or decision on or off.
 - recommendations: at most 3 helpful ideas of your own that the client did not ask for.
@@ -65,7 +65,15 @@ Return JSON only: what the reply changes. If it changes nothing, every list is e
 ${OPTIONS}
 
 ${QUOTES} Quotes must come from the reply block only.`;
-  const items = project.items.filter((i) => i.lifecycle === 'active').map(({ id, title, commitment, linkedDecisionIds }) => ({ id, title, commitment, linkedDecisionIds }));
+  const items = project.items
+    .filter((i) => i.lifecycle === 'active')
+    .map(({ id, title, description, commitment, linkedDecisionIds }) => ({
+      id,
+      title,
+      ...(description ? { description } : {}),
+      commitment,
+      linkedDecisionIds,
+    }));
   const decisions = project.decisions
     .filter((d) => d.status !== 'deactivated')
     .map(({ id, question, options, status, answer, pendingChange }) => ({
