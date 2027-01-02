@@ -18,6 +18,7 @@ import type {
 } from '@/lib/contracts';
 import {
   applyAuthorizedBatch,
+  applyIndependentChangesWithHold,
   applyProposal,
   authorizeProposalPendingChanges,
   buildBuilderAuthorizationBinding,
@@ -52,7 +53,10 @@ import {
   loadWorkspaceMeta,
   parseImportedProject,
   reconcileNavState,
+  recoverHeldProposalForProject,
+  saveHeldProposalForProject,
   saveProjectState,
+  saveProposalBackupForProject,
   saveSessionNavState,
   saveWorkspaceMeta,
   type WorkspaceNavState,
@@ -259,6 +263,12 @@ export interface WorkspaceContextValue {
   runCommands: (...commands: EngineCommand[]) => boolean;
   readClientReply: (replyText: string, forceSample?: boolean) => Promise<void>;
   applyApprovedProposal: (approved: ChangeProposal) => boolean;
+  applyIndependentProposalChanges: (proposal: ChangeProposal) => {
+    ok: boolean;
+    appliedCount: number;
+    heldCount: number;
+    message: string;
+  };
   confirmPendingChangeDecision: (input: {
     decisionId: string;
     sourceId?: string;
@@ -361,7 +371,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   >({});
   const [proposalsByProject, setProposalsByProject] = useState<
     Record<string, ChangeProposal | null>
-  >({});
+  >(() => {
+    if (typeof window === 'undefined') return {};
+    const restored: Record<string, ChangeProposal | null> = {};
+    for (const [projectId, proj] of Object.entries(initial.projectsMap)) {
+      const recovered = recoverHeldProposalForProject(projectId, proj.version);
+      if (recovered) {
+        // Keep stale held proposals visible for manual recovery; engine still
+        // strictly rejects STALE_VERSION on any application attempt.
+        restored[projectId] = recovered;
+      }
+    }
+    return restored;
+  });
   const [versionConflictsByProject, setVersionConflictsByProject] = useState<
     Record<string, ProjectVersionConflict>
   >({});
@@ -534,9 +556,35 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   );
 
   const setProjectProposal = useCallback(
-    (projectId: string | null, nextProposal: ChangeProposal | null) => {
-      if (!projectId) return;
+    (
+      projectId: string | null,
+      nextProposal: ChangeProposal | null,
+      expectedBaseVersion?: number
+    ): boolean => {
+      if (!projectId) return false;
+      const persisted = saveHeldProposalForProject(
+        projectId,
+        nextProposal,
+        undefined,
+        expectedBaseVersion !== undefined
+          ? { expectedBaseVersion }
+          : undefined
+      );
+      if (!persisted.ok) {
+        setWarningStore((prev) =>
+          addProjectWarnings(prev, projectId, [
+            persisted.reason === 'stale-tab'
+              ? 'A newer held proposal exists in another tab. Reload to avoid overwriting or erasing it.'
+              : 'Held proposal could not be saved to browser storage (quota or access limit). Keep this tab open until you apply or discard it.',
+          ])
+        );
+        if (nextProposal !== null) {
+          setProposalsByProject((prev) => ({ ...prev, [projectId]: nextProposal }));
+        }
+        return false;
+      }
       setProposalsByProject((prev) => ({ ...prev, [projectId]: nextProposal }));
+      return true;
     },
     []
   );
@@ -1306,6 +1354,133 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [
       activeProject,
       activeMeta?.isSample,
+      setProjectError,
+      setProjectProposal,
+      appendProjectWarnings,
+    ]
+  );
+
+  const applyIndependentProposalChanges = useCallback(
+    (
+      proposal: ChangeProposal
+    ): { ok: boolean; appliedCount: number; heldCount: number; message: string } => {
+      if (!activeProject) {
+        return {
+          ok: false,
+          appliedCount: 0,
+          heldCount: 0,
+          message: 'No active project selected.',
+        };
+      }
+      const projectId = activeProject.id;
+      const stamp = makeStamp();
+      const res = applyIndependentChangesWithHold({
+        project: activeProject,
+        proposal,
+        ...stamp,
+      });
+      if (!res.ok) {
+        setProjectError(projectId, {
+          message: res.error.message,
+          retryable: false,
+        });
+        return {
+          ok: false,
+          appliedCount: 0,
+          heldCount: proposal.changes.length,
+          message: res.error.message,
+        };
+      }
+
+      const {
+        project: nextProject,
+        heldProposal,
+        appliedChangesCount,
+        heldChangesCount,
+      } = res.value;
+
+      if (appliedChangesCount === 0) {
+        const message =
+          heldChangesCount > 0
+            ? `All ${heldChangesCount} changes remain held for explicit verification.`
+            : 'No applicable changes found in this proposal.';
+        setProjectProposal(projectId, heldProposal ?? proposal);
+        return { ok: true, appliedCount: 0, heldCount: heldChangesCount, message };
+      }
+
+      // Fail-closed ordering:
+      // 1) Back up the full original unapplied proposal so a crash between
+      //    pre-saving `heldProposal` and committing `nextProject` restores all
+      //    original changes on reload.
+      // 2) Pre-save the rebound `heldProposal`.
+      // 3) Commit `nextProject`.
+      // 4) Clear the crash-recovery backup.
+      if (heldProposal) {
+        if (!saveProposalBackupForProject(projectId, proposal)) {
+          const msg =
+            'Could not back up the original proposal in browser storage (quota or access limit). No changes were applied so nothing was lost.';
+          setProjectError(projectId, { message: msg, retryable: false });
+          return {
+            ok: false,
+            appliedCount: 0,
+            heldCount: proposal.changes.length,
+            message: msg,
+          };
+        }
+        const preSave = saveHeldProposalForProject(projectId, heldProposal);
+        if (!preSave.ok) {
+          saveProposalBackupForProject(projectId, null);
+          const msg =
+            preSave.reason === 'stale-tab'
+              ? 'A newer held proposal exists in another tab. No changes were applied.'
+              : 'Could not save held changes to browser storage (quota or access limit). No changes were applied so nothing was lost.';
+          setProjectError(projectId, { message: msg, retryable: false });
+          return {
+            ok: false,
+            appliedCount: 0,
+            heldCount: proposal.changes.length,
+            message: msg,
+          };
+        }
+      }
+
+      if (!persistProject(nextProject)) {
+        // Roll back pre-saved held proposal to the original unapplied proposal.
+        saveHeldProposalForProject(projectId, proposal);
+        saveProposalBackupForProject(projectId, null);
+        return {
+          ok: false,
+          appliedCount: 0,
+          heldCount: proposal.changes.length,
+          message:
+            'Could not save because a newer project version exists. Your held proposal was preserved.',
+        };
+      }
+
+      saveProposalBackupForProject(projectId, null);
+      setProposalsByProject((prev) => ({ ...prev, [projectId]: heldProposal }));
+      if (!heldProposal) {
+        saveHeldProposalForProject(projectId, null, undefined, {
+          expectedBaseVersion: proposal.baseVersion,
+        });
+      }
+      setProjectError(projectId, null);
+      appendProjectWarnings(projectId, res.warnings);
+
+      const message =
+        heldChangesCount > 0
+          ? `Applied ${appliedChangesCount} independent ${appliedChangesCount === 1 ? 'change' : 'changes'}. ${heldChangesCount} ${heldChangesCount === 1 ? 'change remains' : 'changes remain'} held for verification.`
+          : `Applied all ${appliedChangesCount} ${appliedChangesCount === 1 ? 'change' : 'changes'}.`;
+      return {
+        ok: true,
+        appliedCount: appliedChangesCount,
+        heldCount: heldChangesCount,
+        message,
+      };
+    },
+    [
+      activeProject,
+      persistProject,
       setProjectError,
       setProjectProposal,
       appendProjectWarnings,
@@ -2492,6 +2667,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     runCommands,
     readClientReply,
     applyApprovedProposal,
+    applyIndependentProposalChanges,
     confirmPendingChangeDecision,
     applyPendingChangesBatch,
     clearItemConditionalScope,

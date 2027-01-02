@@ -59,6 +59,9 @@ Contracts are environment-independent: no React, Next.js, browser APIs, environm
 - `recoverEvidenceQuote(sourceText, rawQuote) -> Omit<EvidenceRecoveryRecord, "originalQuote"> | null`
 - `inferProjectDomain(text) -> ProjectDomain` — Conservatively infers domain from non-excluded text (ignores negated English and bounded Hinglish exclusion phrases).
 - `getComposableCapabilityTemplates(text) -> DecisionTemplate[]` — Returns negation-aware composable capability templates (copywriting, analytics/BI, e-commerce) without replacing the primary `ProjectDomain` union.
+- `partitionProposalByAuthorization({ project, proposal }) -> EngineResult<ProposalPartition>` — Conservatively partitions a `ChangeProposal` into self-contained `applicableProposal` and authorization-dependent `heldProposal` (with full transitive dependency closure across IDs, `dependencies`, overlapping evidence spans, open non-advisory flags, semantic target references, and anaphoric back-references).
+- `rebindHeldProposal({ previousProject, nextProject, heldProposal }) -> EngineResult<ChangeProposal>` — Safely rebinds a retained held proposal to `nextProject.version` after verifying all `previous` preconditions; preserves canonical `source`, `sequence`, evidence, provenance, and `mode: "ai-proposal"` without ever upgrading authorization.
+- `applyIndependentChangesWithHold({ project, proposal, now, revisionId }) -> EngineResult<ApplyIndependentWithHoldResult>` — Shared orchestration path for both frontend and evaluation harness; calls `applyProposal` atomically on independent changes, rebinds the held complement, and fails closed without returning a mutated state if rebinding fails.
 - `compileArtifacts(project) -> EngineResult<ProjectArtifacts>`
 - `updateItemManually(input) -> EngineResult<ProjectState>`
 - `updateRecommendationStatus(input) -> EngineResult<ProjectState>`

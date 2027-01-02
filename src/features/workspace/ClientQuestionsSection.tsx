@@ -155,6 +155,7 @@ export function ClientQuestionsSection() {
     runCommands,
     readClientReply,
     applyApprovedProposal,
+    applyIndependentProposalChanges,
     confirmPendingChangeDecision,
     applyPendingChangesBatch,
     cancelRequest,
@@ -200,6 +201,7 @@ export function ClientQuestionsSection() {
   const [replyOpen, setReplyOpen] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [replyAppliedNotice, setReplyAppliedNotice] = useState(false);
+  const [partialApplyMessage, setPartialApplyMessage] = useState<string | null>(null);
   const [showQuestionsDuringReview, setShowQuestionsDuringReview] = useState<
     string | null
   >(null);
@@ -394,6 +396,15 @@ export function ClientQuestionsSection() {
         </div>
       )}
 
+      {partialApplyMessage && (
+        <div
+          role="status"
+          className="rounded-xl border border-[#243B8A]/25 bg-[#EFF3FA] px-4 py-3 text-sm text-[#1A1B1F]"
+        >
+          {partialApplyMessage}
+        </div>
+      )}
+
       {/* ClarifyLoop — Paste Client Reply & Proposed Diff Reviewer */}
       {(replyOpen || proposal) && (
         <div className="br-card border-[#1A1B1F]/25 bg-white p-6">
@@ -404,9 +415,17 @@ export function ClientQuestionsSection() {
               openPendingCount={openPendingDecisions.length}
               onApply={(filtered) => {
                 if (applyApprovedProposal(filtered)) {
+                  setPartialApplyMessage(null);
                   setReplyAppliedNotice(true);
                   setReplyText('');
                   setReplyOpen(false);
+                }
+              }}
+              onApplyIndependent={(prop) => {
+                const res = applyIndependentProposalChanges(prop);
+                setPartialApplyMessage(res.message);
+                if (res.ok && res.appliedCount > 0) {
+                  setReplyText('');
                 }
               }}
               onRecordAndBatchVerify={(prop) => {
@@ -1460,12 +1479,14 @@ function ProposalReviewer({
   proposal,
   openPendingCount,
   onApply,
+  onApplyIndependent,
   onRecordAndBatchVerify,
   onDiscard,
 }: {
   proposal: ChangeProposal;
   openPendingCount: number;
   onApply: (approved: ChangeProposal) => void;
+  onApplyIndependent: (proposal: ChangeProposal) => void;
   onRecordAndBatchVerify: (proposal: ChangeProposal) => void;
   onDiscard: () => void;
 }) {
@@ -1614,6 +1635,15 @@ function ProposalReviewer({
           >
             Approve {selectedRows.length}{' '}
             {selectedRows.length === 1 ? 'change' : 'changes'}
+          </button>
+        )}
+        {hasAuthHold && (
+          <button
+            type="button"
+            onClick={() => onApplyIndependent(proposal)}
+            className="br-btn-outline text-xs"
+          >
+            Apply independent changes &amp; keep held
           </button>
         )}
         {hasAuthHold && openPendingCount > 0 && (
