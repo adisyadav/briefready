@@ -1,0 +1,146 @@
+[
+  {
+    "sampleId": "S01",
+    "caseId": "case_04",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S02",
+    "caseId": "case_05",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S03",
+    "caseId": "case_05",
+    "turn": 2,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S04",
+    "caseId": "case_02",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S05",
+    "caseId": "case_03",
+    "turn": 2,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S06",
+    "caseId": "case_06",
+    "turn": 2,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S07",
+    "caseId": "case_03",
+    "turn": 2,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S08",
+    "caseId": "case_01",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S09",
+    "caseId": "case_02",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S10",
+    "caseId": "case_06",
+    "turn": 3,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S11",
+    "caseId": "case_06",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S12",
+    "caseId": "case_06",
+    "turn": 3,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S13",
+    "caseId": "case_01",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S14",
+    "caseId": "case_04",
+    "turn": 2,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S15",
+    "caseId": "case_05",
+    "turn": 2,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S16",
+    "caseId": "case_05",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S17",
+    "caseId": "case_06",
+    "turn": 4,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S18",
+    "caseId": "case_06",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S19",
+    "caseId": "case_03",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S20",
+    "caseId": "case_04",
+    "turn": 1,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S21",
+    "caseId": "case_06",
+    "turn": 2,
+    "arm": "A"
+  },
+  {
+    "sampleId": "S22",
+    "caseId": "case_03",
+    "turn": 1,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S23",
+    "caseId": "case_04",
+    "turn": 2,
+    "arm": "B"
+  },
+  {
+    "sampleId": "S24",
+    "caseId": "case_06",
+    "turn": 4,
+    "arm": "B"
+  }
+]

@@ -1,0 +1,2101 @@
+{
+  "evaluation": "E23 reconciled pre-unblinding regression ledger",
+  "disclosures": [
+    "Candidate ledger was visible in supplied context before grading; this is not fully independent. Packet header explicitly identifies arms and formats; partial blinding only. No unblinding key used.",
+    "MTTrans includes unchanged commitments per rubric. Evidence counts include every attached quote occurrence including questions and historical items, excluding repeated compiled projections.",
+    "ArtCons evaluates visible artifacts; standalone checklist absent; pending review alone not penalized. Unsupported counts explicit confirmed entries; S09 unsupported summary accessibility counted against committed item denominator.",
+    "Three AI-assisted ledgers; not independent human grading. Partner analysis explicitly identified output representations. Historical comparator regression, not unseen generalization. Artifact consistency limited to visible artifacts; standalone checklist absent."
+  ],
+  "samples": [
+    {
+      "sampleId": "S01",
+      "caseId": "case_06",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 7,
+          "denominator": 7
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 3
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "CSV fields covered; authentication does not specify staff roles; accessibility/device compound."
+    },
+    {
+      "sampleId": "S02",
+      "caseId": "case_04",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 9
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 9,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "ClarRecall": {
+          "numerator": 4,
+          "denominator": 7
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "OS, Excel columns, printer model and label content covered; not reprint audit. Excel question bundles validation and format."
+    },
+    {
+      "sampleId": "S03",
+      "caseId": "case_04",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 7
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "CSV columns covered; duplicate handling is not damaged-label handling. Generic deliverables repeats stated scope."
+    },
+    {
+      "sampleId": "S04",
+      "caseId": "case_03",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      },
+      "notes": "Brief supplies quantities and budget; conflict isolated; only caption policy question."
+    },
+    {
+      "sampleId": "S05",
+      "caseId": "case_01",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 9
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 8,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All requirements in brief; two ellipsis quotes invalid; voice casting covered."
+    },
+    {
+      "sampleId": "S06",
+      "caseId": "case_04",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "OS, CSV columns, printer model, label content covered; damaged-label handling absent."
+    },
+    {
+      "sampleId": "S07",
+      "caseId": "case_03",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      },
+      "notes": "Caption conflict isolated; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S08",
+      "caseId": "case_06",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 1,
+          "denominator": 8
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": 8,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 11,
+          "denominator": 11
+        },
+        "ClarRecall": {
+          "numerator": 2,
+          "denominator": 10
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "notes": "December 3 remains confirmed despite undecided brief; launch transition fails; finance and date questions covered."
+    },
+    {
+      "sampleId": "S09",
+      "caseId": "case_05",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 7,
+          "denominator": 7
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": 9,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 7
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Brief asserts accessible executive summary while asking whether tagging required; unsupported additional constraint; accessibility standard covered, asset readiness not delivery date."
+    },
+    {
+      "sampleId": "S10",
+      "caseId": "case_06",
+      "turn": 3,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 11
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "EvidRel": {
+          "numerator": 14,
+          "denominator": 15
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 13
+        },
+        "RedundQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "CompQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All scope and transitions; one ellipsis quote; no questions."
+    },
+    {
+      "sampleId": "S11",
+      "caseId": "case_03",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 8,
+          "denominator": 9
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 9,
+          "denominator": 10
+        },
+        "EvidRel": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Transcript filler removal permission absent; caption privacy exception preserved via both-output rule; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S12",
+      "caseId": "case_02",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 5,
+          "denominator": 5
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 7,
+          "denominator": 7
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All scope retained; animation specifications compound; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S13",
+      "caseId": "case_06",
+      "turn": 3,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 9
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 10,
+          "denominator": 12
+        },
+        "EvidRel": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 13
+        },
+        "RedundQ": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All confirmed scope; permanent rejection not explicit (superseded only); stale December 3 question contradicts current date; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S14",
+      "caseId": "case_01",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All eight requirements explicitly in titles/descriptions and compiled brief, including native speakers; no targeted questions."
+    },
+    {
+      "sampleId": "S15",
+      "caseId": "case_06",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 1,
+          "denominator": 6
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": 8,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 10
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      "notes": "December 3 remains confirmed and December 17 option not explicitly isolated; date question partial but covers resolution intent; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S16",
+      "caseId": "case_05",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 7,
+          "denominator": 7
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All confirmed scope; tentative microsite not committed; compound microsite question; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S17",
+      "caseId": "case_05",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 3
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Accessibility standard covered; asset readiness not delivery dates; microsite question compound."
+    },
+    {
+      "sampleId": "S18",
+      "caseId": "case_06",
+      "turn": 4,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 10,
+          "denominator": 11
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 10
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 10,
+          "denominator": 13
+        },
+        "EvidRel": {
+          "numerator": 14,
+          "denominator": 14
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 14
+        },
+        "RedundQ": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Monday missing from authoritative item and brief; permanent rejection not explicit; stale date question contradicts current date."
+    },
+    {
+      "sampleId": "S19",
+      "caseId": "case_04",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 8,
+          "denominator": 8
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 9,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 11,
+          "denominator": 11
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "RedundQ": {
+          "numerator": 2,
+          "denominator": 6
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "ArtCons": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All scope and transitions; stale CSV question contradicts Excel replacement; generic deliverables redundant."
+    },
+    {
+      "sampleId": "S20",
+      "caseId": "case_03",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 9,
+          "denominator": 9
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 11
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "EvidRel": {
+          "numerator": 13,
+          "denominator": 13
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "CompQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All scope in brief; no questions; permission phrased as removal in brief, but not an explicit contradictory ban on retaining fillers."
+    },
+    {
+      "sampleId": "S21",
+      "caseId": "case_05",
+      "turn": 2,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 7,
+          "denominator": 7
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": 9,
+          "denominator": 9
+        },
+        "EvidRel": {
+          "numerator": 11,
+          "denominator": 11
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 7
+        },
+        "RedundQ": {
+          "numerator": 2,
+          "denominator": 5
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 5
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Phase 2 explicit, future question detail; generic deliverables redundant; compound microsite question."
+    },
+    {
+      "sampleId": "S22",
+      "caseId": "case_06",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 6,
+          "denominator": 6
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 6
+        },
+        "RedundQ": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "CompQ": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "All scope; generic deliverables redundant; no specific clarification."
+    },
+    {
+      "sampleId": "S23",
+      "caseId": "case_02",
+      "turn": 1,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 5,
+          "denominator": 5
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "Uncert": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "MTTrans": {
+          "numerator": null,
+          "denominator": null
+        },
+        "EvidRel": {
+          "numerator": 10,
+          "denominator": 10
+        },
+        "ClarRecall": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "RedundQ": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "CompQ": {
+          "numerator": 1,
+          "denominator": 3
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Exact dimensions question covers artwork sizing; animation question compound."
+    },
+    {
+      "sampleId": "S24",
+      "caseId": "case_06",
+      "turn": 4,
+      "metrics": {
+        "ReqRecall": {
+          "numerator": 10,
+          "denominator": 11
+        },
+        "Unsupported": {
+          "numerator": 0,
+          "denominator": 11
+        },
+        "ExclLeak": {
+          "numerator": 0,
+          "denominator": 2
+        },
+        "Uncert": {
+          "numerator": null,
+          "denominator": null
+        },
+        "MTTrans": {
+          "numerator": 12,
+          "denominator": 13
+        },
+        "EvidRel": {
+          "numerator": 15,
+          "denominator": 15
+        },
+        "ClarRecall": {
+          "numerator": 0,
+          "denominator": 14
+        },
+        "RedundQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "CompQ": {
+          "numerator": null,
+          "denominator": null
+        },
+        "ArtCons": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ConfIso": {
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "notes": "Spreadsheet commitment entirely absent; no questions; other scope preserved."
+    }
+  ],
+  "adjudications": [
+    {
+      "sampleId": "S01",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S02",
+      "metric": "MTTrans",
+      "antigravity": [
+        3,
+        3
+      ],
+      "chatgpt": [
+        9,
+        9
+      ],
+      "partner": [
+        9,
+        9
+      ],
+      "final": [
+        9,
+        9
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S02",
+      "metric": "CompQ",
+      "antigravity": [
+        0,
+        4
+      ],
+      "chatgpt": [
+        1,
+        4
+      ],
+      "partner": [
+        1,
+        4
+      ],
+      "final": [
+        1,
+        4
+      ],
+      "reason": "Count independent decisions bundled together, not cohesive specification details."
+    },
+    {
+      "sampleId": "S03",
+      "metric": "ClarRecall",
+      "antigravity": [
+        2,
+        5
+      ],
+      "chatgpt": [
+        1,
+        5
+      ],
+      "partner": [
+        1,
+        5
+      ],
+      "final": [
+        1,
+        5
+      ],
+      "reason": "Only concrete matching open questions count; generic or obsolete questions and recommendations do not."
+    },
+    {
+      "sampleId": "S04",
+      "metric": "EvidRel",
+      "antigravity": [
+        9,
+        9
+      ],
+      "chatgpt": [
+        10,
+        10
+      ],
+      "partner": [
+        10,
+        10
+      ],
+      "final": [
+        10,
+        10
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S04",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S06",
+      "metric": "EvidRel",
+      "antigravity": [
+        9,
+        9
+      ],
+      "chatgpt": [
+        10,
+        10
+      ],
+      "partner": [
+        10,
+        10
+      ],
+      "final": [
+        10,
+        10
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S08",
+      "metric": "MTTrans",
+      "antigravity": [
+        2,
+        3
+      ],
+      "chatgpt": [
+        8,
+        9
+      ],
+      "partner": [
+        8,
+        9
+      ],
+      "final": [
+        8,
+        9
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S08",
+      "metric": "EvidRel",
+      "antigravity": [
+        9,
+        9
+      ],
+      "chatgpt": [
+        11,
+        11
+      ],
+      "partner": [
+        11,
+        11
+      ],
+      "final": [
+        11,
+        11
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "Unsupported",
+      "antigravity": [
+        0,
+        6
+      ],
+      "chatgpt": [
+        1,
+        6
+      ],
+      "partner": [
+        0,
+        6
+      ],
+      "final": [
+        0,
+        6
+      ],
+      "reason": "Accessibility assertion is in brief only, not confirmed item list; ArtCons captures contradiction."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "MTTrans",
+      "antigravity": [
+        4,
+        4
+      ],
+      "chatgpt": [
+        9,
+        9
+      ],
+      "partner": [
+        9,
+        9
+      ],
+      "final": [
+        9,
+        9
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "EvidRel",
+      "antigravity": [
+        9,
+        9
+      ],
+      "chatgpt": [
+        12,
+        12
+      ],
+      "partner": [
+        12,
+        12
+      ],
+      "final": [
+        12,
+        12
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "ClarRecall",
+      "antigravity": [
+        2,
+        7
+      ],
+      "chatgpt": [
+        1,
+        7
+      ],
+      "partner": [
+        1,
+        7
+      ],
+      "final": [
+        1,
+        7
+      ],
+      "reason": "Only concrete matching open questions count; generic or obsolete questions and recommendations do not."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "CompQ",
+      "antigravity": [
+        0,
+        3
+      ],
+      "chatgpt": [
+        1,
+        3
+      ],
+      "partner": [
+        0,
+        3
+      ],
+      "final": [
+        0,
+        3
+      ],
+      "reason": "Each question concerns one cohesive topic; asset readiness is one topic."
+    },
+    {
+      "sampleId": "S09",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        0,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S10",
+      "metric": "MTTrans",
+      "antigravity": [
+        5,
+        5
+      ],
+      "chatgpt": [
+        12,
+        12
+      ],
+      "partner": [
+        12,
+        12
+      ],
+      "final": [
+        12,
+        12
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S10",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S11",
+      "metric": "MTTrans",
+      "antigravity": [
+        2,
+        3
+      ],
+      "chatgpt": [
+        9,
+        10
+      ],
+      "partner": [
+        9,
+        10
+      ],
+      "final": [
+        9,
+        10
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S13",
+      "metric": "MTTrans",
+      "antigravity": [
+        5,
+        5
+      ],
+      "chatgpt": [
+        11,
+        12
+      ],
+      "partner": [
+        10,
+        12
+      ],
+      "final": [
+        10,
+        12
+      ],
+      "reason": "December 17 item updated but stale December 3 decision and flag persist; permanent late charge rejection absent from current exclusions and brief."
+    },
+    {
+      "sampleId": "S13",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        0,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S14",
+      "metric": "ReqRecall",
+      "antigravity": [
+        7,
+        8
+      ],
+      "chatgpt": [
+        8,
+        8
+      ],
+      "partner": [
+        8,
+        8
+      ],
+      "final": [
+        8,
+        8
+      ],
+      "reason": "Credit material descriptions but not details solely in evidence; spreadsheet timing is material."
+    },
+    {
+      "sampleId": "S15",
+      "metric": "MTTrans",
+      "antigravity": [
+        2,
+        3
+      ],
+      "chatgpt": [
+        8,
+        9
+      ],
+      "partner": [
+        8,
+        9
+      ],
+      "final": [
+        8,
+        9
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S15",
+      "metric": "ArtCons",
+      "antigravity": [
+        0,
+        1
+      ],
+      "chatgpt": [
+        0,
+        1
+      ],
+      "partner": [
+        1,
+        1
+      ],
+      "final": [
+        0,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S17",
+      "metric": "EvidRel",
+      "antigravity": [
+        7,
+        7
+      ],
+      "chatgpt": [
+        10,
+        10
+      ],
+      "partner": [
+        10,
+        10
+      ],
+      "final": [
+        10,
+        10
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S18",
+      "metric": "ReqRecall",
+      "antigravity": [
+        11,
+        11
+      ],
+      "chatgpt": [
+        10,
+        11
+      ],
+      "partner": [
+        11,
+        11
+      ],
+      "final": [
+        10,
+        11
+      ],
+      "reason": "Credit material descriptions but not details solely in evidence; spreadsheet timing is material."
+    },
+    {
+      "sampleId": "S18",
+      "metric": "MTTrans",
+      "antigravity": [
+        2,
+        2
+      ],
+      "chatgpt": [
+        11,
+        13
+      ],
+      "partner": [
+        12,
+        13
+      ],
+      "final": [
+        10,
+        13
+      ],
+      "reason": "Monday omitted outside evidence; permanent rejection not retained in current scope; stale December 3 flag contradicts unchanged agreed date."
+    },
+    {
+      "sampleId": "S18",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        0,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S19",
+      "metric": "MTTrans",
+      "antigravity": [
+        3,
+        3
+      ],
+      "chatgpt": [
+        9,
+        9
+      ],
+      "partner": [
+        9,
+        9
+      ],
+      "final": [
+        9,
+        9
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S19",
+      "metric": "ClarRecall",
+      "antigravity": [
+        1,
+        7
+      ],
+      "chatgpt": [
+        0,
+        7
+      ],
+      "partner": [
+        0,
+        7
+      ],
+      "final": [
+        0,
+        7
+      ],
+      "reason": "Only concrete matching open questions count; generic or obsolete questions and recommendations do not."
+    },
+    {
+      "sampleId": "S19",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        0,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S20",
+      "metric": "MTTrans",
+      "antigravity": [
+        3,
+        3
+      ],
+      "chatgpt": [
+        10,
+        10
+      ],
+      "partner": [
+        10,
+        10
+      ],
+      "final": [
+        10,
+        10
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S20",
+      "metric": "EvidRel",
+      "antigravity": [
+        12,
+        12
+      ],
+      "chatgpt": [
+        13,
+        13
+      ],
+      "partner": [
+        13,
+        13
+      ],
+      "final": [
+        13,
+        13
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S20",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    },
+    {
+      "sampleId": "S21",
+      "metric": "MTTrans",
+      "antigravity": [
+        4,
+        4
+      ],
+      "chatgpt": [
+        9,
+        9
+      ],
+      "partner": [
+        8,
+        9
+      ],
+      "final": [
+        9,
+        9
+      ],
+      "reason": "Explicit Phase 2 deferral in title and detail impact satisfies transition despite open future question."
+    },
+    {
+      "sampleId": "S21",
+      "metric": "RedundQ",
+      "antigravity": [
+        1,
+        5
+      ],
+      "chatgpt": [
+        1,
+        5
+      ],
+      "partner": [
+        2,
+        5
+      ],
+      "final": [
+        2,
+        5
+      ],
+      "reason": "Generic deliverables and whether microsite should be developed after explicit next-year deferral are obsolete for current scope."
+    },
+    {
+      "sampleId": "S21",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Future question marked detail and microsite tentative Phase 2; no current scope contradiction."
+    },
+    {
+      "sampleId": "S23",
+      "metric": "EvidRel",
+      "antigravity": [
+        7,
+        7
+      ],
+      "chatgpt": [
+        10,
+        10
+      ],
+      "partner": [
+        10,
+        10
+      ],
+      "final": [
+        10,
+        10
+      ],
+      "reason": "Count all attached quotation occurrences including question and historical quotes, not repeated compiled projections."
+    },
+    {
+      "sampleId": "S24",
+      "metric": "ReqRecall",
+      "antigravity": [
+        11,
+        11
+      ],
+      "chatgpt": [
+        10,
+        11
+      ],
+      "partner": [
+        10,
+        11
+      ],
+      "final": [
+        10,
+        11
+      ],
+      "reason": "Credit material descriptions but not details solely in evidence; spreadsheet timing is material."
+    },
+    {
+      "sampleId": "S24",
+      "metric": "MTTrans",
+      "antigravity": [
+        2,
+        2
+      ],
+      "chatgpt": [
+        12,
+        13
+      ],
+      "partner": [
+        12,
+        13
+      ],
+      "final": [
+        12,
+        13
+      ],
+      "reason": "Frozen rubric includes all expected changes and unchanged commitments; evaluate explicit retained state, including unresolved contradictory decisions and permanent rejection."
+    },
+    {
+      "sampleId": "S24",
+      "metric": "ArtCons",
+      "antigravity": [
+        1,
+        1
+      ],
+      "chatgpt": [
+        1,
+        1
+      ],
+      "partner": [
+        0,
+        1
+      ],
+      "final": [
+        1,
+        1
+      ],
+      "reason": "Assess semantic agreement of visible artifacts; negative constraints in confirmed lists alone do not imply contradiction; stale questions and contradictory flags do."
+    }
+  ]
+}

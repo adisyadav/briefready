@@ -247,7 +247,7 @@ Reconciled ledger SHA-256 identifiers:
 - E20-B: `6bdeb26dc998fff1a12363ed3245b89dab638568fb4ffb4c2fc2ebeffd3e22c8`
 - E23: `81f253503e7eb2a180c5c1bd5340f33d8024386c6d317ebf65e43902cd239b23`
 
-The evaluation artifacts are retained outside the repository; these identifiers are provenance references, not a claim that the complete benchmark can currently be reproduced from this repository alone.
+The evaluation artifacts and reconciled ledgers are published under [`docs/evaluation/`](docs/evaluation/README.md) ([E20-B unseen generalization](docs/evaluation/e20b/RESULTS_SUMMARY.e20b.md) · [E23 post-correction regression](docs/evaluation/e23/RESULTS_SUMMARY.e23.md)).
 
 </details>
 

@@ -1,0 +1,11 @@
+{
+  "startedAt": "2027-01-01T23:09:36.834Z",
+  "completedAt": "2027-01-01T23:25:13.058Z",
+  "implementation": "408a804",
+  "model": "openai/gpt-oss-120b",
+  "completedA": 12,
+  "failedA": 0,
+  "completedB": 12,
+  "failedB": 0,
+  "totalWaitedMs": 895673
+}

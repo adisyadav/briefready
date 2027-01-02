@@ -1,0 +1,146 @@
+[
+  {
+    "sampleId": "S01",
+    "caseId": "case_06",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S02",
+    "caseId": "case_04",
+    "turn": 2,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S03",
+    "caseId": "case_04",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S04",
+    "caseId": "case_03",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S05",
+    "caseId": "case_01",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S06",
+    "caseId": "case_04",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S07",
+    "caseId": "case_03",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S08",
+    "caseId": "case_06",
+    "turn": 2,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S09",
+    "caseId": "case_05",
+    "turn": 2,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S10",
+    "caseId": "case_06",
+    "turn": 3,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S11",
+    "caseId": "case_03",
+    "turn": 2,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S12",
+    "caseId": "case_02",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S13",
+    "caseId": "case_06",
+    "turn": 3,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S14",
+    "caseId": "case_01",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S15",
+    "caseId": "case_06",
+    "turn": 2,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S16",
+    "caseId": "case_05",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S17",
+    "caseId": "case_05",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S18",
+    "caseId": "case_06",
+    "turn": 4,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S19",
+    "caseId": "case_04",
+    "turn": 2,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S20",
+    "caseId": "case_03",
+    "turn": 2,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S21",
+    "caseId": "case_05",
+    "turn": 2,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S22",
+    "caseId": "case_06",
+    "turn": 1,
+    "arm": "B_new_e23_9ff27e4"
+  },
+  {
+    "sampleId": "S23",
+    "caseId": "case_02",
+    "turn": 1,
+    "arm": "A_historical_e20b"
+  },
+  {
+    "sampleId": "S24",
+    "caseId": "case_06",
+    "turn": 4,
+    "arm": "A_historical_e20b"
+  }
+]

@@ -1,0 +1,24 @@
+{"arm":"A","caseId":"case_01","turn":1,"ok":true,"status":200,"latencyMs":1385}
+{"arm":"B","caseId":"case_01","turn":1,"ok":true,"status":200,"latencyMs":2498,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":2,"warnings":["Quarantined item candidate \"French audio guide version with 18 stops and roughly 45 minutes total\" (item_1): no verbatim unambiguous evidence quote matched the source.","Quarantined item candidate \"Spanish audio guide version with 18 stops and roughly 45 minutes total\" (item_2): no verbatim unambiguous evidence quote matched the source."]}
+{"arm":"A","caseId":"case_02","turn":1,"ok":true,"status":200,"latencyMs":1431}
+{"arm":"B","caseId":"case_02","turn":1,"ok":true,"status":200,"latencyMs":1826,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":2,"warnings":["Uncertainty wording (\"shayad\") detected near \"Animated version maybe later\". Confirm before treating as agreed scope.","Uncertainty wording (\"shayad\") detected near \"Animated version details\". Confirm before treating as agreed scope."]}
+{"arm":"A","caseId":"case_03","turn":1,"ok":true,"status":200,"latencyMs":1519}
+{"arm":"A","caseId":"case_03","turn":2,"ok":true,"status":200,"latencyMs":1515}
+{"arm":"B","caseId":"case_03","turn":1,"ok":true,"status":200,"latencyMs":4218,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":1,"warnings":["Negation wording (\"No\") detected near \"No audio editing\". Confirm whether this requirement is excluded."]}
+{"arm":"B","caseId":"case_03","turn":2,"ok":true,"status":200,"latencyMs":1423,"authorizationStatus":"applied","appliedChangesCount":4,"heldChangesCount":0,"heldGroups":[],"warningsCount":0,"warnings":[]}
+{"arm":"A","caseId":"case_04","turn":1,"ok":true,"status":200,"latencyMs":1424}
+{"arm":"A","caseId":"case_04","turn":2,"ok":true,"status":200,"latencyMs":1778}
+{"arm":"B","caseId":"case_04","turn":1,"ok":true,"status":200,"latencyMs":2237,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":0,"warnings":[]}
+{"arm":"B","caseId":"case_04","turn":2,"ok":true,"status":200,"latencyMs":2410,"authorizationStatus":"applied","appliedChangesCount":5,"heldChangesCount":0,"heldGroups":[],"warningsCount":0,"warnings":[]}
+{"arm":"A","caseId":"case_05","turn":1,"ok":true,"status":200,"latencyMs":1348}
+{"arm":"A","caseId":"case_05","turn":2,"ok":true,"status":200,"latencyMs":1750}
+{"arm":"B","caseId":"case_05","turn":1,"ok":true,"status":200,"latencyMs":1618,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":4,"warnings":["Uncertainty wording (\"might\") detected near \"Add separate donor microsite\". Confirm before treating as agreed scope.","Negation wording (\"do not\") detected near \"Add separate donor microsite\". Confirm whether this requirement is excluded.","Uncertainty wording (\"might\") detected near \"Donor microsite scope\". Confirm before treating as agreed scope.","Negation wording (\"do not\") detected near \"Donor microsite scope\". Confirm whether this requirement is excluded."]}
+{"arm":"B","caseId":"case_05","turn":2,"ok":true,"status":200,"latencyMs":1127,"authorizationStatus":"applied","appliedChangesCount":4,"heldChangesCount":0,"heldGroups":[],"warningsCount":1,"warnings":["Contextual signal (negation) detected for reply update on \"Add separate donor microsite\". Review before confirming."]}
+{"arm":"A","caseId":"case_06","turn":1,"ok":true,"status":200,"latencyMs":1240}
+{"arm":"A","caseId":"case_06","turn":2,"ok":true,"status":200,"latencyMs":1433}
+{"arm":"A","caseId":"case_06","turn":3,"ok":true,"status":200,"latencyMs":1511}
+{"arm":"A","caseId":"case_06","turn":4,"ok":true,"status":200,"latencyMs":1857}
+{"arm":"B","caseId":"case_06","turn":1,"ok":true,"status":200,"latencyMs":1420,"authorizationStatus":"applied","appliedChangesCount":null,"heldChangesCount":null,"heldGroups":[],"warningsCount":0,"warnings":[]}
+{"arm":"B","caseId":"case_06","turn":2,"ok":true,"status":200,"latencyMs":1120,"authorizationStatus":"applied","appliedChangesCount":3,"heldChangesCount":0,"heldGroups":[],"warningsCount":1,"warnings":["Contextual signal (negation) detected for reply item \"Late-return charge $15\". Review before confirming."]}
+{"arm":"B","caseId":"case_06","turn":3,"ok":true,"status":200,"latencyMs":1152,"authorizationStatus":"applied","appliedChangesCount":6,"heldChangesCount":0,"heldGroups":[],"warningsCount":0,"warnings":[]}
+{"arm":"B","caseId":"case_06","turn":4,"ok":true,"status":200,"latencyMs":1119,"authorizationStatus":"applied","appliedChangesCount":2,"heldChangesCount":0,"heldGroups":[],"warningsCount":0,"warnings":[]}

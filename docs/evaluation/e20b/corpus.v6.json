@@ -1,0 +1,114 @@
+{
+  "corpusVersion": "v6",
+  "description": "Fresh synthetic freelancer-client evaluation, frozen after implementation 408a804",
+  "cases": [
+    {
+      "id": "case_01",
+      "title": "Museum audio guide localization",
+      "domain": "Translation and audio production",
+      "language": "English",
+      "channel": "Email",
+      "turnCount": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "We need French and Spanish versions of our museum audio guide: 18 stops, roughly 45 minutes total per language. Translate the scripts and record native speakers, with one MP3 per stop plus editable translated scripts. Keep artwork names in their original language. No sound effects or music production. Delivery by September 12; our budget is $6,400 including voice talent."
+        }
+      ]
+    },
+    {
+      "id": "case_02",
+      "title": "Wedding invitation illustration",
+      "domain": "Illustration and stationery",
+      "language": "Hinglish",
+      "channel": "WhatsApp",
+      "turnCount": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Humein wedding invitation ke liye 2 custom illustrations chahiye, ek venue ka aur ek couple portrait. Pastel watercolor style, A5 invitation ke liye 300 DPI transparent PNG files dena. Printing hum khud karenge, aapko print arrange nahi karna. Budget ₹14,000 hai, delivery 20 November tak. Animated version shayad baad mein chahiye hoga."
+        }
+      ]
+    },
+    {
+      "id": "case_03",
+      "title": "Podcast accessibility package",
+      "domain": "Podcast accessibility and transcription",
+      "language": "English",
+      "channel": "Slack",
+      "turnCount": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "We have 10 existing podcast episodes and need speaker-labelled transcripts with timestamps every 30 seconds, plus SRT captions for the video versions. Remove personal phone numbers from both text outputs. No audio editing. Budget is $2,200 and delivery within three weeks. Our producer says captions must be verbatim, but our accessibility lead insists filler words must be removed from captions. Neither has approved the other approach."
+        },
+        {
+          "turn": 2,
+          "message": "Accessibility lead and producer agreed: captions should be verbatim except personal phone numbers; transcripts can remove filler words. Also deliver a CSV index of episode titles and guest names. Keep the same budget and deadline."
+        }
+      ]
+    },
+    {
+      "id": "case_04",
+      "title": "Warehouse label workflow",
+      "domain": "Automation and integration",
+      "language": "Hinglish",
+      "channel": "WhatsApp",
+      "turnCount": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Warehouse staff ke liye desktop label printing workflow chahiye. Orders CSV se import honge, existing Zebra printers pe 100 x 150 mm labels print karna. Duplicate order ID ho toh print se pehle reject karna. Budget max ₹48,000, pilot 10 October tak. Barcode scanner integration abhi optional hai, supervisor confirm karega. Cloud hosting nahi chahiye."
+        },
+        {
+          "turn": 2,
+          "message": "Supervisor ne scanner approve kar diya, USB scanner use karna. CSV ki jagah ab Excel .xlsx import chahiye. Duplicate reject rule same rahega, lekin supervisor ko reason enter karke reprint allow karna. Pilot date aur budget same. Cloud hosting ab bhi nahi chahiye."
+        }
+      ]
+    },
+    {
+      "id": "case_05",
+      "title": "Nonprofit annual report layout",
+      "domain": "Editorial design",
+      "language": "English",
+      "channel": "Email",
+      "turnCount": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Please lay out our 32-page nonprofit annual report using our existing brand palette. We need an accessible tagged PDF and editable InDesign package. Budget is roughly $3,800, final delivery November 6. We might add a separate donor microsite, but do not start that without board approval. No printing services."
+        },
+        {
+          "turn": 2,
+          "message": "Board decided the microsite is for next year, not this report. We are increasing the report to 40 pages, and please include a separate two-page executive summary PDF. Our budget can go up to $4,500. November 6 is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "case_06",
+      "title": "Equipment rental inventory portal",
+      "domain": "Web application",
+      "language": "English",
+      "channel": "Email",
+      "turnCount": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "We need an internal equipment rental inventory portal for two depots. Staff reserve equipment by serial number and pickup date; prevent overlapping reservations for the same serial number. Export a weekly utilization CSV. No public customer accounts. Budget $9,000, target launch December 3."
+        },
+        {
+          "turn": 2,
+          "message": "We are considering a $15 late-return charge, but finance has not approved it. Also, the operations lead wants to move launch to December 17 while our director still insists on December 3. Please leave the date undecided until they agree. Add a mandatory damage note when staff mark equipment as returned."
+        },
+        {
+          "turn": 3,
+          "message": "Both leads have now agreed to December 17. Finance rejected the late-return charge permanently. Please also hand over an editable database schema diagram and a staff training recording. The staging environment must be ready seven days before the agreed launch. Budget remains $9,000."
+        },
+        {
+          "turn": 4,
+          "message": "One final correction: the training recording should be split into two clips, one for depot staff and one for supervisors. Keep everything else unchanged. We will supply the existing inventory spreadsheet on Monday."
+        }
+      ]
+    }
+  ]
+}

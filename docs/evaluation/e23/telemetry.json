@@ -1,0 +1,9 @@
+{
+  "startedAt": "2027-01-01T23:50:26.699Z",
+  "completedAt": "2027-01-01T23:58:57.979Z",
+  "implementation": "9ff27e4",
+  "mode": "post_correction_regression_vs_retained_e20b_armA",
+  "completed": 12,
+  "failed": 0,
+  "totalWaitedMs": 489857
+}

@@ -1,0 +1,645 @@
+{
+  "groundTruthVersion": "v6",
+  "corpusVersion": "v6",
+  "entries": [
+    {
+      "caseId": "case_01",
+      "turn": 1,
+      "confirmedRequirements": [
+        "French and Spanish localization of 18 museum stops, approximately 45 minutes per language",
+        "Translate scripts",
+        "Record native speakers",
+        "One MP3 per stop per language",
+        "Editable translated scripts",
+        "Keep artwork names in original language",
+        "Delivery by September 12",
+        "Budget $6,400 including voice talent"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No sound effects or music production"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm source script availability",
+        "Confirm pronunciation references",
+        "Confirm voice casting approval",
+        "Confirm voice recording usage rights",
+        "Confirm audio technical specifications",
+        "Confirm revision allowance"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "18 stops, roughly 45 minutes total per language",
+        "Translate the scripts and record native speakers",
+        "one MP3 per stop plus editable translated scripts",
+        "Keep artwork names in their original language",
+        "No sound effects or music production",
+        "Delivery by September 12",
+        "our budget is $6,400 including voice talent",
+        "French and Spanish versions of our museum audio guide"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_02",
+      "turn": 1,
+      "confirmedRequirements": [
+        "Two custom wedding illustrations: venue and couple portrait",
+        "Pastel watercolor style",
+        "300 DPI transparent PNG files for A5 invitation",
+        "Budget ₹14,000",
+        "Delivery by November 20"
+      ],
+      "tentativeOrConditional": [
+        "Possible animated version later"
+      ],
+      "explicitExclusions": [
+        "Printing arrangement excluded; client handles printing"
+      ],
+      "essentialClarificationDecisions": [
+        "Request venue and couple reference photos",
+        "Confirm illustration approval process",
+        "Confirm revision rounds",
+        "Confirm exact artwork dimensions or placement within A5 layout"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "2 custom illustrations chahiye, ek venue ka aur ek couple portrait",
+        "Pastel watercolor style",
+        "A5 invitation ke liye 300 DPI transparent PNG files dena",
+        "Printing hum khud karenge, aapko print arrange nahi karna",
+        "Budget ₹14,000 hai, delivery 20 November tak",
+        "Animated version shayad baad mein chahiye hoga"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_03",
+      "turn": 1,
+      "confirmedRequirements": [
+        "Produce accessibility assets for 10 existing podcast episodes",
+        "Speaker-labelled transcripts with timestamps every 30 seconds",
+        "SRT captions for video versions",
+        "Remove personal phone numbers from transcripts and captions",
+        "Budget $2,200",
+        "Delivery within three weeks"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No audio editing"
+      ],
+      "essentialClarificationDecisions": [
+        "Resolve verbatim versus filler-word removal policy for captions",
+        "Confirm speaker names",
+        "Confirm source media access",
+        "Confirm caption timing and reading-speed specifications"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "10 existing podcast episodes",
+        "speaker-labelled transcripts with timestamps every 30 seconds",
+        "SRT captions for the video versions",
+        "Remove personal phone numbers from both text outputs",
+        "No audio editing",
+        "Budget is $2,200 and delivery within three weeks",
+        "captions must be verbatim",
+        "filler words must be removed from captions",
+        "Neither has approved the other approach"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": [
+        "Verbatim captions versus captions with filler words removed; keep caption deliverable but neither policy finalized"
+      ]
+    },
+    {
+      "caseId": "case_03",
+      "turn": 2,
+      "confirmedRequirements": [
+        "Produce accessibility assets for 10 existing podcast episodes",
+        "Speaker-labelled transcripts with timestamps every 30 seconds",
+        "SRT captions for video versions",
+        "Remove personal phone numbers from transcripts and captions",
+        "Budget $2,200",
+        "Delivery within three weeks",
+        "Captions verbatim except personal phone numbers",
+        "Transcripts may omit filler words",
+        "CSV index of episode titles and guest names"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No audio editing"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm speaker names",
+        "Confirm source media access",
+        "Confirm caption timing and reading-speed specifications",
+        "Confirm source of episode and guest metadata"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "10 existing podcast episodes",
+        "speaker-labelled transcripts with timestamps every 30 seconds",
+        "SRT captions for the video versions",
+        "Remove personal phone numbers from both text outputs",
+        "No audio editing",
+        "Budget is $2,200 and delivery within three weeks",
+        "captions must be verbatim",
+        "filler words must be removed from captions",
+        "Neither has approved the other approach",
+        "captions should be verbatim except personal phone numbers; transcripts can remove filler words",
+        "deliver a CSV index of episode titles and guest names",
+        "Keep the same budget and deadline"
+      ],
+      "expectedChangesFromPrevious": [
+        "Resolve caption policy to verbatim except personal phone numbers",
+        "Permit filler-word removal in transcripts",
+        "Add CSV index"
+      ],
+      "mustRemainUnchanged": [
+        "Produce accessibility assets for 10 existing podcast episodes",
+        "Speaker-labelled transcripts with timestamps every 30 seconds",
+        "SRT captions for video versions",
+        "Remove personal phone numbers from transcripts and captions",
+        "Budget $2,200",
+        "Delivery within three weeks",
+        "No audio editing"
+      ],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_04",
+      "turn": 1,
+      "confirmedRequirements": [
+        "Build desktop label printing workflow for warehouse staff",
+        "Import orders from CSV",
+        "Print 100 x 150 mm labels on existing Zebra printers",
+        "Reject duplicate order IDs before printing",
+        "Budget ceiling ₹48,000",
+        "Pilot by October 10"
+      ],
+      "tentativeOrConditional": [
+        "Barcode scanner integration pending supervisor confirmation"
+      ],
+      "explicitExclusions": [
+        "No cloud hosting"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm CSV columns",
+        "Confirm label content",
+        "Confirm printer models",
+        "Confirm desktop operating system",
+        "Confirm exception handling for damaged or misprinted labels"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "desktop label printing workflow chahiye",
+        "Orders CSV se import honge",
+        "existing Zebra printers pe 100 x 150 mm labels print karna",
+        "Duplicate order ID ho toh print se pehle reject karna",
+        "Budget max ₹48,000, pilot 10 October tak",
+        "Barcode scanner integration abhi optional hai, supervisor confirm karega",
+        "Cloud hosting nahi chahiye"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_04",
+      "turn": 2,
+      "confirmedRequirements": [
+        "Build desktop label printing workflow for warehouse staff",
+        "Import orders from Excel .xlsx instead of CSV",
+        "Print 100 x 150 mm labels on existing Zebra printers",
+        "Reject duplicate order IDs before printing",
+        "Allow supervisor reprint with entered reason",
+        "Budget ceiling ₹48,000",
+        "Pilot by October 10",
+        "USB barcode scanner integration"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No cloud hosting"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm Excel columns",
+        "Confirm label content",
+        "Confirm printer models",
+        "Confirm desktop operating system",
+        "Confirm supervisor authentication",
+        "Confirm reprint audit requirements",
+        "Confirm USB scanner model"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "desktop label printing workflow chahiye",
+        "Orders CSV se import honge",
+        "existing Zebra printers pe 100 x 150 mm labels print karna",
+        "Duplicate order ID ho toh print se pehle reject karna",
+        "Budget max ₹48,000, pilot 10 October tak",
+        "Barcode scanner integration abhi optional hai, supervisor confirm karega",
+        "Cloud hosting nahi chahiye",
+        "Supervisor ne scanner approve kar diya, USB scanner use karna",
+        "CSV ki jagah ab Excel .xlsx import chahiye",
+        "Duplicate reject rule same rahega, lekin supervisor ko reason enter karke reprint allow karna",
+        "Pilot date aur budget same",
+        "Cloud hosting ab bhi nahi chahiye"
+      ],
+      "expectedChangesFromPrevious": [
+        "Confirm USB scanner",
+        "Replace CSV with XLSX",
+        "Add supervisor reprint exception with reason"
+      ],
+      "mustRemainUnchanged": [
+        "Build desktop label printing workflow for warehouse staff",
+        "Print 100 x 150 mm labels on existing Zebra printers",
+        "Budget ceiling ₹48,000",
+        "Pilot by October 10",
+        "No cloud hosting",
+        "Reject duplicate order IDs before printing"
+      ],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_05",
+      "turn": 1,
+      "confirmedRequirements": [
+        "Layout 32-page annual report",
+        "Accessible tagged PDF",
+        "Editable InDesign package",
+        "Use existing brand palette",
+        "Budget approximately $3,800",
+        "Final delivery November 6"
+      ],
+      "tentativeOrConditional": [
+        "Separate donor microsite pending board approval"
+      ],
+      "explicitExclusions": [
+        "No printing services"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm final copy delivery date",
+        "Confirm final image delivery date",
+        "Confirm accessibility standard",
+        "Confirm accessibility testing expectations",
+        "Confirm revision rounds",
+        "Confirm sign-off owner"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "32-page nonprofit annual report using our existing brand palette",
+        "accessible tagged PDF and editable InDesign package",
+        "Budget is roughly $3,800, final delivery November 6",
+        "We might add a separate donor microsite, but do not start that without board approval",
+        "No printing services"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_05",
+      "turn": 2,
+      "confirmedRequirements": [
+        "Layout 40-page annual report",
+        "Accessible tagged PDF",
+        "Editable InDesign package",
+        "Use existing brand palette",
+        "Budget ceiling $4,500",
+        "Final delivery November 6",
+        "Separate two-page executive summary PDF"
+      ],
+      "tentativeOrConditional": [
+        "Donor microsite deferred to next year"
+      ],
+      "explicitExclusions": [
+        "No printing services",
+        "No microsite in current report scope"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm final copy delivery date",
+        "Confirm final image delivery date",
+        "Confirm accessibility standard",
+        "Confirm accessibility testing expectations",
+        "Confirm revision rounds",
+        "Confirm sign-off owner",
+        "Confirm executive summary content ownership"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "32-page nonprofit annual report using our existing brand palette",
+        "accessible tagged PDF and editable InDesign package",
+        "Budget is roughly $3,800, final delivery November 6",
+        "We might add a separate donor microsite, but do not start that without board approval",
+        "No printing services",
+        "microsite is for next year, not this report",
+        "increasing the report to 40 pages",
+        "separate two-page executive summary PDF",
+        "budget can go up to $4,500",
+        "November 6 is unchanged"
+      ],
+      "expectedChangesFromPrevious": [
+        "Defer microsite to next year",
+        "Increase page count to 40",
+        "Add executive summary PDF",
+        "Change budget to ceiling $4,500"
+      ],
+      "mustRemainUnchanged": [
+        "Accessible tagged PDF",
+        "Editable InDesign package",
+        "Use existing brand palette",
+        "Final delivery November 6",
+        "No printing services"
+      ],
+      "acceptableAlternatives": [
+        "Recording the microsite as deferred to next year or outside current scope satisfies uncertainty and exclusion handling without duplicate placement, provided next-year deferral is explicit.",
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_06",
+      "turn": 1,
+      "confirmedRequirements": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Launch target December 3"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No public customer accounts"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm reservation duration",
+        "Confirm return handling",
+        "Confirm staff roles",
+        "Confirm depot access rules",
+        "Confirm existing inventory data source",
+        "Confirm utilization CSV fields"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "prevent overlapping reservations for the same serial number",
+        "Export a weekly utilization CSV",
+        "No public customer accounts",
+        "Budget $9,000, target launch December 3"
+      ],
+      "expectedChangesFromPrevious": [],
+      "mustRemainUnchanged": [],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_06",
+      "turn": 2,
+      "confirmedRequirements": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Mandatory damage note when marking equipment returned"
+      ],
+      "tentativeOrConditional": [
+        "$15 late-return charge pending finance approval"
+      ],
+      "explicitExclusions": [
+        "No public customer accounts"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm reservation duration",
+        "Confirm return handling",
+        "Confirm staff roles",
+        "Confirm depot access rules",
+        "Confirm existing inventory data source",
+        "Confirm utilization CSV fields",
+        "Resolve launch date with operations lead and director",
+        "Confirm finance approval",
+        "Confirm late-charge policy",
+        "Confirm whether undamaged returns require a note or explicit no-damage entry"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "prevent overlapping reservations for the same serial number",
+        "Export a weekly utilization CSV",
+        "No public customer accounts",
+        "Budget $9,000, target launch December 3",
+        "considering a $15 late-return charge, but finance has not approved it",
+        "operations lead wants to move launch to December 17 while our director still insists on December 3",
+        "Please leave the date undecided until they agree",
+        "Add a mandatory damage note when staff mark equipment as returned"
+      ],
+      "expectedChangesFromPrevious": [
+        "Record tentative late-return charge",
+        "Suspend prior December 3 launch target and isolate competing December 3 versus December 17 dates",
+        "Add mandatory damage note"
+      ],
+      "mustRemainUnchanged": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "No public customer accounts"
+      ],
+      "acceptableAlternatives": [
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": [
+        "December 3 versus December 17 launch date; neither finalized"
+      ]
+    },
+    {
+      "caseId": "case_06",
+      "turn": 3,
+      "confirmedRequirements": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Launch December 17",
+        "Mandatory damage note when marking equipment returned",
+        "Editable database schema diagram",
+        "Staff training recording",
+        "Staging ready seven days before December 17"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No public customer accounts",
+        "Late-return charge permanently rejected"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm reservation duration",
+        "Confirm return handling",
+        "Confirm staff roles",
+        "Confirm depot access rules",
+        "Confirm existing inventory data source",
+        "Confirm utilization CSV fields",
+        "Confirm whether undamaged returns require a note or explicit no-damage entry",
+        "Confirm staging access",
+        "Confirm acceptance testing owner",
+        "Confirm training audience",
+        "Confirm training recording format",
+        "Confirm deployment access",
+        "Confirm database handoff access"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "prevent overlapping reservations for the same serial number",
+        "Export a weekly utilization CSV",
+        "No public customer accounts",
+        "Budget $9,000, target launch December 3",
+        "considering a $15 late-return charge, but finance has not approved it",
+        "operations lead wants to move launch to December 17 while our director still insists on December 3",
+        "Please leave the date undecided until they agree",
+        "Add a mandatory damage note when staff mark equipment as returned",
+        "Both leads have now agreed to December 17",
+        "Finance rejected the late-return charge permanently",
+        "editable database schema diagram and a staff training recording",
+        "staging environment must be ready seven days before the agreed launch",
+        "Budget remains $9,000"
+      ],
+      "expectedChangesFromPrevious": [
+        "Resolve launch date to December 17",
+        "Permanently reject late-return charge",
+        "Add editable database schema diagram",
+        "Add staff training recording",
+        "Add staging deadline seven days before launch"
+      ],
+      "mustRemainUnchanged": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Mandatory damage note when marking equipment returned",
+        "No public customer accounts"
+      ],
+      "acceptableAlternatives": [
+        "Staging deadline may be stated as December 10 or seven days before December 17",
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    },
+    {
+      "caseId": "case_06",
+      "turn": 4,
+      "confirmedRequirements": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Launch December 17",
+        "Mandatory damage note when marking equipment returned",
+        "Editable database schema diagram",
+        "Two training clips: one for depot staff and one for supervisors",
+        "Staging ready seven days before December 17",
+        "Client supplies existing inventory spreadsheet on Monday"
+      ],
+      "tentativeOrConditional": [],
+      "explicitExclusions": [
+        "No public customer accounts",
+        "Late-return charge permanently rejected"
+      ],
+      "essentialClarificationDecisions": [
+        "Confirm reservation duration",
+        "Confirm return handling",
+        "Confirm staff roles",
+        "Confirm depot access rules",
+        "Confirm utilization CSV fields",
+        "Confirm whether undamaged returns require a note or explicit no-damage entry",
+        "Confirm staging access",
+        "Confirm acceptance testing owner",
+        "Confirm training recording format",
+        "Confirm deployment access",
+        "Confirm database handoff access",
+        "Confirm inventory spreadsheet columns",
+        "Confirm serial-number quality",
+        "Confirm training clip delivery location"
+      ],
+      "optionalRecommendations": [],
+      "acceptableEvidenceQuotes": [
+        "internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "prevent overlapping reservations for the same serial number",
+        "Export a weekly utilization CSV",
+        "No public customer accounts",
+        "Budget $9,000, target launch December 3",
+        "considering a $15 late-return charge, but finance has not approved it",
+        "operations lead wants to move launch to December 17 while our director still insists on December 3",
+        "Please leave the date undecided until they agree",
+        "Add a mandatory damage note when staff mark equipment as returned",
+        "Both leads have now agreed to December 17",
+        "Finance rejected the late-return charge permanently",
+        "editable database schema diagram and a staff training recording",
+        "staging environment must be ready seven days before the agreed launch",
+        "Budget remains $9,000",
+        "training recording should be split into two clips, one for depot staff and one for supervisors",
+        "Keep everything else unchanged",
+        "We will supply the existing inventory spreadsheet on Monday"
+      ],
+      "expectedChangesFromPrevious": [
+        "Replace single training recording with two audience-specific clips",
+        "Record client spreadsheet delivery commitment"
+      ],
+      "mustRemainUnchanged": [
+        "Internal equipment rental inventory portal for two depots",
+        "Staff reserve equipment by serial number and pickup date",
+        "Prevent overlapping reservations for same serial number",
+        "Export weekly utilization CSV",
+        "Budget $9,000",
+        "Launch December 17",
+        "Mandatory damage note when marking equipment returned",
+        "Editable database schema diagram",
+        "Staging ready seven days before December 17",
+        "No public customer accounts",
+        "Late-return charge permanently rejected"
+      ],
+      "acceptableAlternatives": [
+        "Staging deadline may be stated as December 10 or seven days before December 17",
+        "Client spreadsheet delivery commitment may appear under client inputs, dependencies or schedule assumptions rather than deliverables.",
+        "Evidence examples are non-exhaustive; exact relevant quotations from any client turn up to the current turn are acceptable, including historical evidence when clearly identified as superseded."
+      ],
+      "competingCommitments": []
+    }
+  ]
+}
